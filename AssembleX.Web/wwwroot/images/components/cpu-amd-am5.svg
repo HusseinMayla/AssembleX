@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 320" width="100%" height="100%">
+  <defs>
+    <linearGradient id="am5Pcb" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#064e3b" />
+      <stop offset="100%" stop-color="#022c22" />
+    </linearGradient>
+    <linearGradient id="am5Ihs" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#cbd5e1" />
+      <stop offset="50%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#64748b" />
+    </linearGradient>
+    <linearGradient id="am5Gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+    <filter id="am5Glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#0a0c10" rx="16" />
+  <circle cx="250" cy="160" r="110" fill="#f97316" opacity="0.08" filter="url(#am5Glow)" />
+
+  <!-- Green PCB Substrate -->
+  <rect x="140" y="40" width="220" height="240" rx="12" fill="url(#am5Pcb)" stroke="#047857" stroke-width="2" />
+
+  <!-- Gold Corner Alignment Triangle -->
+  <polygon points="145,45 165,45 145,65" fill="url(#am5Gold)" />
+
+  <!-- Distinctive AM5 Octopus Cutout Integrated Heat Spreader (IHS) -->
+  <path d="M 180 70 
+           L 320 70 
+           L 320 100 L 335 100 L 335 130 L 320 130 
+           L 320 190 L 335 190 L 335 220 L 320 220 
+           L 320 250 
+           L 180 250 
+           L 180 220 L 165 220 L 165 190 L 180 190 
+           L 180 130 L 165 130 L 165 100 L 180 100 Z" 
+        fill="url(#am5Ihs)" stroke="#475569" stroke-width="2" />
+
+  <!-- Surface Texture & Laser Engraving -->
+  <rect x="185" y="75" width="130" height="170" fill="#94a3b8" opacity="0.15" />
+  
+  <!-- AMD Logo & Ryzen Text -->
+  <g transform="translate(250, 140)">
+    <!-- AMD Chevron -->
+    <path d="M -30 -35 L -10 -35 L -10 -25 L -20 -25 L -20 -15 L -30 -15 Z" fill="#ea580c" />
+    <path d="M -10 -35 L 0 -35 L -10 -25 Z" fill="#f97316" />
+    <text x="10" y="-22" font-family="'Inter', sans-serif" font-size="14" font-weight="900" fill="#1e293b" letter-spacing="1">AMD</text>
+    
+    <!-- RYZEN -->
+    <text x="0" y="8" font-family="'Inter', sans-serif" font-size="18" font-weight="900" fill="#0f172a" text-anchor="middle" letter-spacing="3">RYZEN</text>
+    <text x="0" y="24" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700" fill="#334155" text-anchor="middle" letter-spacing="1">7000 / 9000 SERIES</text>
+    <text x="0" y="38" font-family="'JetBrains Mono', monospace" font-size="7" font-weight="600" fill="#475569" text-anchor="middle">AM5 • 3D V-CACHE™</text>
+  </g>
+
+  <!-- Exposed Surface Capacitors (AM5 Cutouts) -->
+  <rect x="167" y="106" width="6" height="18" rx="1" fill="#d97706" />
+  <rect x="167" y="196" width="6" height="18" rx="1" fill="#d97706" />
+  <rect x="327" y="106" width="6" height="18" rx="1" fill="#d97706" />
+  <rect x="327" y="196" width="6" height="18" rx="1" fill="#d97706" />
+</svg>

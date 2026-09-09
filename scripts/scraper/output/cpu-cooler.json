@@ -1,0 +1,305 @@
+[
+  {
+    "categorySlug": "cpu-cooler",
+    "manufacturer": "NZXT",
+    "modelName": "NZXT Kraken Elite 360 RGB Liquid Cooler with LCD Display",
+    "partNumber": "RL-KN36E-B1",
+    "socket": "LGA1700 / AM5 / AM4 / LGA1200",
+    "formFactor": "360mm AIO Liquid Cooler",
+    "estimatedWattage": 20,
+    "basePrice": 279.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/61fWqM1F5LL._AC_SL1500_.jpg",
+    "specs": {
+      "RadiatorSize": "360mm (120 x 394 x 27mm)",
+      "Screen": "2.36\" Wide-Angle TFT-LCD (640x640, 60 Hz)",
+      "Fans": "3x F120 RGB Core (500-1,800 RPM)",
+      "PumpSpeed": "800 - 2,800 RPM",
+      "NoiseLevel": "17.9 - 30.6 dBA",
+      "MaxTdp": "300W+"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0BY3HNM12",
+        "defaultPrice": 279.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16835146110",
+        "defaultPrice": 274.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/61fWqM1F5LL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0BY3HNM12",
+        "price": 279.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:33.465Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16835146110",
+        "price": 274.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:32.481Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:33.465Z"
+  },
+  {
+    "categorySlug": "cpu-cooler",
+    "manufacturer": "Corsair",
+    "modelName": "Corsair iCUE LINK H150i RGB 360mm Liquid CPU Cooler",
+    "partNumber": "CW-9061003-WW",
+    "socket": "LGA1700 / AM5 / AM4",
+    "formFactor": "360mm AIO Liquid Cooler",
+    "estimatedWattage": 22,
+    "basePrice": 239.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/71X8k8X4+UL._AC_SL1500_.jpg",
+    "specs": {
+      "RadiatorSize": "360mm Aluminum",
+      "Fans": "3x QX120 RGB Magnetic Dome Fans",
+      "SingleCableSystem": "iCUE LINK Single-Cable Ecosystem",
+      "PumpSpeed": "PWM Controlled High Flow Pump",
+      "NoiseLevel": "10 - 36 dBA",
+      "MaxTdp": "300W+"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0C68853X4",
+        "defaultPrice": 239.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16835181362",
+        "defaultPrice": 234.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/71X8k8X4+UL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0C68853X4",
+        "price": 239.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:32.650Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16835181362",
+        "price": 234.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:32.491Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:32.650Z"
+  },
+  {
+    "categorySlug": "cpu-cooler",
+    "manufacturer": "Arctic",
+    "modelName": "Arctic Liquid Freezer III 360 A-RGB High Performance AIO",
+    "partNumber": "ACFRE00144A",
+    "socket": "LGA1700 / LGA1851 / AM5 / AM4",
+    "formFactor": "360mm Extra-Thick AIO (38mm Radiator)",
+    "estimatedWattage": 18,
+    "basePrice": 109.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/61fWqE8jYLL._AC_SL1500_.jpg",
+    "specs": {
+      "RadiatorSize": "360mm (38mm Thick Radiator)",
+      "VrmFan": "Dedicated 60mm VRM Cooling Fan on Pump Block",
+      "Fans": "3x P12 PWM PST A-RGB (200-2,000 RPM)",
+      "ContactFrame": "Includes Intel LGA1700 Contact Frame",
+      "NoiseLevel": "0.3 Sone (Whisper Quiet)",
+      "MaxTdp": "320W+"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B09VH1DKM5",
+        "defaultPrice": 109.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16835186266",
+        "defaultPrice": 104.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/61fWqE8jYLL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B09VH1DKM5",
+        "price": 109.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:33.430Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16835186266",
+        "price": 104.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:32.498Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:33.430Z"
+  },
+  {
+    "categorySlug": "cpu-cooler",
+    "manufacturer": "Thermalright",
+    "modelName": "Thermalright Peerless Assassin 120 SE Dual-Tower Air Cooler",
+    "partNumber": "PA120-SE-BLACK",
+    "socket": "LGA1700 / AM5 / AM4 / LGA1200",
+    "formFactor": "Dual-Tower Air Cooler (155mm Height)",
+    "estimatedWattage": 6,
+    "basePrice": 34.9,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/71W8Q8p+YQL._AC_SL1500_.jpg",
+    "specs": {
+      "Design": "Dual Tower 6x 6mm AGHP Heatpipes",
+      "Fans": "2x TL-C12C-S 120mm PWM (1550 RPM)",
+      "NoiseLevel": "25.6 dB(A)",
+      "BasePlate": "C1100 Pure Copper Nickel Plated",
+      "MaxTdp": "245W"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B09LGY38L4",
+        "defaultPrice": 34.9
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16835608029",
+        "defaultPrice": 33.9
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/71W8Q8p+YQL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B09LGY38L4",
+        "price": 34.9,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:32.668Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16835608029",
+        "price": 33.9,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:32.508Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:32.668Z"
+  },
+  {
+    "categorySlug": "cpu-cooler",
+    "manufacturer": "Noctua",
+    "modelName": "Noctua NH-D15 chromax.black Dual-Tower Air Cooler",
+    "partNumber": "NH-D15-CH-BK",
+    "socket": "LGA1700 / AM5 / AM4 / LGA1200",
+    "formFactor": "Flagship Dual-Tower Air (165mm Height)",
+    "estimatedWattage": 8,
+    "basePrice": 119.95,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/71X8Y8W8kQL._AC_SL1500_.jpg",
+    "specs": {
+      "Design": "Dual Tower 6-Heatpipe Nickel-Plated Copper",
+      "Fans": "2x NF-A15 HS-PWM 140mm (300-1500 RPM)",
+      "NoiseLevel": "24.6 dB(A) max (19.2 with L.N.A.)",
+      "Color": "Stealth All-Black",
+      "MaxTdp": "260W+",
+      "Warranty": "6 Years Noctua Warranty"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B07Y87YHRH",
+        "defaultPrice": 119.95
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16835608089",
+        "defaultPrice": 116.95
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/71X8Y8W8kQL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B07Y87YHRH",
+        "price": 119.95,
+        "inStock": false,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:34.303Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16835608089",
+        "price": 116.95,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:32.522Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:34.303Z"
+  },
+  {
+    "categorySlug": "cpu-cooler",
+    "manufacturer": "DeepCool",
+    "modelName": "DeepCool AK620 High-Performance Dual-Tower Cooler",
+    "partNumber": "R-AK620-BKNNMT-G",
+    "socket": "LGA1700 / AM5 / AM4 / LGA1200",
+    "formFactor": "Dual-Tower Air (160mm Height)",
+    "estimatedWattage": 6,
+    "basePrice": 59.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/61kM2T+T3LL._AC_SL1500_.jpg",
+    "specs": {
+      "Design": "Dual Tower Matrix Fin Array 6x Heatpipes",
+      "Fans": "2x 120mm FDB PWM Fans (500-1850 RPM)",
+      "NoiseLevel": "28 dBA",
+      "MaxTdp": "260W"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B09CSXS3X4",
+        "defaultPrice": 59.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16835856200",
+        "defaultPrice": 56.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/61kM2T+T3LL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B09CSXS3X4",
+        "price": 59.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:32.705Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16835856200",
+        "price": 56.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:32.559Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:32.705Z"
+  }
+]

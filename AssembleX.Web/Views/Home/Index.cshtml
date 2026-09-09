@@ -1,0 +1,251 @@
+@model AssembleX.Web.Models.HomeViewModel
+@{
+    ViewData["Title"] = "Intelligent PC Marketplace & Custom Rig Studio";
+}
+
+<div class="container my-3">
+    <!-- Hero Banner -->
+    <div class="hero-banner p-4 p-md-5 mb-5 text-white border border-dark-subtle shadow position-relative overflow-hidden">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-1 rounded-pill mb-3 fw-semibold">
+                    <i class="bi bi-cpu-fill me-1"></i>Next-Gen Hardware Architecture
+                </span>
+                <h1 class="display-4 fw-extrabold tracking-tight mb-3">
+                    Design Your Dream Rig with <span class="text-primary">AssembleX</span>
+                </h1>
+                <p class="lead text-secondary-emphasis mb-4">
+                    Explore top-tier CPUs, GPUs, motherboards, and memory. Calculate real-time wattage draw, track multi-retailer live prices, and assemble custom PC builds with confidence.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="/dashboard/builds" class="btn btn-primary btn-lg px-4 py-2 rounded-pill shadow-sm btn-primary-gradient">
+                        <i class="bi bi-tools me-2"></i>Launch Builder Studio
+                    </a>
+                    <a href="/marketplace" class="btn btn-outline-light btn-lg px-4 py-2 rounded-pill">
+                        <i class="bi bi-shop me-2"></i>Explore Marketplace
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-5 d-none d-lg-block text-center">
+                <div class="p-4 bg-dark-subtle bg-opacity-50 border border-secondary-subtle rounded-4 shadow-lg text-start">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1"><i class="bi bi-lightning-charge-fill me-1"></i>Live Compatibility Engine</span>
+                        <span class="small text-muted mono-font">ESTIMATED POWER</span>
+                    </div>
+                    <div class="watt-meter-container mb-2">
+                        <div class="watt-meter-bar" style="width: 65%;"></div>
+                    </div>
+                    <div class="d-flex justify-content-between small text-secondary mono-font mb-3">
+                        <span>Current Draw: <strong>485W</strong></span>
+                        <span>Rec. PSU: <strong>750W Gold</strong></span>
+                    </div>
+                    <div class="p-2 bg-black bg-opacity-40 rounded-3 border border-dark small">
+                        <div class="d-flex justify-content-between text-secondary mb-1">
+                            <span><i class="bi bi-check2-circle text-success me-1"></i>Socket Match</span>
+                            <span class="text-white">AMD AM5</span>
+                        </div>
+                        <div class="d-flex justify-content-between text-secondary">
+                            <span><i class="bi bi-check2-circle text-success me-1"></i>Form Factor</span>
+                            <span class="text-white">ATX Mid-Tower</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Stats Metric Strip -->
+    <div class="row g-3 mb-5 text-center">
+        <div class="col-md-4">
+            <div class="card bg-dark border-dark-subtle p-3 rounded-4 shadow-sm">
+                <div class="fs-3 fw-bold text-primary mono-font">@Model.TotalComponents+</div>
+                <div class="text-secondary small fw-medium text-uppercase">Active Hardware Components</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-dark border-dark-subtle p-3 rounded-4 shadow-sm">
+                <div class="fs-3 fw-bold text-success mono-font">@Model.TotalBuilds+</div>
+                <div class="text-secondary small fw-medium text-uppercase">Custom Rigs Assembled</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-dark border-dark-subtle p-3 rounded-4 shadow-sm">
+                <div class="fs-3 fw-bold text-info mono-font">3 Stores</div>
+                <div class="text-secondary small fw-medium text-uppercase">Price Comparisons Tracked</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hardware Categories Visual Grid -->
+    <div class="mb-5">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <h2 class="h3 fw-bold mb-1"><i class="bi bi-grid-fill text-primary me-2"></i>Hardware Categories</h2>
+                <p class="text-secondary mb-0">Browse by component category for high-performance builds</p>
+            </div>
+            <a href="/marketplace" class="btn btn-sm btn-outline-secondary rounded-pill">
+                View All Categories <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+
+        <div class="row g-3">
+            @foreach (var cat in Model.Categories)
+            {
+                <div class="col-6 col-md-4 col-lg-3">
+                    <a href="/marketplace/@cat.Slug" class="card bg-dark border-dark-subtle text-decoration-none card-hover p-3 rounded-4 h-100 d-flex flex-column justify-content-between">
+                        <div class="d-flex align-items-center gap-3 mb-2">
+                            <div class="p-3 bg-primary bg-opacity-10 text-primary rounded-3 fs-4">
+                                <i class="bi @cat.IconClass"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold text-white mb-0">@cat.Name</h6>
+                                <span class="small text-secondary">@cat.ComponentCount parts</span>
+                            </div>
+                        </div>
+                        <div class="small text-muted text-truncate mt-1">@cat.Description</div>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Featured Hardware Components -->
+    <div class="mb-5">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <h2 class="h3 fw-bold mb-1"><i class="bi bi-star-fill text-warning me-2"></i>Featured Hardware</h2>
+                <p class="text-secondary mb-0">Top-rated enthusiast and budget hardware parts</p>
+            </div>
+            <a href="/marketplace" class="btn btn-sm btn-outline-secondary rounded-pill">
+                View Marketplace <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var comp in Model.FeaturedComponents)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card bg-dark border-dark-subtle rounded-4 card-hover h-100 overflow-hidden shadow-sm d-flex flex-column">
+                        <div class="position-relative bg-black bg-opacity-50 p-3 text-center" style="height: 180px;">
+                            <img src="@comp.ImageUrl" alt="@comp.ModelName" class="h-100 w-100 object-fit-contain rounded-3" onerror="this.onerror=null; this.src='@comp.BackupSvgUrl';" />
+                            <span class="badge bg-primary position-absolute top-0 start-0 m-3 rounded-pill">@comp.CategoryName</span>
+                            <span class="badge bg-secondary-subtle text-secondary-emphasis position-absolute top-0 end-0 m-3 rounded-pill mono-font">@comp.EstimatedWattage W</span>
+                        </div>
+                        <div class="card-body d-flex flex-column p-4">
+                            <div class="small text-secondary mb-1">@comp.ManufacturerName</div>
+                            <h5 class="fw-bold text-white mb-2 text-truncate" title="@comp.ModelName">@comp.ModelName</h5>
+                            
+                            <div class="d-flex gap-2 mb-3">
+                                @if (!string.IsNullOrEmpty(comp.Socket))
+                                {
+                                    <span class="spec-badge"><i class="bi bi-cpu me-1"></i>@comp.Socket</span>
+                                }
+                                @if (!string.IsNullOrEmpty(comp.FormFactor))
+                                {
+                                    <span class="spec-badge"><i class="bi bi-aspect-ratio me-1"></i>@comp.FormFactor</span>
+                                }
+                            </div>
+
+                            <div class="mt-auto pt-3 border-top border-dark-subtle d-flex justify-content-between align-items-center">
+                                <div>
+                                    <div class="small text-muted">Base Price</div>
+                                    <div class="fs-5 fw-bold text-success mono-font">$@comp.BasePrice.ToString("F2")</div>
+                                </div>
+                                <a href="/marketplace/parts/@comp.Id" class="btn btn-outline-primary btn-sm rounded-pill px-3">
+                                    Details <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Trending Community Builds -->
+    <div class="mb-5">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <h2 class="h3 fw-bold mb-1"><i class="bi bi-fire text-danger me-2"></i>Trending Community Builds</h2>
+                <p class="text-secondary mb-0">Custom rigs designed and shared by builders</p>
+            </div>
+            <a href="/marketplace/community" class="btn btn-sm btn-outline-secondary rounded-pill">
+                View All Community Builds <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var build in Model.TrendingBuilds)
+            {
+                var rigImage = build.EstimatedPerformanceTier switch
+                {
+                    AssembleX.Core.Enums.PerformanceTier.EntryLevel or AssembleX.Core.Enums.PerformanceTier.Budget => "/images/rigs/rig-budget.svg",
+                    AssembleX.Core.Enums.PerformanceTier.MidRange => "/images/rigs/rig-midrange.svg",
+                    AssembleX.Core.Enums.PerformanceTier.HighEnd => "/images/rigs/rig-highend.svg",
+                    AssembleX.Core.Enums.PerformanceTier.Enthusiast => "/images/rigs/rig-enthusiast.svg",
+                    _ => "/images/rigs/rig-default.svg"
+                };
+
+                var tierBadgeClass = build.EstimatedPerformanceTier switch
+                {
+                    AssembleX.Core.Enums.PerformanceTier.Budget or AssembleX.Core.Enums.PerformanceTier.EntryLevel => "bg-info-subtle text-info border-info-subtle",
+                    AssembleX.Core.Enums.PerformanceTier.MidRange => "bg-teal-subtle text-teal border-teal-subtle text-success border-success-subtle",
+                    AssembleX.Core.Enums.PerformanceTier.HighEnd => "bg-primary-subtle text-primary border-primary-subtle",
+                    AssembleX.Core.Enums.PerformanceTier.Enthusiast => "bg-warning-subtle text-warning border-warning-subtle",
+                    _ => "bg-secondary-subtle text-secondary border-secondary-subtle"
+                };
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="build-card-showcase h-100 shadow-sm">
+                        <div class="showcase-banner">
+                            <div class="showcase-badge-top-left">
+                                <span class="badge @tierBadgeClass border rounded-pill px-3 py-1 shadow-sm">
+                                    <i class="bi bi-lightning-charge-fill me-1"></i>@build.EstimatedPerformanceTier
+                                </span>
+                            </div>
+                            <div class="showcase-badge-top-right">
+                                <span class="badge bg-dark bg-opacity-75 text-secondary border border-secondary-subtle rounded-pill px-2 py-1 mono-font shadow-sm">
+                                    @build.ShareCode
+                                </span>
+                            </div>
+                            <img src="@rigImage" alt="PC Case" class="showcase-banner-img" />
+                        </div>
+
+                        <div class="showcase-body justify-content-between">
+                            <div>
+                                <h5 class="fw-bold text-white mb-1 text-truncate" title="@build.BuildName">
+                                    <a href="/builds/@build.ShareCode" class="text-white text-decoration-none hover-primary">
+                                        @build.BuildName
+                                    </a>
+                                </h5>
+                                <p class="small text-secondary mb-2">By <strong>@(build.UserDisplayName ?? "AssembleX Builder")</strong> &bull; @build.CreatedAtUtc.ToString("MMM dd, yyyy")</p>
+                                <p class="text-secondary-emphasis small mb-3 text-truncate-2" style="min-height: 38px;">@(build.Description ?? "No description provided.")</p>
+
+                                <div class="d-flex flex-wrap gap-2 mb-3">
+                                    <span class="spec-badge"><i class="bi bi-lightning-charge text-warning me-1"></i>@build.TotalWattage W</span>
+                                    <span class="spec-badge"><i class="bi bi-cpu text-info me-1"></i>@build.ItemCount Parts</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-3 border-top border-dark-subtle">
+                                <div class="d-flex justify-content-between align-items-baseline mb-3">
+                                    <span class="text-secondary small fw-semibold">Est. Total Price</span>
+                                    <span class="fs-4 fw-bold text-success mono-font">$@build.TotalPrice.ToString("F2")</span>
+                                </div>
+
+                                <div class="d-flex justify-content-between gap-2">
+                                    <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3" onclick="copyShareCode('@build.ShareCode')" title="Copy Share Link">
+                                        <i class="bi bi-share me-1"></i>Share
+                                    </button>
+                                    <a href="/builds/@build.ShareCode" class="btn btn-primary btn-sm rounded-pill px-4 flex-grow-1 btn-primary-gradient fw-semibold">
+                                        <i class="bi bi-eye me-1"></i>View Build
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

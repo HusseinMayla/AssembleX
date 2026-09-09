@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="AssembleX.Core/AssembleX.Core.csproj" />
+  <Project Path="AssembleX.Infrastructure/AssembleX.Infrastructure.csproj" />
+  <Project Path="AssembleX.Services/AssembleX.Services.csproj" />
+  <Project Path="AssembleX.Tests/AssembleX.Tests.csproj" />
+  <Project Path="AssembleX.Web/AssembleX.Web.csproj" />
+</Solution>

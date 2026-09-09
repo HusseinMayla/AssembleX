@@ -1,0 +1,341 @@
+@model AssembleX.Web.Models.BuilderViewModel
+@{
+    ViewData["Title"] = "Interactive PC Rig Builder";
+}
+
+<div class="container my-4">
+    <!-- Header & Summary Bar -->
+    <div class="row g-4 align-items-center mb-4">
+        <div class="col-lg-6">
+            <h1 class="h2 fw-bold text-white mb-1"><i class="bi bi-tools text-primary me-2"></i>Interactive PC Rig Builder</h1>
+            <p class="text-secondary mb-0">Configure your custom computer build with real-time wattage and price calculations.</p>
+        </div>
+        <div class="col-lg-6">
+            <div class="card bg-dark border-dark-subtle p-3 rounded-4 shadow-sm">
+                <div class="row align-items-center g-3">
+                    <div class="col-6 border-end border-dark-subtle">
+                        <span class="small text-secondary text-uppercase mono-font d-block">Estimated Power Draw</span>
+                        <div class="d-flex align-items-baseline gap-2">
+                            <span class="fs-3 fw-bold text-warning mono-font" id="totalWattageDisplay">@Model.TotalWattage</span>
+                            <span class="text-secondary mono-font">Watts</span>
+                        </div>
+                        <div class="watt-meter-container mt-1">
+                            <div class="watt-meter-bar" id="wattMeterBar" style="width: @Math.Min(100, (Model.TotalWattage / 850.0 * 100))%;"></div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <span class="small text-secondary text-uppercase mono-font d-block">Total Estimated Cost</span>
+                        <div class="fs-3 fw-bold text-success mono-font" id="totalPriceDisplay">$@Model.TotalPrice.ToString("F2")</div>
+                        <span class="small text-muted mono-font" id="recPsuDisplay">Rec. PSU: @(Math.Max(550, (int)Math.Ceiling(Model.TotalWattage * 1.3 / 50.0) * 50))W</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Build Metadata & Actions -->
+    <div class="card bg-dark border-dark-subtle p-4 rounded-4 shadow-sm mb-4">
+        <div class="row g-3 align-items-center">
+            <div class="col-md-5">
+                <label class="form-label small text-secondary fw-semibold">Rig / Build Name</label>
+                <input type="text" id="buildNameInput" class="form-control bg-dark-subtle border-secondary-subtle" value="@Model.BuildName" placeholder="e.g. My Next-Gen Gaming Rig" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small text-secondary fw-semibold">Description (Optional)</label>
+                <input type="text" id="buildDescriptionInput" class="form-control bg-dark-subtle border-secondary-subtle" value="@Model.Description" placeholder="e.g. 1440p High-FPS Cyberpunk Build" />
+            </div>
+            <div class="col-md-3 text-md-end pt-md-4">
+                <button type="button" class="btn btn-primary rounded-pill px-4 shadow-sm btn-primary-gradient w-100" id="saveBuildBtn">
+                    <i class="bi bi-save me-1"></i>Save Custom Build
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slot Rows -->
+    <div class="card bg-dark border-dark-subtle rounded-4 shadow-sm overflow-hidden mb-5">
+        <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle mb-0">
+                <thead class="text-secondary small bg-black bg-opacity-30">
+                    <tr>
+                        <th style="width: 20%;">Component Slot</th>
+                        <th style="width: 45%;">Selected Hardware Part</th>
+                        <th style="width: 12%;" class="text-center">Power (W)</th>
+                        <th style="width: 13%;" class="text-end">Base Price</th>
+                        <th style="width: 10%;" class="text-end">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var slot in Model.Slots)
+                    {
+                        var slotId = $"slot_{slot.CategorySlug}";
+                        var hasComponent = slot.SelectedComponent != null;
+
+                        <tr class="builder-slot-row" id="row_@slot.CategorySlug" data-slot="@slot.CategorySlug" data-slot-type="@((int)slot.SlotType)" data-comp-id="@(slot.SelectedComponent?.Id ?? 0)" data-comp-price="@(slot.SelectedComponent?.BasePrice ?? 0)" data-comp-wattage="@(slot.SelectedComponent?.EstimatedWattage ?? 0)">
+                            <td class="fw-semibold">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="p-2 bg-primary bg-opacity-10 text-primary rounded-3">
+                                        <i class="bi @slot.IconClass"></i>
+                                    </div>
+                                    <div>
+                                        <span class="text-white">@slot.Title</span>
+                                        @if (slot.IsRequired)
+                                        {
+                                            <span class="text-danger small">*</span>
+                                        }
+                                    </div>
+                                </div>
+                            </td>
+                            <td id="info_@slot.CategorySlug">
+                                @if (hasComponent)
+                                {
+                                    <div class="d-flex align-items-center gap-3">
+                                        <img src="@slot.SelectedComponent!.ImageUrl" class="rounded object-fit-contain bg-black bg-opacity-30 p-1" style="width: 45px; height: 45px;" onerror="this.onerror=null; this.src='@slot.SelectedComponent!.BackupSvgUrl';" />
+                                        <div>
+                                            <a asp-controller="Catalog" asp-action="Details" asp-route-id="@slot.SelectedComponent.Id" target="_blank" class="fw-bold text-white text-decoration-none hover-primary">
+                                                @slot.SelectedComponent.ModelName
+                                            </a>
+                                            <div class="small text-secondary">@slot.SelectedComponent.ManufacturerName</div>
+                                        </div>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <span class="text-secondary small fst-italic"><i class="bi bi-dash-circle me-1"></i>No part selected</span>
+                                }
+                            </td>
+                            <td class="text-center mono-font text-warning" id="watt_@slot.CategorySlug">
+                                @(hasComponent ? $"{slot.SelectedComponent!.EstimatedWattage} W" : "-")
+                            </td>
+                            <td class="text-end mono-font text-success fw-bold" id="price_@slot.CategorySlug">
+                                @(hasComponent ? $"${slot.SelectedComponent!.BasePrice:F2}" : "-")
+                            </td>
+                            <td class="text-end" id="action_@slot.CategorySlug">
+                                @if (hasComponent)
+                                {
+                                    <div class="btn-group btn-group-sm">
+                                        <button type="button" class="btn btn-outline-secondary rounded-pill me-1" onclick="openPickerModal('@slot.CategorySlug', '@slot.Title')">Change</button>
+                                        <button type="button" class="btn btn-outline-danger rounded-pill" onclick="removePart('@slot.CategorySlug')"><i class="bi bi-trash"></i></button>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <button type="button" class="btn btn-primary btn-sm rounded-pill px-3" onclick="openPickerModal('@slot.CategorySlug', '@slot.Title')">
+                                        <i class="bi bi-plus-lg me-1"></i>Choose
+                                    </button>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Component Picker Modal -->
+<div class="modal fade" id="pickerModal" tabindex="-1" aria-labelledby="pickerModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content bg-dark border-dark-subtle text-white">
+            <div class="modal-header border-dark-subtle">
+                <h5 class="modal-title" id="pickerModalLabel"><i class="bi bi-plus-circle-fill text-primary me-2"></i>Select Component</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-3">
+                <div class="input-group mb-3">
+                    <span class="input-group-text bg-dark-subtle border-secondary-subtle text-secondary"><i class="bi bi-search"></i></span>
+                    <input type="text" id="modalSearchInput" class="form-control bg-dark-subtle border-secondary-subtle" placeholder="Filter by brand, model name, or socket..." onkeyup="filterModalList()" />
+                </div>
+                <div id="modalLoading" class="text-center py-4">
+                    <div class="spinner-border text-primary" role="status"></div>
+                    <p class="small text-secondary mt-2">Loading compatible hardware catalog...</p>
+                </div>
+                <div id="modalItemsList" class="list-group list-group-flush gap-2"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    let activeSlotSlug = '';
+    let cachedComponents = [];
+
+    function openPickerModal(slug, title) {
+        activeSlotSlug = slug;
+        document.getElementById('pickerModalLabel').innerText = 'Select ' + title;
+        document.getElementById('modalSearchInput').value = '';
+        document.getElementById('modalLoading').classList.remove('d-none');
+        document.getElementById('modalItemsList').innerHTML = '';
+
+        const modal = new bootstrap.Modal(document.getElementById('pickerModal'));
+        modal.show();
+
+        fetch('/Builder/ApiGetSlotOptions?categorySlug=' + slug)
+            .then(res => res.json())
+            .then(data => {
+                cachedComponents = data;
+                document.getElementById('modalLoading').classList.add('d-none');
+                renderModalList(data);
+            })
+            .catch(err => {
+                document.getElementById('modalLoading').classList.add('d-none');
+                document.getElementById('modalItemsList').innerHTML = '<div class="alert alert-danger">Error loading parts.</div>';
+            });
+    }
+
+    function renderModalList(items) {
+        const container = document.getElementById('modalItemsList');
+        if (!items || items.length === 0) {
+            container.innerHTML = '<div class="p-3 text-secondary text-center">No parts found for this category.</div>';
+            return;
+        }
+
+        let html = '';
+        items.forEach(item => {
+            html += `
+                <div class="list-group-item bg-dark-subtle border border-dark-subtle rounded-3 p-3 d-flex align-items-center justify-content-between card-hover modal-item-row" data-name="${item.modelName.toLowerCase()} ${item.manufacturerName.toLowerCase()}">
+                    <div class="d-flex align-items-center gap-3">
+                        <img src="${item.imageUrl || item.backupSvgUrl || '/images/components/default-component.svg'}" class="rounded object-fit-contain bg-black bg-opacity-40 p-1" style="width: 50px; height: 50px;" onerror="this.onerror=null; this.src='${item.backupSvgUrl || '/images/components/default-component.svg'}';" />
+                        <div>
+                            <h6 class="fw-bold text-white mb-0">${item.modelName}</h6>
+                            <div class="small text-secondary">${item.manufacturerName} &bull; <span class="text-warning mono-font">${item.estimatedWattage}W</span> ${item.socket ? `&bull; Socket: ${item.socket}` : ''}</div>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="fs-5 fw-bold text-success mono-font">$${item.basePrice.toFixed(2)}</div>
+                        <button type="button" class="btn btn-primary btn-sm rounded-pill px-3" onclick='selectPart(${JSON.stringify(item)})'>Select</button>
+                    </div>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+    }
+
+    function filterModalList() {
+        const query = document.getElementById('modalSearchInput').value.toLowerCase();
+        const filtered = cachedComponents.filter(c => c.modelName.toLowerCase().includes(query) || c.manufacturerName.toLowerCase().includes(query));
+        renderModalList(filtered);
+    }
+
+    function selectPart(part) {
+        const row = document.getElementById('row_' + activeSlotSlug);
+        row.setAttribute('data-comp-id', part.id);
+        row.setAttribute('data-comp-price', part.basePrice);
+        row.setAttribute('data-comp-wattage', part.estimatedWattage);
+
+        const backupSvg = part.backupSvgUrl || '/images/components/default-component.svg';
+        document.getElementById('info_' + activeSlotSlug).innerHTML = `
+            <div class="d-flex align-items-center gap-3">
+                <img src="${part.imageUrl || backupSvg}" class="rounded object-fit-contain bg-black bg-opacity-30 p-1" style="width: 45px; height: 45px;" onerror="this.onerror=null; this.src='${backupSvg}';" />
+                <div>
+                    <a href="/Catalog/Details/${part.id}" target="_blank" class="fw-bold text-white text-decoration-none hover-primary">${part.modelName}</a>
+                    <div class="small text-secondary">${part.manufacturerName}</div>
+                </div>
+            </div>
+        `;
+        document.getElementById('watt_' + activeSlotSlug).innerText = part.estimatedWattage + ' W';
+        document.getElementById('price_' + activeSlotSlug).innerText = '$' + part.basePrice.toFixed(2);
+
+        document.getElementById('action_' + activeSlotSlug).innerHTML = `
+            <div class="btn-group btn-group-sm">
+                <button type="button" class="btn btn-outline-secondary rounded-pill me-1" onclick="openPickerModal('${activeSlotSlug}', '')">Change</button>
+                <button type="button" class="btn btn-outline-danger rounded-pill" onclick="removePart('${activeSlotSlug}')"><i class="bi bi-trash"></i></button>
+            </div>
+        `;
+
+        bootstrap.Modal.getInstance(document.getElementById('pickerModal')).hide();
+        recalculateTotals();
+    }
+
+    function removePart(slug) {
+        const row = document.getElementById('row_' + slug);
+        row.setAttribute('data-comp-id', '0');
+        row.setAttribute('data-comp-price', '0');
+        row.setAttribute('data-comp-wattage', '0');
+
+        document.getElementById('info_' + slug).innerHTML = '<span class="text-secondary small fst-italic"><i class="bi bi-dash-circle me-1"></i>No part selected</span>';
+        document.getElementById('watt_' + slug).innerText = '-';
+        document.getElementById('price_' + slug).innerText = '-';
+        document.getElementById('action_' + slug).innerHTML = `<button type="button" class="btn btn-primary btn-sm rounded-pill px-3" onclick="openPickerModal('${slug}', '')"><i class="bi bi-plus-lg me-1"></i>Choose</button>`;
+
+        recalculateTotals();
+    }
+
+    function recalculateTotals() {
+        let totalWattage = 0;
+        let totalPrice = 0;
+
+        document.querySelectorAll('.builder-slot-row').forEach(row => {
+            const price = parseFloat(row.getAttribute('data-comp-price') || 0);
+            const wattage = parseInt(row.getAttribute('data-comp-wattage') || 0);
+            totalPrice += price;
+            totalWattage += wattage;
+        });
+
+        document.getElementById('totalWattageDisplay').innerText = totalWattage;
+        document.getElementById('totalPriceDisplay').innerText = '$' + totalPrice.toFixed(2);
+
+        const pct = Math.min(100, Math.round(totalWattage / 850 * 100));
+        document.getElementById('wattMeterBar').style.width = pct + '%';
+
+        const recPsu = Math.max(550, Math.ceil(totalWattage * 1.3 / 50) * 50);
+        document.getElementById('recPsuDisplay').innerText = 'Rec. PSU: ' + recPsu + 'W';
+    }
+
+    document.getElementById('saveBuildBtn').addEventListener('click', function () {
+        const buildName = document.getElementById('buildNameInput').value.trim();
+        const description = document.getElementById('buildDescriptionInput').value.trim();
+
+        if (!buildName) {
+            alert('Please enter a name for your custom build.');
+            return;
+        }
+
+        const items = [];
+        document.querySelectorAll('.builder-slot-row').forEach(row => {
+            const compId = parseInt(row.getAttribute('data-comp-id') || 0);
+            const slotType = parseInt(row.getAttribute('data-slot-type') || 1);
+            if (compId > 0) {
+                items.push({ componentId: compId, slotType: slotType, quantity: 1 });
+            }
+        });
+
+        if (items.length === 0) {
+            alert('Please choose at least one hardware component for your build.');
+            return;
+        }
+
+        const payload = {
+            buildName: buildName,
+            description: description,
+            isPublic: true,
+            items: items
+        };
+
+        fetch('/Builder/Save', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]')?.value || ''
+            },
+            body: JSON.stringify(payload)
+        })
+        .then(res => {
+            if (res.status === 401) {
+                window.location.href = '/Account/Login?ReturnUrl=/Builder';
+                return null;
+            }
+            return res.json();
+        })
+        .then(data => {
+            if (data && data.success) {
+                window.location.href = '/CommunityBuilds/Details?shareCode=' + data.shareCode;
+            } else if (data) {
+                alert('Error saving build: ' + (data.message || 'Unknown error'));
+            }
+        })
+        .catch(err => alert('Failed to save build. Please check your network connection.'));
+    });
+</script>
+}

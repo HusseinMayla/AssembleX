@@ -1,0 +1,194 @@
+[
+  {
+    "model": "AMD Ryzen 7 7800X3D",
+    "category": "cpu",
+    "partNumber": "100-100000910WOF",
+    "stores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0BTZB7F88",
+        "price": null,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T16:13:01.728Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16819113793",
+        "price": null,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T16:13:03.722Z"
+      },
+      {
+        "storeName": "B&H Photo",
+        "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=AMD+Ryzen+7+7800X3D",
+        "price": null,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T16:13:16.146Z"
+      }
+    ]
+  },
+  {
+    "model": "Intel Core i9-14900K",
+    "category": "cpu",
+    "partNumber": "BX8071514900K",
+    "stores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0CGJDKFZ1",
+        "price": null,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T16:13:28.543Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16819118462",
+        "price": null,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T16:13:29.332Z"
+      }
+    ]
+  },
+  {
+    "model": "NVIDIA GeForce RTX 4080 SUPER 16GB",
+    "category": "gpu",
+    "partNumber": "RTX4080S-16G-FE",
+    "stores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0CSG6Z9X2",
+        "price": null,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T16:13:41.742Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16814132095",
+        "price": null,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T16:13:43.220Z"
+      }
+    ]
+  },
+  {
+    "model": "Sapphire NITRO+ AMD Radeon RX 7900 XTX 24GB",
+    "category": "gpu",
+    "partNumber": "11322-01-20G",
+    "stores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0BNLSW23M",
+        "price": null,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T16:13:55.626Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16814202428",
+        "price": 399.99,
+        "inStock": true,
+        "imageUrl": "https://c1.neweggimages.com/productimage/nb640/14-202-428-V02.jpg",
+        "scrapedAtUtc": "2026-08-15T16:13:56.457Z"
+      }
+    ]
+  },
+  {
+    "model": "ASUS Dual GeForce RTX 4070 SUPER OC 12GB",
+    "category": "gpu",
+    "partNumber": "DUAL-RTX4070S-O12G",
+    "stores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0CQRX9ZKY",
+        "price": null,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T16:14:07.324Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16814126686",
+        "price": 239.99,
+        "inStock": true,
+        "imageUrl": "https://c1.neweggimages.com/productimage/nb640/14-126-686-13.png",
+        "scrapedAtUtc": "2026-08-15T16:14:08.917Z"
+      }
+    ]
+  },
+  {
+    "model": "Corsair Vengeance RGB DDR5 32GB (2x16GB) 6000MHz CL30",
+    "category": "ram",
+    "partNumber": "CMH32GX5M2B6000C30",
+    "stores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0B15DC2HN",
+        "price": null,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T16:14:14.160Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16820236828",
+        "price": 239.99,
+        "inStock": true,
+        "imageUrl": "https://c1.neweggimages.com/productimage/nb640/20-982-014-05.jpg",
+        "scrapedAtUtc": "2026-08-15T16:14:17.672Z"
+      }
+    ]
+  },
+  {
+    "model": "Samsung 990 PRO 2TB PCIe 4.0 NVMe M.2 SSD",
+    "category": "storage",
+    "partNumber": "MZ-V9P2T0B/AM",
+    "stores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0BHJJ9Y77",
+        "price": 389.99,
+        "inStock": true,
+        "imageUrl": "https://m.media-amazon.com/images/I/71OWtcxKgvL._AC_SX300_SY300_QL70_FMwebp_.jpg",
+        "scrapedAtUtc": "2026-08-15T16:14:25.741Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16820147861",
+        "price": 209.99,
+        "inStock": true,
+        "imageUrl": "https://c1.neweggimages.com/productimage/nb640/20-147-861-01.jpg",
+        "scrapedAtUtc": "2026-08-15T16:14:34.603Z"
+      }
+    ]
+  },
+  {
+    "model": "NZXT Kraken Elite 360 RGB Liquid Cooler with LCD Display",
+    "category": "cpu-cooler",
+    "partNumber": "RL-KN36E-B1",
+    "stores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0BY3HNM12",
+        "price": null,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T16:14:37.815Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16835146110",
+        "price": null,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T16:14:38.671Z"
+      }
+    ]
+  }
+]

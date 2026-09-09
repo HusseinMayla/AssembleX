@@ -1,0 +1,49 @@
+<!-- Quick Cart Offcanvas Drawer -->
+<div class="offcanvas offcanvas-end bg-dark text-white border-start border-dark-subtle shadow-lg" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel" style="width: 380px; max-width: 90vw;">
+    <div class="offcanvas-header border-bottom border-dark-subtle py-3">
+        <div class="d-flex align-items-center gap-2">
+            <div class="p-2 bg-primary bg-opacity-10 text-primary rounded-3">
+                <i class="bi bi-cart3 fs-5"></i>
+            </div>
+            <div>
+                <h5 class="offcanvas-title fw-bold mb-0" id="cartOffcanvasLabel">Saved Parts Scratchpad</h5>
+                <span class="small text-secondary" id="cartItemsSubtitle">0 parts saved</span>
+            </div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    
+    <div class="offcanvas-body d-flex flex-column p-3">
+        <!-- Empty State -->
+        <div id="cartEmptyState" class="text-center my-auto py-5 text-secondary">
+            <i class="bi bi-cart-x display-4 mb-3 d-block text-secondary"></i>
+            <h6 class="text-white fw-semibold">Your scratchpad is empty</h6>
+            <p class="small text-secondary mb-3">Browse the marketplace and save hardware components on the fly without commitment.</p>
+            <a href="/marketplace" class="btn btn-outline-primary btn-sm rounded-pill px-4" data-bs-dismiss="offcanvas">
+                <i class="bi bi-grid-3x3-gap me-1"></i>Explore Marketplace
+            </a>
+        </div>
+
+        <!-- Cart Items List Container -->
+        <div id="cartItemsList" class="flex-grow-1 overflow-y-auto pe-1 mb-3 d-none">
+            <!-- Dynamic Items Rendered by site.js -->
+        </div>
+
+        <!-- Footer / Convert to Rig Actions -->
+        <div id="cartFooter" class="pt-3 border-top border-dark-subtle mt-auto d-none">
+            <div class="d-flex justify-content-between align-items-baseline mb-3">
+                <span class="text-secondary small mono-font">ESTIMATED TOTAL</span>
+                <span class="fs-4 fw-bold text-success mono-font" id="cartTotalPrice">$0.00</span>
+            </div>
+            
+            <div class="d-grid gap-2">
+                <button type="button" class="btn btn-primary rounded-pill fw-semibold btn-primary-gradient shadow-sm" id="convertCartToRigBtn">
+                    <i class="bi bi-tools me-1"></i>Convert Cart into Custom Rig
+                </button>
+                <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill w-100" id="clearCartBtn">
+                    <i class="bi bi-trash me-1"></i>Clear Scratchpad
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

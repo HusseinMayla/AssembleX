@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGradHigh" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2e1065" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#090514" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="caseDarkHigh" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#18181b"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+    <linearGradient id="glassChamber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="#ec4899" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0.2"/>
+    </linearGradient>
+    <filter id="purpleGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <rect width="100%" height="100%" fill="url(#bgGradHigh)" rx="14"/>
+
+  <!-- Tech Grid Background -->
+  <g stroke="rgba(168, 85, 247, 0.08)" stroke-width="1">
+    <line x1="0" y1="70" x2="400" y2="70"/>
+    <line x1="0" y1="140" x2="400" y2="140"/>
+    <line x1="0" y1="210" x2="400" y2="210"/>
+    <line x1="100" y1="0" x2="100" y2="280"/>
+    <line x1="200" y1="0" x2="200" y2="280"/>
+    <line x1="300" y1="0" x2="300" y2="280"/>
+  </g>
+
+  <!-- Ambient Glow Behind Dual Chamber Chassis -->
+  <circle cx="200" cy="135" r="95" fill="#a855f7" opacity="0.25" filter="url(#purpleGlow)"/>
+  <circle cx="255" cy="140" r="50" fill="#ec4899" opacity="0.2" filter="url(#purpleGlow)"/>
+
+  <!-- Feet -->
+  <rect x="110" y="238" width="28" height="6" rx="2" fill="#27272a" stroke="#a855f7" stroke-width="0.8"/>
+  <rect x="262" y="238" width="28" height="6" rx="2" fill="#27272a" stroke="#a855f7" stroke-width="0.8"/>
+
+  <!-- Outer Chassis (Dual Chamber Aquarium Design) -->
+  <rect x="100" y="32" width="200" height="208" rx="10" fill="url(#caseDarkHigh)" stroke="#3f3f46" stroke-width="1.8"/>
+
+  <!-- Top 360mm AIO Radiator & 3x Fans -->
+  <rect x="115" y="38" width="170" height="14" rx="2" fill="#09090b" stroke="#52525b" stroke-width="0.8"/>
+  <circle cx="145" cy="45" r="5" fill="#a855f7" opacity="0.9"/>
+  <circle cx="195" cy="45" r="5" fill="#ec4899" opacity="0.9"/>
+  <circle cx="245" cy="45" r="5" fill="#3b82f6" opacity="0.9"/>
+
+  <!-- Seamless Front & Side Glass -->
+  <rect x="112" y="58" width="176" height="172" rx="6" fill="url(#glassChamber)" stroke="#a855f7" stroke-width="1.2"/>
+
+  <!-- Motherboard & 360mm AIO Pump Block with LCD screen -->
+  <rect x="120" y="70" width="105" height="95" rx="4" fill="#09090b" opacity="0.75"/>
+  <!-- AIO Pump Head with circular display -->
+  <circle cx="155" cy="98" r="14" fill="#18181b" stroke="#ec4899" stroke-width="2" filter="url(#purpleGlow)"/>
+  <circle cx="155" cy="98" r="10" fill="#09090b"/>
+  <text x="155" y="101" font-family="'JetBrains Mono', monospace" font-size="7" font-weight="700" fill="#a855f7" text-anchor="middle">48°C</text>
+  <!-- Braided AIO Water Tubes -->
+  <path d="M 165 92 Q 190 70 215 52" fill="none" stroke="#27272a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 165 104 Q 195 80 230 52" fill="none" stroke="#27272a" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- 4x DDR5 RGB RAM Sticks -->
+  <rect x="180" y="78" width="3.5" height="32" rx="1" fill="#ec4899" filter="url(#purpleGlow)"/>
+  <rect x="185" y="78" width="3.5" height="32" rx="1" fill="#a855f7" filter="url(#purpleGlow)"/>
+  <rect x="190" y="78" width="3.5" height="32" rx="1" fill="#6366f1" filter="url(#purpleGlow)"/>
+  <rect x="195" y="78" width="3.5" height="32" rx="1" fill="#38bdf8" filter="url(#purpleGlow)"/>
+
+  <!-- Vertically Mounted High-End Triple-Fan GPU -->
+  <rect x="122" y="138" width="105" height="34" rx="4" fill="#18181b" stroke="#a855f7" stroke-width="1.5"/>
+  <circle cx="140" cy="155" r="9" fill="#09090b" stroke="#ec4899" stroke-width="1.2" filter="url(#purpleGlow)"/>
+  <circle cx="174" cy="155" r="9" fill="#09090b" stroke="#a855f7" stroke-width="1.2" filter="url(#purpleGlow)"/>
+  <circle cx="208" cy="155" r="9" fill="#09090b" stroke="#38bdf8" stroke-width="1.2" filter="url(#purpleGlow)"/>
+
+  <!-- 3x Side Reverse-Blade ARGB Intake Fans -->
+  <g transform="translate(242, 68)">
+    <circle cx="18" cy="18" r="14" fill="#09090b" stroke="#ec4899" stroke-width="2" filter="url(#purpleGlow)"/>
+    <circle cx="18" cy="18" r="5" fill="#ec4899"/>
+    
+    <circle cx="18" cy="56" r="14" fill="#09090b" stroke="#a855f7" stroke-width="2" filter="url(#purpleGlow)"/>
+    <circle cx="18" cy="56" r="5" fill="#a855f7"/>
+
+    <circle cx="18" cy="94" r="14" fill="#09090b" stroke="#6366f1" stroke-width="2" filter="url(#purpleGlow)"/>
+    <circle cx="18" cy="94" r="5" fill="#6366f1"/>
+  </g>
+
+  <!-- Bottom Showcase Floor & Label -->
+  <rect x="112" y="194" width="176" height="36" fill="#09090b" stroke="#27272a" stroke-width="1"/>
+  <text x="200" y="217" font-family="'Inter', system-ui, sans-serif" font-size="8.5" font-weight="800" fill="#a855f7" text-anchor="middle" letter-spacing="2">DUAL-CHAMBER RGB</text>
+</svg>

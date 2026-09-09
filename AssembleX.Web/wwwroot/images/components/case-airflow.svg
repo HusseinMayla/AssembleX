@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 320" width="100%" height="100%">
+  <defs>
+    <linearGradient id="meshCase" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="50%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#0a0c10" rx="16" />
+
+  <!-- Chassis Frame -->
+  <rect x="140" y="30" width="220" height="260" rx="8" fill="url(#meshCase)" stroke="#475569" stroke-width="2" />
+
+  <!-- Front Mesh Panel with Geometric Triangular Airflow Pattern -->
+  <rect x="155" y="45" width="65" height="230" rx="4" fill="#090d16" stroke="#334155" stroke-width="1.5" />
+  
+  <!-- Front Intake Fans (Behind Mesh) -->
+  <g transform="translate(187, 85)">
+    <circle cx="0" cy="0" r="24" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4,3" />
+    <circle cx="0" cy="65" r="24" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4,3" />
+    <circle cx="0" cy="130" r="24" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4,3" />
+  </g>
+
+  <!-- Side Tempered Glass Panel (Right Part) -->
+  <rect x="225" y="45" width="120" height="230" rx="4" fill="#0f172a" opacity="0.8" stroke="#334155" stroke-width="1" />
+  
+  <!-- GPU & Motherboard Silhouette -->
+  <rect x="235" y="70" width="100" height="110" rx="3" fill="#090d16" />
+  <rect x="235" y="135" width="95" height="25" rx="3" fill="#1e293b" stroke="#38bdf8" stroke-width="1" />
+  <!-- PSU Shroud Tunnel at Bottom -->
+  <rect x="235" y="220" width="100" height="45" rx="3" fill="#090d16" stroke="#334155" stroke-width="1" />
+  <text x="285" y="247" font-family="'Inter', sans-serif" font-size="8" font-weight="800" fill="#64748b" text-anchor="middle" letter-spacing="1">HIGH AIRFLOW</text>
+</svg>

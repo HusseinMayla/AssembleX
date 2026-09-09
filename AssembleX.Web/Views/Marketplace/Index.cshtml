@@ -1,0 +1,336 @@
+@model AssembleX.Web.Models.CatalogViewModel
+@{
+    ViewData["Title"] = "Hardware Marketplace";
+    var activeCategorySlug = Model.Filter.CategorySlug?.ToLower() ?? "";
+}
+
+<div class="container-fluid px-lg-5 my-4">
+    <!-- Header -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+        <div>
+            <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="brand-badge bg-primary text-white px-2 py-0.5 rounded-2 fs-6">
+                    <i class="bi bi-shop"></i>
+                </span>
+                <h1 class="h3 fw-bold text-white mb-0">Hardware Component Marketplace</h1>
+            </div>
+            <p class="text-secondary mb-0 small">Explore hardware parts, compare multi-retailer live prices, and add directly to your PC builds.</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="/marketplace/compare" class="btn btn-outline-info rounded-pill btn-sm px-3">
+                <i class="bi bi-arrow-left-right me-1"></i>Compare Specs
+            </a>
+            <a href="/dashboard/builds" class="btn btn-primary rounded-pill btn-sm btn-primary-gradient px-3 shadow-sm">
+                <i class="bi bi-tools me-1"></i>Open Builder Studio
+            </a>
+        </div>
+    </div>
+
+    <!-- Visual Category Selector Bar -->
+    <div class="mb-4">
+        <div class="d-flex align-items-center justify-content-between mb-2">
+            <span class="small text-secondary fw-semibold text-uppercase mono-font">Select Category</span>
+            @if (!string.IsNullOrEmpty(activeCategorySlug))
+            {
+                <a href="/marketplace" class="small text-primary text-decoration-none">
+                    <i class="bi bi-x-circle me-1"></i>Show All Categories
+                </a>
+            }
+        </div>
+        <div class="category-tiles-container">
+            <a href="/marketplace" class="category-tile @(string.IsNullOrEmpty(activeCategorySlug) ? "active" : "")">
+                <div class="tile-icon"><i class="bi bi-grid-3x3-gap-fill"></i></div>
+                <div class="tile-name">All Hardware</div>
+                <div class="tile-count">All Parts</div>
+            </a>
+            @foreach (var cat in Model.Categories)
+            {
+                var isActive = activeCategorySlug == cat.Slug.ToLower();
+                <a href="/marketplace/@cat.Slug" class="category-tile @(isActive ? "active" : "")">
+                    <div class="tile-icon"><i class="bi @cat.IconClass"></i></div>
+                    <div class="tile-name">@cat.Name</div>
+                    <div class="tile-count">@cat.ComponentCount parts</div>
+                </a>
+            }
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Sidebar Filter -->
+        <div class="col-lg-3">
+            <div class="card bg-dark border-dark-subtle p-3 p-lg-4 rounded-4 shadow-sm sticky-top" style="top: 80px;">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <h5 class="fw-bold text-white mb-0 fs-6">
+                        <i class="bi bi-funnel-fill text-primary me-2"></i>Faceted Filters
+                    </h5>
+                    <a href="/marketplace" class="btn btn-link btn-sm text-secondary p-0 text-decoration-none small">Reset All</a>
+                </div>
+
+                <form method="get" action="/marketplace@(string.IsNullOrEmpty(activeCategorySlug) ? "" : "/" + activeCategorySlug)">
+                    <!-- Search Keywords -->
+                    <div class="mb-3">
+                        <label class="form-label small text-secondary fw-semibold">Search Keywords</label>
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text bg-dark-subtle border-secondary-subtle text-secondary"><i class="bi bi-search"></i></span>
+                            <input type="text" name="Search" value="@Model.Filter.Search" class="form-control bg-dark-subtle border-secondary-subtle text-white" placeholder="e.g. RTX 4080, Ryzen 7..." />
+                        </div>
+                    </div>
+
+                    <!-- Manufacturer Filter -->
+                    <div class="mb-3">
+                        <label class="form-label small text-secondary fw-semibold">Manufacturer / Brand</label>
+                        <select name="ManufacturerId" class="form-select form-select-sm bg-dark-subtle border-secondary-subtle text-white">
+                            <option value="">All Brands</option>
+                            @foreach (var mfg in Model.Manufacturers)
+                            {
+                                <option value="@mfg.Id" selected="@(Model.Filter.ManufacturerId == mfg.Id ? "selected" : null)">@mfg.Name (@mfg.ComponentCount)</option>
+                            }
+                        </select>
+                    </div>
+
+                    <!-- Price Range -->
+                    <div class="mb-3">
+                        <label class="form-label small text-secondary fw-semibold">Price Range ($)</label>
+                        <div class="input-group input-group-sm">
+                            <input type="number" name="MinPrice" value="@Model.Filter.MinPrice" class="form-control bg-dark-subtle border-secondary-subtle text-white" placeholder="Min $" min="0" step="10" />
+                            <span class="input-group-text bg-dark-subtle border-secondary-subtle text-secondary">-</span>
+                            <input type="number" name="MaxPrice" value="@Model.Filter.MaxPrice" class="form-control bg-dark-subtle border-secondary-subtle text-white" placeholder="Max $" min="0" step="10" />
+                        </div>
+                    </div>
+
+                    <!-- Socket / Form Factor -->
+                    <div class="mb-3">
+                        <label class="form-label small text-secondary fw-semibold">Socket / Form Factor</label>
+                        <input type="text" name="Socket" value="@Model.Filter.Socket" class="form-control form-control-sm bg-dark-subtle border-secondary-subtle text-white mb-2" placeholder="Socket e.g. AM5, LGA1700" />
+                        <input type="text" name="FormFactor" value="@Model.Filter.FormFactor" class="form-control form-control-sm bg-dark-subtle border-secondary-subtle text-white" placeholder="Form Factor e.g. ATX" />
+                    </div>
+
+                    <!-- Sort -->
+                    <div class="mb-4">
+                        <label class="form-label small text-secondary fw-semibold">Sort Results</label>
+                        <select name="SortBy" class="form-select form-select-sm bg-dark-subtle border-secondary-subtle text-white">
+                            <option value="" selected="@(string.IsNullOrEmpty(Model.Filter.SortBy) ? "selected" : null)">Newest Added</option>
+                            <option value="price_asc" selected="@(Model.Filter.SortBy == "price_asc" ? "selected" : null)">Price: Low to High</option>
+                            <option value="price_desc" selected="@(Model.Filter.SortBy == "price_desc" ? "selected" : null)">Price: High to Low</option>
+                            <option value="name_asc" selected="@(Model.Filter.SortBy == "name_asc" ? "selected" : null)">Name: A to Z</option>
+                            <option value="wattage_asc" selected="@(Model.Filter.SortBy == "wattage_asc" ? "selected" : null)">Power: Low to High</option>
+                            <option value="wattage_desc" selected="@(Model.Filter.SortBy == "wattage_desc" ? "selected" : null)">Power: High to Low</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-sm w-100 rounded-pill fw-semibold mb-2 btn-primary-gradient">
+                        <i class="bi bi-funnel me-1"></i>Apply Filters
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Main Marketplace Components Grid -->
+        <div class="col-lg-9">
+            <!-- Filter Bar / View Switcher -->
+            <div class="d-flex justify-content-between align-items-center mb-3 bg-dark p-3 rounded-4 border border-dark-subtle shadow-sm flex-wrap gap-2">
+                <span class="text-secondary small">
+                    Showing <strong class="text-white">@Model.PagedComponents.Items.Count</strong> of <strong class="text-white">@Model.PagedComponents.TotalCount</strong> hardware components
+                </span>
+                
+                <div class="d-flex align-items-center gap-2">
+                    <span class="small text-secondary d-none d-sm-inline">View:</span>
+                    <ul class="nav nav-pills nav-pills-custom" id="viewModeTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="btn btn-sm btn-outline-secondary active py-1 px-2" id="grid-view-tab" data-bs-toggle="pill" data-bs-target="#grid-view" type="button" role="tab" title="Grid View">
+                                <i class="bi bi-grid-fill"></i>
+                            </button>
+                        </li>
+                        <li class="nav-item ms-1" role="presentation">
+                            <button class="btn btn-sm btn-outline-secondary py-1 px-2" id="table-view-tab" data-bs-toggle="pill" data-bs-target="#table-view" type="button" role="tab" title="Table View">
+                                <i class="bi bi-list-ul"></i>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            @if (!Model.PagedComponents.Items.Any())
+            {
+                <div class="card bg-dark border-dark-subtle p-5 text-center rounded-4 shadow-sm my-4">
+                    <i class="bi bi-search text-secondary display-4 mb-3"></i>
+                    <h5 class="text-white">No components matched your filter</h5>
+                    <p class="text-secondary small mb-3">Try adjusting your keyword search, price range, or reset the filters.</p>
+                    <a href="/marketplace" class="btn btn-outline-primary btn-sm rounded-pill px-4 mx-auto">Reset Filters</a>
+                </div>
+            }
+            else
+            {
+                <div class="tab-content" id="marketplaceTabContent">
+                    <!-- Grid View Tab -->
+                    <div class="tab-pane fade show active" id="grid-view" role="tabpanel">
+                        <div class="row g-3">
+                            @foreach (var comp in Model.PagedComponents.Items)
+                            {
+                                <div class="col-md-6 col-xl-4">
+                                    <div class="card bg-dark border-dark-subtle rounded-4 card-hover p-3 h-100 d-flex flex-column justify-content-between shadow-sm position-relative">
+                                        <!-- Top Badge & Rating -->
+                                        <div>
+                                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary-subtle rounded-pill px-2 py-1" style="font-size: 0.7rem;">
+                                                    @comp.CategoryName
+                                                </span>
+                                                @if (comp.ReviewCount > 0)
+                                                {
+                                                    <span class="small text-warning" style="font-size: 0.75rem;">
+                                                        <i class="bi bi-star-fill me-1"></i>@comp.AverageRating.ToString("F1") <span class="text-secondary">(@comp.ReviewCount)</span>
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="small text-secondary" style="font-size: 0.75rem;">No reviews yet</span>
+                                                }
+                                            </div>
+
+                                            <!-- Thumbnail -->
+                                            <div class="text-center py-2 mb-2 bg-black bg-opacity-30 rounded-3 position-relative">
+                                                <a href="/marketplace/parts/@comp.Id">
+                                                    <img src="@comp.ImageUrl" class="object-fit-contain rounded" style="width: 100%; height: 130px;" onerror="this.onerror=null; this.src='@comp.BackupSvgUrl';" alt="@comp.ModelName" />
+                                                </a>
+                                            </div>
+
+                                            <!-- Title & Brand -->
+                                            <div class="small text-secondary mb-1">@comp.ManufacturerName</div>
+                                            <h6 class="fw-bold text-white mb-2 text-truncate" title="@comp.ModelName">
+                                                <a href="/marketplace/parts/@comp.Id" class="text-white text-decoration-none hover-primary">
+                                                    @comp.ModelName
+                                                </a>
+                                            </h6>
+
+                                            <!-- Specs Badges -->
+                                            <div class="d-flex flex-wrap gap-1 mb-3">
+                                                @if (comp.EstimatedWattage > 0)
+                                                {
+                                                    <span class="spec-badge"><i class="bi bi-lightning me-1"></i>@comp.EstimatedWattage W</span>
+                                                }
+                                                @if (!string.IsNullOrEmpty(comp.Socket))
+                                                {
+                                                    <span class="spec-badge">@comp.Socket</span>
+                                                }
+                                                @if (!string.IsNullOrEmpty(comp.FormFactor))
+                                                {
+                                                    <span class="spec-badge">@comp.FormFactor</span>
+                                                }
+                                            </div>
+                                        </div>
+
+                                        <!-- Footer Price & Actions -->
+                                        <div class="pt-3 border-top border-dark-subtle">
+                                            <div class="d-flex justify-content-between align-items-baseline mb-3">
+                                                <div>
+                                                    <span class="small text-secondary" style="font-size: 0.7rem;">BEST STORE PRICE</span>
+                                                    <div class="fs-5 fw-bold text-success mono-font">
+                                                        $@(comp.BestRetailerPrice.HasValue ? comp.BestRetailerPrice.Value.ToString("F2") : comp.BasePrice.ToString("F2"))
+                                                    </div>
+                                                </div>
+                                                @if (comp.BestRetailerPrice.HasValue && comp.BestRetailerPrice < comp.BasePrice)
+                                                {
+                                                    <span class="badge bg-success bg-opacity-20 text-success rounded-pill small">Deal</span>
+                                                }
+                                            </div>
+
+                                            <div class="d-grid gap-2">
+                                                <button type="button" class="btn btn-primary btn-sm rounded-pill fw-semibold btn-primary-gradient shadow-sm" onclick='openAddToBuildModal(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(new { id = comp.Id, modelName = comp.ModelName, categoryName = comp.CategoryName, categorySlug = comp.CategorySlug, basePrice = comp.BestRetailerPrice ?? comp.BasePrice, imageUrl = comp.ImageUrl })))'>
+                                                    <i class="bi bi-tools me-1"></i>Add to Rig
+                                                </button>
+                                                <div class="d-flex gap-2">
+                                                    <button type="button" class="btn btn-outline-light btn-sm rounded-pill w-100" onclick='addToCart(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(new { id = comp.Id, modelName = comp.ModelName, categoryName = comp.CategoryName, categorySlug = comp.CategorySlug, basePrice = comp.BestRetailerPrice ?? comp.BasePrice, imageUrl = comp.ImageUrl })))'>
+                                                        <i class="bi bi-cart3 me-1"></i>Save
+                                                    </button>
+                                                    <button type="button" class="btn btn-outline-info btn-sm rounded-pill w-100" onclick='toggleComparePart(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(new { id = comp.Id, modelName = comp.ModelName, categoryName = comp.CategoryName, categorySlug = comp.CategorySlug, basePrice = comp.BestRetailerPrice ?? comp.BasePrice, imageUrl = comp.ImageUrl })))'>
+                                                        <i class="bi bi-arrow-left-right me-1"></i>Compare
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Table View Tab -->
+                    <div class="tab-pane fade" id="table-view" role="tabpanel">
+                        <div class="card bg-dark border-dark-subtle rounded-4 shadow-sm overflow-hidden">
+                            <div class="table-responsive">
+                                <table class="table table-dark table-hover align-middle mb-0">
+                                    <thead class="text-secondary small bg-black bg-opacity-30">
+                                        <tr>
+                                            <th style="width: 45%;">Hardware Component</th>
+                                            <th style="width: 15%;">Category</th>
+                                            <th style="width: 10%;" class="text-center">Wattage</th>
+                                            <th style="width: 15%;" class="text-end">Best Price</th>
+                                            <th style="width: 15%;" class="text-end">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var comp in Model.PagedComponents.Items)
+                                        {
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center gap-3">
+                                                        <img src="@comp.ImageUrl" class="rounded object-fit-contain bg-black bg-opacity-30 p-1" style="width: 40px; height: 40px;" onerror="this.onerror=null; this.src='@comp.BackupSvgUrl';" />
+                                                        <div>
+                                                            <a href="/marketplace/parts/@comp.Id" class="fw-bold text-white text-decoration-none hover-primary">
+                                                                @comp.ModelName
+                                                            </a>
+                                                            <div class="small text-secondary">@comp.ManufacturerName &bull; @comp.PartNumber</div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <span class="badge bg-dark-subtle border border-secondary-subtle text-secondary-emphasis">@comp.CategoryName</span>
+                                                </td>
+                                                <td class="text-center mono-font small">@(comp.EstimatedWattage > 0 ? $"{comp.EstimatedWattage}W" : "—")</td>
+                                                <td class="text-end fw-bold text-success mono-font">$@((comp.BestRetailerPrice ?? comp.BasePrice).ToString("F2"))</td>
+                                                <td class="text-end">
+                                                    <div class="btn-group btn-group-sm">
+                                                        <button type="button" class="btn btn-outline-primary" onclick='openAddToBuildModal(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(new { id = comp.Id, modelName = comp.ModelName, categoryName = comp.CategoryName, categorySlug = comp.CategorySlug, basePrice = comp.BestRetailerPrice ?? comp.BasePrice, imageUrl = comp.ImageUrl })))' title="Add to Rig">
+                                                            <i class="bi bi-tools"></i>
+                                                        </button>
+                                                        <button type="button" class="btn btn-outline-light" onclick='addToCart(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(new { id = comp.Id, modelName = comp.ModelName, categoryName = comp.CategoryName, categorySlug = comp.CategorySlug, basePrice = comp.BestRetailerPrice ?? comp.BasePrice, imageUrl = comp.ImageUrl })))' title="Save to Cart">
+                                                            <i class="bi bi-cart3"></i>
+                                                        </button>
+                                                        <button type="button" class="btn btn-outline-info" onclick='toggleComparePart(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(new { id = comp.Id, modelName = comp.ModelName, categoryName = comp.CategoryName, categorySlug = comp.CategorySlug, basePrice = comp.BestRetailerPrice ?? comp.BasePrice, imageUrl = comp.ImageUrl })))' title="Compare">
+                                                            <i class="bi bi-arrow-left-right"></i>
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                @if (Model.PagedComponents.TotalPages > 1)
+                {
+                    <nav class="mt-4" aria-label="Page navigation">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item @(Model.PagedComponents.HasPreviousPage ? "" : "disabled")">
+                                <a class="page-link bg-dark border-dark-subtle text-white" href="/marketplace@(string.IsNullOrEmpty(activeCategorySlug) ? "" : "/" + activeCategorySlug)?PageNumber=@(Model.PagedComponents.PageNumber - 1)&Search=@Model.Filter.Search&ManufacturerId=@Model.Filter.ManufacturerId&MinPrice=@Model.Filter.MinPrice&MaxPrice=@Model.Filter.MaxPrice&SortBy=@Model.Filter.SortBy">Previous</a>
+                            </li>
+                            @for (int p = 1; p <= Model.PagedComponents.TotalPages; p++)
+                            {
+                                <li class="page-item @(p == Model.PagedComponents.PageNumber ? "active" : "")">
+                                    <a class="page-link @(p == Model.PagedComponents.PageNumber ? "bg-primary border-primary text-white" : "bg-dark border-dark-subtle text-white")" href="/marketplace@(string.IsNullOrEmpty(activeCategorySlug) ? "" : "/" + activeCategorySlug)?PageNumber=@p&Search=@Model.Filter.Search&ManufacturerId=@Model.Filter.ManufacturerId&MinPrice=@Model.Filter.MinPrice&MaxPrice=@Model.Filter.MaxPrice&SortBy=@Model.Filter.SortBy">@p</a>
+                                </li>
+                            }
+                            <li class="page-item @(Model.PagedComponents.HasNextPage ? "" : "disabled")">
+                                <a class="page-link bg-dark border-dark-subtle text-white" href="/marketplace@(string.IsNullOrEmpty(activeCategorySlug) ? "" : "/" + activeCategorySlug)?PageNumber=@(Model.PagedComponents.PageNumber + 1)&Search=@Model.Filter.Search&ManufacturerId=@Model.Filter.ManufacturerId&MinPrice=@Model.Filter.MinPrice&MaxPrice=@Model.Filter.MaxPrice&SortBy=@Model.Filter.SortBy">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
+                }
+            }
+        </div>
+    </div>
+</div>

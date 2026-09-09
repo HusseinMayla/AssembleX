@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 320" width="100%" height="100%">
+  <defs>
+    <linearGradient id="ramBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="50%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+    <linearGradient id="rgbDiffuse" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4" />
+      <stop offset="25%" stop-color="#3b82f6" />
+      <stop offset="50%" stop-color="#8b5cf6" />
+      <stop offset="75%" stop-color="#ec4899" />
+      <stop offset="100%" stop-color="#f43f5e" />
+    </linearGradient>
+    <linearGradient id="ramGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+    <filter id="rgbGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#0a0c10" rx="16" />
+  <circle cx="250" cy="160" r="120" fill="#8b5cf6" opacity="0.1" filter="url(#rgbGlow)" />
+
+  <!-- Stick 1 (Back/Angled Layer) -->
+  <g transform="translate(60, 45)">
+    <!-- RGB Top Diffuser Bar -->
+    <path d="M 15 25 L 365 25 L 350 40 L 30 40 Z" fill="url(#rgbDiffuse)" opacity="0.9" filter="url(#rgbGlow)" />
+    <path d="M 15 25 L 365 25 L 350 40 L 30 40 Z" fill="url(#rgbDiffuse)" />
+    <!-- Aluminum Heat Spreader -->
+    <path d="M 10 40 L 370 40 L 370 140 L 10 140 Z" fill="url(#ramBody)" stroke="#334155" stroke-width="1.5" />
+    <rect x="30" y="55" width="320" height="2" fill="#334155" />
+    <rect x="30" y="65" width="320" height="2" fill="#334155" />
+    <!-- Gold Pins -->
+    <rect x="25" y="140" width="330" height="12" fill="#064e3b" />
+    <rect x="30" y="143" width="150" height="8" fill="url(#ramGold)" />
+    <rect x="195" y="143" width="155" height="8" fill="url(#ramGold)" />
+  </g>
+
+  <!-- Stick 2 (Front Layer) -->
+  <g transform="translate(80, 105)">
+    <!-- RGB Top Diffuser Bar -->
+    <path d="M 15 25 L 365 25 L 350 40 L 30 40 Z" fill="url(#rgbDiffuse)" opacity="0.9" filter="url(#rgbGlow)" />
+    <path d="M 15 25 L 365 25 L 350 40 L 30 40 Z" fill="url(#rgbDiffuse)" />
+    <!-- Aluminum Heat Spreader -->
+    <path d="M 10 40 L 370 40 L 370 140 L 10 140 Z" fill="url(#ramBody)" stroke="#475569" stroke-width="2" />
+    
+    <!-- Geometric Aluminum Cutouts & Branding -->
+    <rect x="30" y="55" width="320" height="3" fill="#38bdf8" opacity="0.7" />
+    <rect x="30" y="65" width="320" height="2" fill="#334155" />
+    
+    <text x="190" y="100" font-family="'Inter', sans-serif" font-size="14" font-weight="900" fill="#f8fafc" text-anchor="middle" letter-spacing="4">DDR5 RGB 6000MHz</text>
+    <text x="190" y="118" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="#94a3b8" text-anchor="middle" letter-spacing="1">32GB (2x16GB) • CL30 • EXPO/XMP</text>
+
+    <!-- Gold Edge Connector Pins -->
+    <rect x="25" y="140" width="330" height="15" fill="#047857" stroke="#065f46" stroke-width="1" />
+    <rect x="30" y="143" width="150" height="10" fill="url(#ramGold)" />
+    <!-- Center Key Notch -->
+    <rect x="180" y="140" width="15" height="15" fill="#0a0c10" />
+    <rect x="195" y="143" width="155" height="10" fill="url(#ramGold)" />
+  </g>
+</svg>

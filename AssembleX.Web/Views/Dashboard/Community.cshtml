@@ -1,0 +1,130 @@
+@model AssembleX.Core.DTOs.Common.PagedResult<AssembleX.Core.DTOs.PcBuildSummaryDto>
+@{
+    ViewData["Title"] = "Community Builds Hub";
+    Layout = "_DashboardLayout";
+
+    string GetRigImage(AssembleX.Core.Enums.PerformanceTier tier) => tier switch
+    {
+        AssembleX.Core.Enums.PerformanceTier.EntryLevel or AssembleX.Core.Enums.PerformanceTier.Budget => "/images/rigs/rig-budget.svg",
+        AssembleX.Core.Enums.PerformanceTier.MidRange => "/images/rigs/rig-midrange.svg",
+        AssembleX.Core.Enums.PerformanceTier.HighEnd => "/images/rigs/rig-highend.svg",
+        AssembleX.Core.Enums.PerformanceTier.Enthusiast => "/images/rigs/rig-enthusiast.svg",
+        _ => "/images/rigs/rig-default.svg"
+    };
+
+    string GetTierBadgeClass(AssembleX.Core.Enums.PerformanceTier tier) => tier switch
+    {
+        AssembleX.Core.Enums.PerformanceTier.Budget or AssembleX.Core.Enums.PerformanceTier.EntryLevel => "bg-info-subtle text-info border-info-subtle",
+        AssembleX.Core.Enums.PerformanceTier.MidRange => "bg-teal-subtle text-teal border-teal-subtle text-success border-success-subtle",
+        AssembleX.Core.Enums.PerformanceTier.HighEnd => "bg-primary-subtle text-primary border-primary-subtle",
+        AssembleX.Core.Enums.PerformanceTier.Enthusiast => "bg-warning-subtle text-warning border-warning-subtle",
+        _ => "bg-secondary-subtle text-secondary border-secondary-subtle"
+    };
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+    <div>
+        <h1 class="h3 fw-bold text-white mb-1"><i class="bi bi-people text-primary me-2"></i>Community Rig Architectures</h1>
+        <p class="text-secondary mb-0 small">Explore shared configurations from other builders, view live wattage stats, or clone them directly to your personal workshop.</p>
+    </div>
+    <a href="/dashboard/builds" class="btn btn-primary rounded-pill btn-sm px-4 shadow-sm btn-primary-gradient fw-semibold">
+        <i class="bi bi-folder2-open me-1"></i>My Saved Builds
+    </a>
+</div>
+
+@if (!Model.Items.Any())
+{
+    <div class="card bg-dark border-dark-subtle p-5 text-center rounded-4 shadow-sm my-4">
+        <i class="bi bi-globe-americas text-secondary display-4 mb-3"></i>
+        <h4 class="text-white fw-bold">No public builds available yet</h4>
+        <p class="text-secondary small mb-4">Be the first to publish a custom PC build to the community directory!</p>
+        <a href="/dashboard/builds" class="btn btn-primary btn-sm rounded-pill px-4 mx-auto btn-primary-gradient fw-semibold">Go to My Builds</a>
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var build in Model.Items)
+        {
+            <div class="col-md-6 col-xl-4">
+                <div class="build-card-showcase h-100 shadow-sm">
+                    <div class="showcase-banner">
+                        <div class="showcase-badge-top-left">
+                            <span class="badge @GetTierBadgeClass(build.EstimatedPerformanceTier) border rounded-pill px-3 py-1 shadow-sm">
+                                <i class="bi bi-lightning-charge-fill me-1"></i>@build.EstimatedPerformanceTier
+                            </span>
+                        </div>
+                        <div class="showcase-badge-top-right">
+                            <span class="badge bg-dark bg-opacity-75 text-secondary border border-secondary-subtle rounded-pill px-2 py-1 mono-font shadow-sm">
+                                @build.ShareCode
+                            </span>
+                        </div>
+                        <img src="@GetRigImage(build.EstimatedPerformanceTier)" alt="PC Case" class="showcase-banner-img" />
+                    </div>
+
+                    <div class="showcase-body justify-content-between">
+                        <div>
+                            <h5 class="fw-bold text-white mb-1 text-truncate" title="@build.BuildName">
+                                <a href="/builds/@build.ShareCode" class="text-white text-decoration-none hover-primary">
+                                    @build.BuildName
+                                </a>
+                            </h5>
+                            <div class="small text-secondary mb-2">
+                                <span>By <strong>@(string.IsNullOrWhiteSpace(build.UserDisplayName) ? "Community Builder" : build.UserDisplayName)</strong></span>
+                                <span class="ms-1">&bull; @build.CreatedAtUtc.ToString("MMM dd, yyyy")</span>
+                            </div>
+                            <p class="text-secondary-emphasis small mb-3 text-truncate-2" style="min-height: 38px;">@(build.Description ?? "No description provided.")</p>
+
+                            <div class="d-flex flex-wrap gap-2 mb-3">
+                                <span class="spec-badge"><i class="bi bi-lightning-charge text-warning me-1"></i>@build.TotalWattage W</span>
+                                <span class="spec-badge"><i class="bi bi-cpu text-info me-1"></i>@build.ItemCount Parts</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-top border-dark-subtle">
+                            <div class="d-flex justify-content-between align-items-baseline mb-3">
+                                <span class="text-secondary small fw-semibold">Est. Total Price</span>
+                                <span class="fs-4 fw-bold text-success mono-font">$@build.TotalPrice.ToString("F2")</span>
+                            </div>
+
+                            <div class="d-flex justify-content-between gap-2">
+                                <a href="/builds/@build.ShareCode" class="btn btn-outline-light btn-sm rounded-pill px-3 w-100 fw-semibold">
+                                    <i class="bi bi-eye me-1"></i>Inspect
+                                </a>
+
+                                <form method="post" action="/dashboard/community/clone" class="w-100 m-0">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="buildId" value="@build.Id" />
+                                    <button type="submit" class="btn btn-primary btn-sm rounded-pill btn-primary-gradient px-3 w-100 fw-semibold" title="Clone to My Builds">
+                                        <i class="bi bi-copy me-1"></i>Clone
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Pagination -->
+    @if (Model.TotalPages > 1)
+    {
+        <nav class="mt-4" aria-label="Page navigation">
+            <ul class="pagination justify-content-center">
+                <li class="page-item @(!Model.HasPreviousPage ? "disabled" : "")">
+                    <a class="page-link bg-dark border-dark-subtle text-white rounded-start-pill" href="/dashboard/community?pageNumber=@(Model.PageNumber - 1)&search=@ViewBag.Search">Previous</a>
+                </li>
+                @for (int p = 1; p <= Model.TotalPages; p++)
+                {
+                    <li class="page-item @(p == Model.PageNumber ? "active" : "")">
+                        <a class="page-link @(p == Model.PageNumber ? "bg-primary border-primary text-white" : "bg-dark border-dark-subtle text-white")" href="/dashboard/community?pageNumber=@p&search=@ViewBag.Search">@p</a>
+                    </li>
+                }
+                <li class="page-item @(!Model.HasNextPage ? "disabled" : "")">
+                    <a class="page-link bg-dark border-dark-subtle text-white rounded-end-pill" href="/dashboard/community?pageNumber=@(Model.PageNumber + 1)&search=@ViewBag.Search">Next</a>
+                </li>
+            </ul>
+        </nav>
+    }
+}

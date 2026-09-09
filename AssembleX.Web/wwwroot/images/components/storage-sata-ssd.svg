@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 320" width="100%" height="100%">
+  <defs>
+    <linearGradient id="sataBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="50%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#0a0c10" rx="16" />
+
+  <!-- 2.5" Aluminum Enclosure -->
+  <rect x="110" y="45" width="280" height="230" rx="14" fill="url(#sataBody)" stroke="#475569" stroke-width="2" />
+  
+  <!-- Corner Mounting Screws -->
+  <circle cx="125" cy="60" r="4" fill="#0f172a" stroke="#64748b" stroke-width="1" />
+  <circle cx="375" cy="60" r="4" fill="#0f172a" stroke="#64748b" stroke-width="1" />
+  <circle cx="125" cy="260" r="4" fill="#0f172a" stroke="#64748b" stroke-width="1" />
+  <circle cx="375" cy="260" r="4" fill="#0f172a" stroke="#64748b" stroke-width="1" />
+
+  <!-- Brushed Metal Label Badge -->
+  <rect x="140" y="75" width="220" height="150" rx="8" fill="#090d16" stroke="#334155" stroke-width="1" />
+  
+  <text x="250" y="120" font-family="'Inter', sans-serif" font-size="20" font-weight="900" fill="#f8fafc" text-anchor="middle" letter-spacing="2">SOLID STATE DRIVE</text>
+  <text x="250" y="145" font-family="'Inter', sans-serif" font-size="13" font-weight="700" fill="#38bdf8" text-anchor="middle" letter-spacing="1">2.5-INCH SATA 6Gb/s</text>
+  <text x="250" y="180" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600" fill="#94a3b8" text-anchor="middle">560 MB/s READ • 530 MB/s WRITE</text>
+
+  <!-- SATA Power & Data Interface Notch (Bottom) -->
+  <rect x="290" y="270" width="80" height="10" fill="#020617" stroke="#475569" stroke-width="1" />
+  <rect x="295" y="273" width="30" height="5" fill="#fbbf24" />
+  <rect x="335" y="273" width="30" height="5" fill="#fbbf24" />
+</svg>

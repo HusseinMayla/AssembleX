@@ -1,0 +1,159 @@
+@model AssembleX.Core.DTOs.DashboardMetricsDto
+@{
+    ViewData["Title"] = "Admin Executive Dashboard";
+}
+
+<div class="mb-4 d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-3">
+    <div>
+        <h1 class="h3 fw-bold text-white mb-1 d-flex align-items-center gap-2">
+            <i class="bi bi-speedometer2 text-primary"></i>Executive Metrics & Overview
+        </h1>
+        <p class="text-secondary small mb-0">Real-time system telemetry, hardware popularity, and build analytics</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2 w-100 w-sm-auto">
+        <a asp-area="Admin" asp-controller="Components" asp-action="Create" class="btn btn-primary btn-sm rounded-pill px-3 flex-fill flex-sm-grow-0 text-center">
+            <i class="bi bi-plus-lg me-1"></i>New Component
+        </a>
+        <a asp-area="Admin" asp-controller="Reports" asp-action="Index" class="btn btn-outline-light btn-sm rounded-pill px-3 flex-fill flex-sm-grow-0 text-center">
+            <i class="bi bi-download me-1"></i>Export Reports
+        </a>
+    </div>
+</div>
+
+<!-- Primary Metric KPI Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card bg-dark border-dark-subtle p-3 p-sm-4 rounded-4 shadow-sm h-100">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="small text-secondary fw-semibold">ACTIVE COMPONENTS</span>
+                <div class="p-2 bg-primary bg-opacity-10 text-primary rounded-3"><i class="bi bi-cpu"></i></div>
+            </div>
+            <div class="fs-3 fw-bold text-white mono-font">@Model.TotalComponents</div>
+            <div class="small text-secondary">Across @Model.TotalCategories categories</div>
+        </div>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card bg-dark border-dark-subtle p-3 p-sm-4 rounded-4 shadow-sm h-100">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="small text-secondary fw-semibold">TOTAL RIGS CREATED</span>
+                <div class="p-2 bg-success bg-opacity-10 text-success rounded-3"><i class="bi bi-pc-display"></i></div>
+            </div>
+            <div class="fs-3 fw-bold text-success mono-font">@Model.TotalBuilds</div>
+            <div class="small text-secondary">@Model.PublicBuildsCount public community rigs</div>
+        </div>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card bg-dark border-dark-subtle p-3 p-sm-4 rounded-4 shadow-sm h-100">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="small text-secondary fw-semibold">AVG RIG BUDGET</span>
+                <div class="p-2 bg-info bg-opacity-10 text-info rounded-3"><i class="bi bi-currency-dollar"></i></div>
+            </div>
+            <div class="fs-3 fw-bold text-info mono-font">$@Model.AverageBuildPrice.ToString("F2")</div>
+            <div class="small text-secondary">Avg Power: @Model.AverageBuildWattage W</div>
+        </div>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card bg-dark border-dark-subtle p-3 p-sm-4 rounded-4 shadow-sm h-100">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="small text-secondary fw-semibold">REGISTERED USERS</span>
+                <div class="p-2 bg-warning bg-opacity-10 text-warning rounded-3"><i class="bi bi-people"></i></div>
+            </div>
+            <div class="fs-3 fw-bold text-warning mono-font">@Model.TotalUsers</div>
+            <div class="small text-secondary">Builders, Staff & Admins</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <!-- Top 5 Most Popular Hardware Components -->
+    <div class="col-12 col-lg-6">
+        <div class="card bg-dark border-dark-subtle p-3 p-sm-4 rounded-4 shadow-sm h-100">
+            <h5 class="fw-bold text-white mb-3"><i class="bi bi-trophy-fill text-warning me-2"></i>Most Popular Hardware in Rigs</h5>
+            @if (!Model.TopComponentsInBuilds.Any())
+            {
+                <p class="text-secondary small">No build item metrics available yet.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover align-middle border-dark-subtle mb-0 small text-nowrap">
+                        <thead>
+                            <tr class="text-secondary">
+                                <th>Component Name</th>
+                                <th>Category</th>
+                                <th class="text-center">Times Picked</th>
+                                <th class="text-end">Base Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var top in Model.TopComponentsInBuilds)
+                            {
+                                <tr>
+                                    <td class="fw-bold text-white">@top.ModelName</td>
+                                    <td><span class="badge bg-dark-subtle text-secondary">@top.CategoryName</span></td>
+                                    <td class="text-center mono-font fw-bold text-warning">@top.TimesUsedInBuilds</td>
+                                    <td class="text-end mono-font text-success">$@top.BasePrice.ToString("F2")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Category Distribution -->
+    <div class="col-12 col-lg-6">
+        <div class="card bg-dark border-dark-subtle p-3 p-sm-4 rounded-4 shadow-sm h-100">
+            <h5 class="fw-bold text-white mb-3"><i class="bi bi-pie-chart-fill text-primary me-2"></i>Category Distribution</h5>
+            <div class="d-flex flex-column gap-3">
+                @foreach (var dist in Model.CategoryDistribution)
+                {
+                    <div>
+                        <div class="d-flex justify-content-between small mb-1 flex-wrap gap-1">
+                            <span class="text-white fw-semibold">@dist.CategoryName</span>
+                            <span class="text-secondary mono-font">@dist.ComponentCount parts (Avg: $@dist.AverageCategoryPrice.ToString("F0"))</span>
+                        </div>
+                        <div class="progress bg-dark-subtle" style="height: 8px;">
+                            <div class="progress-bar bg-primary" role="progressbar" style="width: @Math.Min(100, dist.ComponentCount * 12)%;"></div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Builds Activity -->
+<div class="card bg-dark border-dark-subtle rounded-4 shadow-sm overflow-hidden mb-4">
+    <div class="card-header bg-black bg-opacity-30 border-dark-subtle p-3">
+        <h5 class="fw-bold text-white mb-0"><i class="bi bi-clock-history me-2 text-info"></i>Recent Community Builds Stream</h5>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-dark table-hover align-middle mb-0 small text-nowrap">
+            <thead>
+                <tr class="text-secondary">
+                    <th>Build ID</th>
+                    <th>Rig Name</th>
+                    <th>Creator</th>
+                    <th class="text-center">Power</th>
+                    <th class="text-end">Total Price</th>
+                    <th class="text-end">Created Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var rb in Model.RecentBuilds)
+                {
+                    <tr>
+                        <td class="mono-font text-secondary">#@rb.Id</td>
+                        <td class="fw-bold text-white">@rb.BuildName</td>
+                        <td>@(rb.UserDisplayName ?? "Anonymous")</td>
+                        <td class="text-center mono-font text-warning">@rb.TotalWattage W</td>
+                        <td class="text-end mono-font text-success fw-bold">$@rb.TotalPrice.ToString("F2")</td>
+                        <td class="text-end text-secondary">@rb.CreatedAtUtc.ToString("MMM dd, yyyy HH:mm")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

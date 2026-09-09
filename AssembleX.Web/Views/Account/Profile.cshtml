@@ -1,0 +1,67 @@
+@model AssembleX.Web.Models.ProfileViewModel
+@{
+    ViewData["Title"] = "User Account Profile";
+}
+
+<div class="container my-5">
+    <div class="row g-4 justify-content-center">
+        <!-- Profile Overview Card -->
+        <div class="col-md-5">
+            <div class="card bg-dark border-dark-subtle p-4 rounded-4 shadow-sm text-center">
+                <div class="p-3 bg-primary bg-opacity-10 text-primary rounded-circle d-inline-block fs-1 mb-3">
+                    <i class="bi bi-person-circle"></i>
+                </div>
+                <h3 class="fw-bold text-white mb-1">@Model.Email</h3>
+                <span class="badge bg-primary rounded-pill px-3 py-1 mb-4">Role: @Model.Role</span>
+
+                <div class="row g-2 border-top border-dark-subtle pt-3 text-start">
+                    <div class="col-12 d-flex justify-content-between p-2 bg-dark-subtle rounded-3 mb-2">
+                        <span class="text-secondary small">Saved Custom Builds:</span>
+                        <strong class="text-white mono-font">@Model.SavedBuildsCount</strong>
+                    </div>
+                </div>
+
+                <div class="mt-4 d-flex flex-column gap-2">
+                    <a href="/dashboard/builds" class="btn btn-outline-primary btn-sm rounded-pill w-100">
+                        <i class="bi bi-folder2-open me-1"></i>Manage My Saved Builds
+                    </a>
+                    <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                        <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill w-100">
+                            <i class="bi bi-box-arrow-right me-1"></i>Sign Out of Account
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Change Password Form -->
+        <div class="col-md-7">
+            <div class="card bg-dark border-dark-subtle p-4 rounded-4 shadow-sm">
+                <h4 class="fw-bold text-white mb-3"><i class="bi bi-key-fill text-warning me-2"></i>Change Password</h4>
+
+                <form asp-action="ChangePassword" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div class="mb-3">
+                        <label class="form-label small text-secondary fw-semibold">Current Password</label>
+                        <input type="password" name="OldPassword" class="form-control bg-dark-subtle border-secondary-subtle" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small text-secondary fw-semibold">New Password</label>
+                        <input type="password" name="NewPassword" class="form-control bg-dark-subtle border-secondary-subtle" required />
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label small text-secondary fw-semibold">Confirm New Password</label>
+                        <input type="password" name="ConfirmPassword" class="form-control bg-dark-subtle border-secondary-subtle" required />
+                    </div>
+
+                    <button type="submit" class="btn btn-warning rounded-pill px-4 fw-semibold">
+                        <i class="bi bi-shield-lock me-1"></i>Update Password
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,68 @@
+@model AssembleX.Core.DTOs.ComponentDetailsDto
+@{
+    ViewData["Title"] = $"Component Details - {Model.ModelName}";
+}
+
+<div class="card bg-dark border-dark-subtle p-3 p-sm-4 rounded-4 shadow-sm mb-4">
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2 mb-4">
+        <h3 class="fw-bold text-white mb-0 d-flex align-items-center gap-2">
+            <i class="bi bi-info-circle text-info"></i>Hardware Component Telemetry
+        </h3>
+        <div class="d-flex gap-2 w-100 w-sm-auto">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning btn-sm rounded-pill flex-fill flex-sm-grow-0 text-center"><i class="bi bi-pencil me-1"></i>Edit</a>
+            <a asp-action="Index" class="btn btn-outline-secondary btn-sm rounded-pill flex-fill flex-sm-grow-0 text-center"><i class="bi bi-arrow-left me-1"></i>Back</a>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-12 col-md-4 text-center">
+            <div class="p-3 bg-black bg-opacity-40 rounded-3 mb-3">
+                <img src="@Model.ImageUrl" alt="@Model.ModelName" class="img-fluid rounded" style="max-height: 240px; object-fit: contain;" onerror="this.src='https://placehold.co/300x300/1e293b/38bdf8?text=Part'" />
+            </div>
+            <div class="d-flex justify-content-center gap-2 flex-wrap">
+                <span class="badge bg-primary px-3 py-2 rounded-pill">@Model.CategoryName</span>
+                <span class="badge bg-secondary px-3 py-2 rounded-pill">@Model.ManufacturerName</span>
+            </div>
+        </div>
+        <div class="col-12 col-md-8">
+            <h4 class="fw-bold text-white mb-2">@Model.ModelName</h4>
+            <div class="small text-secondary mono-font mb-3">Part #: @(Model.PartNumber ?? "N/A") &bull; Created: @Model.CreatedAtUtc.ToString("yyyy-MM-dd")</div>
+
+            <div class="table-responsive">
+                <table class="table table-dark table-striped table-bordered border-dark-subtle small text-nowrap">
+                    <tbody>
+                        <tr>
+                            <th style="width: 30%;">Base Retail Price</th>
+                            <td class="fs-5 fw-bold text-success mono-font">$@Model.BasePrice.ToString("F2")</td>
+                        </tr>
+                        <tr>
+                            <th>Estimated TDP</th>
+                            <td class="mono-font text-warning">@Model.EstimatedWattage Watts</td>
+                        </tr>
+                        <tr>
+                            <th>Socket / Interface</th>
+                            <td>@(Model.Socket ?? "N/A")</td>
+                        </tr>
+                        <tr>
+                            <th>Form Factor</th>
+                            <td>@(Model.FormFactor ?? "N/A")</td>
+                        </tr>
+                        <tr>
+                            <th>Active Status</th>
+                            <td>
+                                @if (Model.IsActive)
+                                {
+                                    <span class="badge bg-success">Active in Store</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Disabled</span>
+                                }
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,395 @@
+@model AssembleX.Core.DTOs.BuildComparisonDto?
+@using AssembleX.Core.Enums
+@{
+    ViewData["Title"] = "Side-by-Side PC Rig Comparison";
+    var availableBuilds = (List<AssembleX.Core.DTOs.PcBuildSummaryDto>)(ViewBag.AvailableBuilds ?? new List<AssembleX.Core.DTOs.PcBuildSummaryDto>());
+
+    string GetTierBadgeClass(PerformanceTier tier) => tier switch
+    {
+        PerformanceTier.Enthusiast => "bg-danger bg-opacity-20 text-danger border border-danger-subtle",
+        PerformanceTier.HighEnd => "bg-warning bg-opacity-20 text-warning border border-warning-subtle",
+        PerformanceTier.MidRange => "bg-primary bg-opacity-20 text-primary border border-primary-subtle",
+        PerformanceTier.Budget => "bg-info bg-opacity-20 text-info border border-info-subtle",
+        _ => "bg-secondary bg-opacity-20 text-secondary border border-secondary-subtle"
+    };
+
+    string GetTierResolution(PerformanceTier tier) => tier switch
+    {
+        PerformanceTier.Enthusiast => "4K Ultra / Heavy Workstation (120+ FPS)",
+        PerformanceTier.HighEnd => "1440p Ultra / 4K Gaming (90-120 FPS)",
+        PerformanceTier.MidRange => "1440p High / 1080p Ultra (60-100 FPS)",
+        PerformanceTier.Budget => "1080p Esports & Medium (60+ FPS)",
+        _ => "Light 1080p / Everyday Computing (30-60 FPS)"
+    };
+
+    int GetRecommendedPsu(int wattage) => (int)Math.Max(450, Math.Ceiling((wattage * 1.3m) / 50m) * 50);
+
+    var slotCategories = new[]
+    {
+        new { Slot = ComponentSlotType.Cpu, Title = "Processor (CPU)", Icon = "bi-cpu", Subtitle = "Socket, Clock Speeds & Cores" },
+        new { Slot = ComponentSlotType.Gpu, Title = "Graphics Card (GPU)", Icon = "bi-gpu-card", Subtitle = "VRAM, TDP & Architecture" },
+        new { Slot = ComponentSlotType.Motherboard, Title = "Motherboard", Icon = "bi-motherboard", Subtitle = "Chipset, Socket & Form Factor" },
+        new { Slot = ComponentSlotType.Ram, Title = "System Memory (RAM)", Icon = "bi-memory", Subtitle = "Speed, Capacity & Channels" },
+        new { Slot = ComponentSlotType.Storage, Title = "Primary Storage", Icon = "bi-device-hdd", Subtitle = "NVMe SSD / SATA Capacity" },
+        new { Slot = ComponentSlotType.CpuCooler, Title = "CPU Cooler", Icon = "bi-snow", Subtitle = "AIO Liquid / Air Cooler" },
+        new { Slot = ComponentSlotType.PowerSupply, Title = "Power Supply (PSU)", Icon = "bi-plug", Subtitle = "Wattage & Efficiency Rating" },
+        new { Slot = ComponentSlotType.Case, Title = "Chassis (Case)", Icon = "bi-box-seam", Subtitle = "Form Factor & Airflow" },
+        new { Slot = ComponentSlotType.CaseFan, Title = "Case Fans & Cooling", Icon = "bi-fan", Subtitle = "Airflow & Aesthetics" },
+        new { Slot = ComponentSlotType.Monitor, Title = "Monitor / Display", Icon = "bi-display", Subtitle = "Resolution & Refresh Rate" },
+        new { Slot = ComponentSlotType.Accessory, Title = "Accessories & Extras", Icon = "bi-mouse", Subtitle = "Peripherals & Cable Mods" }
+    };
+}
+
+<div class="container my-4">
+    <!-- Header -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+        <div>
+            <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="badge bg-primary bg-opacity-20 text-primary border border-primary-subtle rounded-pill px-3 py-1 fw-semibold">
+                    <i class="bi bi-arrow-left-right me-1"></i>Side-by-Side Matchup
+                </span>
+            </div>
+            <h1 class="h2 fw-bold text-white mb-0">Custom PC Rig Matchup & Comparison</h1>
+            <p class="text-secondary mb-0">Deep side-by-side component spec matrix, power demand analysis, and total budget breakdown.</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="/marketplace" class="btn btn-outline-secondary rounded-pill px-3 btn-sm">
+                <i class="bi bi-grid me-1"></i>Hardware Marketplace
+            </a>
+            <a href="/marketplace/builds" class="btn btn-primary rounded-pill shadow-sm btn-primary-gradient px-4 btn-sm">
+                <i class="bi bi-people me-1"></i>Explore Community Rigs
+            </a>
+        </div>
+    </div>
+
+    <!-- Quick Build Matchup Selector -->
+    <div class="card bg-dark border-dark-subtle p-4 rounded-4 shadow-sm mb-4">
+        <form method="get" asp-action="Index" class="row g-3 align-items-end">
+            <div class="col-md-5">
+                <label class="form-label small text-secondary fw-semibold"><i class="bi bi-pc text-primary me-1"></i>Select Rig #1 (Primary)</label>
+                <select name="b1" class="form-select bg-dark-subtle border-secondary-subtle text-white rounded-3">
+                    <option value="">-- Choose First Build --</option>
+                    @foreach (var b in availableBuilds)
+                    {
+                        <option value="@b.Id" selected="@(Model?.Build1.Id == b.Id ? "selected" : null)">@b.BuildName ($@b.TotalPrice.ToString("F0") • @b.TotalWattage W • @b.EstimatedPerformanceTier)</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-5">
+                <label class="form-label small text-secondary fw-semibold"><i class="bi bi-pc text-info me-1"></i>Select Rig #2 (Comparison)</label>
+                <select name="b2" class="form-select bg-dark-subtle border-secondary-subtle text-white rounded-3">
+                    <option value="">-- Choose Second Build --</option>
+                    @foreach (var b in availableBuilds)
+                    {
+                        <option value="@b.Id" selected="@(Model?.Build2.Id == b.Id ? "selected" : null)">@b.BuildName ($@b.TotalPrice.ToString("F0") • @b.TotalWattage W • @b.EstimatedPerformanceTier)</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100 rounded-pill btn-primary-gradient shadow-sm"><i class="bi bi-play-fill me-1"></i>Run Matchup</button>
+            </div>
+        </form>
+    </div>
+
+    @if (Model == null)
+    {
+        <div class="card bg-dark border-dark-subtle p-5 text-center rounded-4 shadow-sm my-4">
+            <i class="bi bi-columns-gap text-secondary display-4 mb-3"></i>
+            <h4 class="text-white fw-bold">Select Two Builds to Launch Comparison</h4>
+            <p class="text-secondary small mb-0">Choose any two rigs above to see full part-by-part matrix alignment, power demand delta, and pricing differentials.</p>
+        </div>
+    }
+    else
+    {
+        var b1 = Model.Build1;
+        var b2 = Model.Build2;
+        var maxPrice = Math.Max(b1.TotalPrice, b2.TotalPrice);
+        var maxWattage = Math.Max(1, Math.Max(b1.TotalWattage, b2.TotalWattage));
+        var priceDiff = b2.TotalPrice - b1.TotalPrice;
+        var priceDiffPct = b1.TotalPrice > 0 ? (priceDiff / b1.TotalPrice) * 100m : 0;
+        var wattDiff = b2.TotalWattage - b1.TotalWattage;
+
+        <!-- Visual Telemetry Matchup Cards -->
+        <div class="row g-4 mb-4">
+            <!-- Rig 1 -->
+            <div class="col-lg-4">
+                <div class="card bg-dark border border-primary border-opacity-40 rounded-4 p-4 h-100 shadow-sm">
+                    <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom border-dark-subtle">
+                        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-1 fw-semibold">
+                            <i class="bi bi-pc-display me-1"></i>Rig #1 (Primary)
+                        </span>
+                        <span class="badge bg-dark-subtle text-secondary border border-secondary-subtle mono-font">#@b1.ShareCode</span>
+                    </div>
+                    <h4 class="fw-bold text-white mb-1 text-truncate" title="@b1.BuildName">@b1.BuildName</h4>
+                    <span class="small text-secondary d-block mb-3">By @(b1.UserDisplayName ?? "Builder")</span>
+
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <span class="badge @GetTierBadgeClass(b1.EstimatedPerformanceTier) rounded-pill px-3 py-1">
+                            <i class="bi bi-speedometer2 me-1"></i>@b1.EstimatedPerformanceTier
+                        </span>
+                        <span class="small text-secondary">&bull; @b1.Items.Count parts</span>
+                    </div>
+
+                    <div class="p-3 bg-black bg-opacity-40 rounded-3 border border-dark-subtle mt-2 mb-3">
+                        <div class="d-flex justify-content-between align-items-baseline mb-1">
+                            <span class="small text-secondary">Total Price:</span>
+                            <span class="fs-4 fw-bold text-success mono-font">$@b1.TotalPrice.ToString("F2")</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-baseline mb-1">
+                            <span class="small text-secondary">Est. Peak Power:</span>
+                            <span class="fw-bold text-warning mono-font">@b1.TotalWattage W</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-baseline">
+                            <span class="small text-secondary">Rec. PSU:</span>
+                            <span class="small fw-semibold text-info mono-font">@GetRecommendedPsu(b1.TotalWattage)W+</span>
+                        </div>
+                    </div>
+                    <div class="small text-secondary mt-auto pt-2 border-top border-dark-subtle">
+                        <i class="bi bi-speedometer2 text-primary me-1"></i><strong>Target:</strong> @GetTierResolution(b1.EstimatedPerformanceTier)
+                    </div>
+                </div>
+            </div>
+
+            <!-- Delta Summary Centerpiece -->
+            <div class="col-lg-4">
+                <div class="card bg-dark border-dark-subtle rounded-4 p-4 h-100 shadow-sm d-flex flex-column justify-content-between">
+                    <div class="text-center mb-3">
+                        <span class="badge bg-secondary bg-opacity-25 text-secondary border border-secondary-subtle rounded-pill px-3 py-1 text-uppercase mono-font" style="font-size: 0.75rem;">
+                            <i class="bi bi-arrow-left-right me-1"></i>Head-to-Head Delta (Rig 2 vs 1)
+                        </span>
+                    </div>
+
+                    <!-- Price Delta -->
+                    <div class="p-3 bg-dark-subtle rounded-3 border border-secondary-subtle mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="small text-secondary fw-semibold">Cost Difference</span>
+                            <span class="fs-5 fw-bold mono-font @(priceDiff > 0 ? "text-danger" : priceDiff < 0 ? "text-success" : "text-secondary")">
+                                @(priceDiff > 0 ? $"+${priceDiff:F2}" : priceDiff < 0 ? $"-${Math.Abs(priceDiff):F2}" : "$0.00")
+                            </span>
+                        </div>
+                        <div class="progress bg-black bg-opacity-50" style="height: 6px;">
+                            @{
+                                var b1PriceRatio = maxPrice > 0 ? (b1.TotalPrice / maxPrice) * 100 : 50;
+                                var b2PriceRatio = maxPrice > 0 ? (b2.TotalPrice / maxPrice) * 100 : 50;
+                            }
+                            <div class="progress-bar bg-primary" role="progressbar" style="width: @b1PriceRatio%;"></div>
+                            <div class="progress-bar bg-info" role="progressbar" style="width: @b2PriceRatio%;"></div>
+                        </div>
+                        <div class="d-flex justify-content-between small text-secondary mt-1" style="font-size: 0.72rem;">
+                            <span>Rig 1: $@b1.TotalPrice.ToString("F0")</span>
+                            <span>@(priceDiff > 0 ? "Rig 2 costs more" : priceDiff < 0 ? "Rig 2 saves money" : "Equal price")</span>
+                            <span>Rig 2: $@b2.TotalPrice.ToString("F0")</span>
+                        </div>
+                    </div>
+
+                    <!-- Wattage Delta -->
+                    <div class="p-3 bg-dark-subtle rounded-3 border border-secondary-subtle mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="small text-secondary fw-semibold">Power Demand Delta</span>
+                            <span class="fs-5 fw-bold mono-font @(wattDiff > 0 ? "text-warning" : wattDiff < 0 ? "text-info" : "text-secondary")">
+                                @(wattDiff > 0 ? $"+{wattDiff}W" : wattDiff < 0 ? $"{wattDiff}W" : "0W")
+                            </span>
+                        </div>
+                        <div class="progress bg-black bg-opacity-50" style="height: 6px;">
+                            @{
+                                var b1WattRatio = maxWattage > 0 ? ((float)b1.TotalWattage / (maxWattage * 1.2f)) * 100 : 50;
+                                var b2WattRatio = maxWattage > 0 ? ((float)b2.TotalWattage / (maxWattage * 1.2f)) * 100 : 50;
+                            }
+                            <div class="progress-bar bg-warning" role="progressbar" style="width: @b1WattRatio%;"></div>
+                            <div class="progress-bar bg-info" role="progressbar" style="width: @b2WattRatio%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="text-center pt-2 border-top border-dark-subtle">
+                        <span class="badge bg-secondary-subtle text-secondary-emphasis rounded-pill px-3 py-1 small">
+                            Tier Matchup: @b1.EstimatedPerformanceTier vs @b2.EstimatedPerformanceTier
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rig 2 -->
+            <div class="col-lg-4">
+                <div class="card bg-dark border border-info border-opacity-40 rounded-4 p-4 h-100 shadow-sm">
+                    <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom border-dark-subtle">
+                        <span class="badge bg-info-subtle text-info border border-info-subtle rounded-pill px-3 py-1 fw-semibold">
+                            <i class="bi bi-pc-display me-1"></i>Rig #2 (Comparison)
+                        </span>
+                        <span class="badge bg-dark-subtle text-secondary border border-secondary-subtle mono-font">#@b2.ShareCode</span>
+                    </div>
+                    <h4 class="fw-bold text-white mb-1 text-truncate" title="@b2.BuildName">@b2.BuildName</h4>
+                    <span class="small text-secondary d-block mb-3">By @(b2.UserDisplayName ?? "Builder")</span>
+
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <span class="badge @GetTierBadgeClass(b2.EstimatedPerformanceTier) rounded-pill px-3 py-1">
+                            <i class="bi bi-speedometer2 me-1"></i>@b2.EstimatedPerformanceTier
+                        </span>
+                        <span class="small text-secondary">&bull; @b2.Items.Count parts</span>
+                    </div>
+
+                    <div class="p-3 bg-black bg-opacity-40 rounded-3 border border-dark-subtle mt-2 mb-3">
+                        <div class="d-flex justify-content-between align-items-baseline mb-1">
+                            <span class="small text-secondary">Total Price:</span>
+                            <span class="fs-4 fw-bold text-success mono-font">$@b2.TotalPrice.ToString("F2")</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-baseline mb-1">
+                            <span class="small text-secondary">Est. Peak Power:</span>
+                            <span class="fw-bold text-warning mono-font">@b2.TotalWattage W</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-baseline">
+                            <span class="small text-secondary">Rec. PSU:</span>
+                            <span class="small fw-semibold text-info mono-font">@GetRecommendedPsu(b2.TotalWattage)W+</span>
+                        </div>
+                    </div>
+                    <div class="small text-secondary mt-auto pt-2 border-top border-dark-subtle">
+                        <i class="bi bi-speedometer2 text-info me-1"></i><strong>Target:</strong> @GetTierResolution(b2.EstimatedPerformanceTier)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Spec Matrix Table -->
+        <div class="card bg-dark border-dark-subtle rounded-4 shadow-sm overflow-hidden mb-4">
+            <div class="p-3 bg-dark-subtle border-bottom border-dark-subtle d-flex justify-content-between align-items-center">
+                <span class="fw-bold text-white"><i class="bi bi-list-check text-primary me-2"></i>Hardware Component Matchup</span>
+                <button type="button" class="btn btn-sm btn-outline-light rounded-pill px-3" id="toggleDiffBtn" onclick="toggleDifferencesOnly()">
+                    <i class="bi bi-filter me-1"></i><span id="toggleDiffText">Show Differences Only</span>
+                </button>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle mb-0 compare-spec-matrix">
+                    <thead>
+                        <tr class="text-secondary small text-uppercase mono-font border-bottom border-dark-subtle bg-black bg-opacity-40">
+                            <th scope="col" style="width: 22%;" class="ps-4 py-3">Category</th>
+                            <th scope="col" style="width: 35%;" class="py-3 text-primary"><i class="bi bi-pc me-1"></i>Rig 1: @b1.BuildName</th>
+                            <th scope="col" style="width: 8%;" class="py-3 text-center">Delta</th>
+                            <th scope="col" style="width: 35%;" class="py-3 pe-4 text-info"><i class="bi bi-pc me-1"></i>Rig 2: @b2.BuildName</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var cat in slotCategories)
+                        {
+                            var items1 = b1.Items.Where(i => i.SlotType == cat.Slot).ToList();
+                            var items2 = b2.Items.Where(i => i.SlotType == cat.Slot).ToList();
+
+                            if (!items1.Any() && !items2.Any()) { continue; }
+
+                            var slotPrice1 = items1.Sum(i => i.TotalPrice);
+                            var slotPrice2 = items2.Sum(i => i.TotalPrice);
+                            var slotPriceDelta = slotPrice2 - slotPrice1;
+
+                            bool isIdentical = items1.Count == items2.Count &&
+                                items1.All(i1 => items2.Any(i2 => i2.ComponentId == i1.ComponentId && i2.Quantity == i1.Quantity));
+
+                            <tr class="compare-row @(isIdentical ? "diff-identical-row" : "diff-highlight-row")" data-is-diff="@(!isIdentical ? "true" : "false")">
+                                <td class="ps-4 py-3 align-top border-end border-dark-subtle">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="p-2 bg-dark-subtle rounded-3 text-primary">
+                                            <i class="bi @cat.Icon fs-6"></i>
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold text-white small">@cat.Title</div>
+                                        </div>
+                                    </div>
+                                </td>
+
+                                <td class="py-3 align-top border-end border-dark-subtle">
+                                    @if (!items1.Any())
+                                    {
+                                        <span class="text-secondary small fst-italic">None installed</span>
+                                    }
+                                    else
+                                    {
+                                        @foreach (var item in items1)
+                                        {
+                                            <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+                                                <div class="d-flex align-items-center gap-2 overflow-hidden">
+                                                    <img src="@item.ImageUrl" class="rounded bg-black bg-opacity-40 p-1" style="width: 32px; height: 32px;" onerror="this.onerror=null; this.src='@item.BackupSvgUrl';" />
+                                                    <a href="/marketplace/parts/@item.ComponentId" target="_blank" class="fw-semibold text-white small text-decoration-none hover-primary text-truncate d-block">
+                                                        @item.ComponentModelName
+                                                    </a>
+                                                </div>
+                                                <span class="text-success small fw-bold mono-font ms-2">$@item.TotalPrice.ToString("F2")</span>
+                                            </div>
+                                        }
+                                    }
+                                </td>
+
+                                <td class="py-3 align-middle text-center border-end border-dark-subtle">
+                                    @if (isIdentical)
+                                    {
+                                        <span class="badge bg-secondary bg-opacity-20 text-secondary border border-secondary-subtle rounded-pill px-2 py-1 small">Match</span>
+                                    }
+                                    else if (slotPriceDelta != 0)
+                                    {
+                                        <span class="badge @(slotPriceDelta > 0 ? "bg-danger bg-opacity-20 text-danger" : "bg-success bg-opacity-20 text-success") rounded-pill px-2 py-1 mono-font" style="font-size: 0.72rem;">
+                                            @(slotPriceDelta > 0 ? $"+${slotPriceDelta:F0}" : $"-${Math.Abs(slotPriceDelta):F0}")
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-secondary small">&bull;</span>
+                                    }
+                                </td>
+
+                                <td class="py-3 pe-4 align-top">
+                                    @if (!items2.Any())
+                                    {
+                                        <span class="text-secondary small fst-italic">None installed</span>
+                                    }
+                                    else
+                                    {
+                                        @foreach (var item in items2)
+                                        {
+                                            <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+                                                <div class="d-flex align-items-center gap-2 overflow-hidden">
+                                                    <img src="@item.ImageUrl" class="rounded bg-black bg-opacity-40 p-1" style="width: 32px; height: 32px;" onerror="this.onerror=null; this.src='@item.BackupSvgUrl';" />
+                                                    <a href="/marketplace/parts/@item.ComponentId" target="_blank" class="fw-semibold text-white small text-decoration-none hover-info text-truncate d-block">
+                                                        @item.ComponentModelName
+                                                    </a>
+                                                </div>
+                                                <span class="text-success small fw-bold mono-font ms-2">$@item.TotalPrice.ToString("F2")</span>
+                                            </div>
+                                        }
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        let differencesOnly = false;
+        function toggleDifferencesOnly() {
+            differencesOnly = !differencesOnly;
+            const rows = document.querySelectorAll('.compare-row');
+            const toggleText = document.getElementById('toggleDiffText');
+            const toggleBtn = document.getElementById('toggleDiffBtn');
+
+            rows.forEach(r => {
+                const isDiff = r.getAttribute('data-is-diff') === 'true';
+                if (differencesOnly && !isDiff) {
+                    r.classList.add('d-none');
+                } else {
+                    r.classList.remove('d-none');
+                }
+            });
+
+            if (differencesOnly) {
+                toggleBtn.classList.remove('btn-outline-light');
+                toggleBtn.classList.add('btn-primary');
+                toggleText.textContent = 'Show All';
+            } else {
+                toggleBtn.classList.add('btn-outline-light');
+                toggleBtn.classList.remove('btn-primary');
+                toggleText.textContent = 'Show Differences Only';
+            }
+        }
+    </script>
+}

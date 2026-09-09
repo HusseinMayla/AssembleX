@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGradMid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#042f2e" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#021a19" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="caseSteelMid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="cyanFanGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <filter id="tealGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <rect width="100%" height="100%" fill="url(#bgGradMid)" rx="14"/>
+
+  <!-- Subtle Matrix grid lines -->
+  <g stroke="rgba(45, 212, 191, 0.06)" stroke-width="1">
+    <line x1="0" y1="70" x2="400" y2="70"/>
+    <line x1="0" y1="140" x2="400" y2="140"/>
+    <line x1="0" y1="210" x2="400" y2="210"/>
+    <line x1="100" y1="0" x2="100" y2="280"/>
+    <line x1="200" y1="0" x2="200" y2="280"/>
+    <line x1="300" y1="0" x2="300" y2="280"/>
+  </g>
+
+  <!-- Ambient background lighting -->
+  <circle cx="190" cy="135" r="95" fill="#0d9488" opacity="0.18" filter="url(#tealGlow)"/>
+
+  <!-- PC Case (Mid-Range Airflow Tower) -->
+  <!-- Feet -->
+  <rect x="125" y="238" width="24" height="6" rx="2" fill="#0f172a" stroke="#14b8a6" stroke-width="0.8"/>
+  <rect x="250" y="238" width="24" height="6" rx="2" fill="#0f172a" stroke="#14b8a6" stroke-width="0.8"/>
+
+  <!-- Main Chassis -->
+  <rect x="115" y="34" width="170" height="206" rx="8" fill="url(#caseSteelMid)" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Top Airflow Filter -->
+  <rect x="128" y="37" width="144" height="6" rx="2" fill="#0f172a" stroke="#14b8a6" stroke-width="0.5"/>
+
+  <!-- Front Mesh Panel with 2x High-Airflow ARGB Fans -->
+  <rect x="120" y="46" width="48" height="188" rx="4" fill="#030712" stroke="#1e293b" stroke-width="1"/>
+  <!-- Fan 1 (Top) -->
+  <circle cx="144" cy="90" r="18" fill="none" stroke="#2dd4bf" stroke-width="2" filter="url(#tealGlow)" opacity="0.9"/>
+  <circle cx="144" cy="90" r="7" fill="#14b8a6"/>
+  <!-- Fan 2 (Bottom) -->
+  <circle cx="144" cy="155" r="18" fill="none" stroke="#2dd4bf" stroke-width="2" filter="url(#tealGlow)" opacity="0.9"/>
+  <circle cx="144" cy="155" r="7" fill="#14b8a6"/>
+
+  <!-- Glass Side Panel -->
+  <rect x="172" y="46" width="106" height="188" rx="4" fill="#090d16" opacity="0.82" stroke="#334155" stroke-width="1"/>
+
+  <!-- Tower CPU Cooler (Tower Heatsink with RGB Fan) -->
+  <rect x="186" y="65" width="42" height="46" rx="3" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <rect x="188" y="70" width="38" height="4" fill="#475569"/>
+  <rect x="188" y="78" width="38" height="4" fill="#475569"/>
+  <rect x="188" y="86" width="38" height="4" fill="#475569"/>
+  <circle cx="207" cy="88" r="14" fill="none" stroke="#2dd4bf" stroke-width="1.5" filter="url(#tealGlow)"/>
+
+  <!-- 2x RGB RAM Sticks -->
+  <rect x="234" y="68" width="4" height="34" rx="1" fill="#2dd4bf" filter="url(#tealGlow)"/>
+  <rect x="241" y="68" width="4" height="34" rx="1" fill="#06b6d4" filter="url(#tealGlow)"/>
+
+  <!-- GPU (Triple Fan 1440p Performer) -->
+  <rect x="180" y="128" width="94" height="28" rx="4" fill="#0f172a" stroke="#2dd4bf" stroke-width="1.2"/>
+  <circle cx="196" cy="142" r="8" fill="#1e293b" stroke="#14b8a6" stroke-width="1"/>
+  <circle cx="227" cy="142" r="8" fill="#1e293b" stroke="#14b8a6" stroke-width="1"/>
+  <circle cx="258" cy="142" r="8" fill="#1e293b" stroke="#14b8a6" stroke-width="1"/>
+
+  <!-- PSU Basement -->
+  <rect x="172" y="188" width="106" height="46" fill="#050811" stroke="#1e293b" stroke-width="1"/>
+  <text x="225" y="215" font-family="'Inter', system-ui, sans-serif" font-size="8.5" font-weight="700" fill="#2dd4bf" text-anchor="middle" letter-spacing="1.5">AIRFLOW OC</text>
+</svg>

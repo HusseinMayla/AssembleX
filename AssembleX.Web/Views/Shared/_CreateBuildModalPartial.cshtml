@@ -1,0 +1,51 @@
+<!-- Global Create New Build Modal Wizard -->
+<div class="modal fade" id="createBuildModal" tabindex="-1" aria-labelledby="createBuildModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content bg-dark border border-dark-subtle rounded-4 shadow-lg text-white">
+            <div class="modal-header border-bottom border-dark-subtle py-3">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="p-2 bg-primary bg-opacity-10 text-primary rounded-3">
+                        <i class="bi bi-magic fs-5"></i>
+                    </div>
+                    <div>
+                        <h5 class="modal-title fw-bold mb-0" id="createBuildModalLabel">Create Custom PC Build</h5>
+                        <span class="small text-secondary">Step 1 of 2: Name & Rig Visibility</span>
+                    </div>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <form method="post" action="/dashboard/builds/create-wizard">
+                @Html.AntiForgeryToken()
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label small text-secondary fw-semibold">Rig / Build Name <span class="text-danger">*</span></label>
+                        <input type="text" name="buildName" class="form-control bg-dark-subtle border-secondary-subtle text-white" placeholder="e.g. Next-Gen 1440p Gaming Rig" required autofocus />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small text-secondary fw-semibold">Build Description (Optional)</label>
+                        <textarea name="description" class="form-control bg-dark-subtle border-secondary-subtle text-white" rows="3" placeholder="e.g. High-FPS build for Cyberpunk and video editing..."></textarea>
+                    </div>
+
+                    <div class="p-3 bg-dark-subtle rounded-3 border border-secondary-subtle">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" role="switch" name="isPublic" id="wizardIsPublic" value="true">
+                            <label class="form-check-label text-white fw-semibold" for="wizardIsPublic">
+                                <i class="bi bi-globe me-1 text-primary"></i>Publish to Community Builds Gallery
+                            </label>
+                        </div>
+                        <small class="text-secondary d-block mt-1">When enabled, other users can view and clone your rig architecture from the public gallery.</small>
+                    </div>
+                </div>
+
+                <div class="modal-footer border-top border-dark-subtle py-3">
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-3" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4 btn-primary-gradient fw-semibold shadow-sm">
+                        Create & Open Studio <i class="bi bi-arrow-right ms-1"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

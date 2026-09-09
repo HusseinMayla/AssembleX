@@ -1,0 +1,141 @@
+@model List<AssembleX.Core.DTOs.PcBuildSummaryDto>
+@{
+    ViewData["Title"] = "My Saved Builds";
+    Layout = "_DashboardLayout";
+    var openWizard = ViewBag.OpenWizard as bool? ?? false;
+
+    string GetRigImage(AssembleX.Core.Enums.PerformanceTier tier) => tier switch
+    {
+        AssembleX.Core.Enums.PerformanceTier.EntryLevel or AssembleX.Core.Enums.PerformanceTier.Budget => "/images/rigs/rig-budget.svg",
+        AssembleX.Core.Enums.PerformanceTier.MidRange => "/images/rigs/rig-midrange.svg",
+        AssembleX.Core.Enums.PerformanceTier.HighEnd => "/images/rigs/rig-highend.svg",
+        AssembleX.Core.Enums.PerformanceTier.Enthusiast => "/images/rigs/rig-enthusiast.svg",
+        _ => "/images/rigs/rig-default.svg"
+    };
+
+    string GetTierBadgeClass(AssembleX.Core.Enums.PerformanceTier tier) => tier switch
+    {
+        AssembleX.Core.Enums.PerformanceTier.Budget or AssembleX.Core.Enums.PerformanceTier.EntryLevel => "bg-info-subtle text-info border-info-subtle",
+        AssembleX.Core.Enums.PerformanceTier.MidRange => "bg-teal-subtle text-teal border-teal-subtle text-success border-success-subtle",
+        AssembleX.Core.Enums.PerformanceTier.HighEnd => "bg-primary-subtle text-primary border-primary-subtle",
+        AssembleX.Core.Enums.PerformanceTier.Enthusiast => "bg-warning-subtle text-warning border-warning-subtle",
+        _ => "bg-secondary-subtle text-secondary border-secondary-subtle"
+    };
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+    <div>
+        <h1 class="h3 fw-bold text-white mb-1"><i class="bi bi-folder2-open text-primary me-2"></i>My PC Builds & Rigs</h1>
+        <p class="text-secondary mb-0 small">Create, edit, duplicate, and configure your custom PC rigs with live wattage calculations.</p>
+    </div>
+    <button type="button" class="btn btn-primary rounded-pill btn-sm px-4 shadow-sm btn-primary-gradient fw-semibold" data-bs-toggle="modal" data-bs-target="#createBuildModal">
+        <i class="bi bi-plus-lg me-1"></i>Create New Build
+    </button>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="card bg-dark border-dark-subtle p-5 text-center rounded-4 shadow-sm my-4">
+        <i class="bi bi-folder-x text-secondary display-4 mb-3"></i>
+        <h4 class="text-white fw-bold">No custom builds created yet</h4>
+        <p class="text-secondary small mb-4">Start your first rig configuration by naming your build and selecting components.</p>
+        <button type="button" class="btn btn-primary btn-sm rounded-pill px-4 mx-auto btn-primary-gradient fw-semibold" data-bs-toggle="modal" data-bs-target="#createBuildModal">
+            <i class="bi bi-tools me-1"></i>Launch New Rig Wizard
+        </button>
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var build in Model)
+        {
+            <div class="col-md-6 col-xl-4">
+                <div class="build-card-showcase h-100 shadow-sm">
+                    <div class="showcase-banner">
+                        <div class="showcase-badge-top-left">
+                            <span class="badge @GetTierBadgeClass(build.EstimatedPerformanceTier) border rounded-pill px-3 py-1 shadow-sm">
+                                <i class="bi bi-lightning-charge-fill me-1"></i>@build.EstimatedPerformanceTier
+                            </span>
+                        </div>
+                        <div class="showcase-badge-top-right">
+                            @if (build.IsPublic)
+                            {
+                                <span class="badge bg-success bg-opacity-90 text-white rounded-pill px-2 py-1 shadow-sm"><i class="bi bi-globe me-1"></i>Public</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-dark bg-opacity-75 text-secondary border border-secondary-subtle rounded-pill px-2 py-1 shadow-sm"><i class="bi bi-lock-fill me-1"></i>Private</span>
+                            }
+                        </div>
+                        <img src="@GetRigImage(build.EstimatedPerformanceTier)" alt="PC Case" class="showcase-banner-img" />
+                    </div>
+
+                    <div class="showcase-body justify-content-between">
+                        <div>
+                            <h5 class="fw-bold text-white mb-1 text-truncate" title="@build.BuildName">
+                                <a href="/dashboard/builds/@build.Id" class="text-white text-decoration-none hover-primary">
+                                    @build.BuildName
+                                </a>
+                            </h5>
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <span class="badge bg-dark-subtle text-secondary border border-secondary-subtle mono-font py-1 px-2">@build.ShareCode</span>
+                                <span class="text-muted small">&bull; Updated @build.UpdatedAtUtc.ToString("MMM dd, yyyy")</span>
+                            </div>
+                            <p class="text-secondary-emphasis small mb-3 text-truncate-2">@(build.Description ?? "No description provided.")</p>
+
+                            <div class="d-flex flex-wrap gap-2 mb-3">
+                                <span class="spec-badge"><i class="bi bi-lightning-charge text-warning me-1"></i>@build.TotalWattage W</span>
+                                <span class="spec-badge"><i class="bi bi-cpu text-info me-1"></i>@build.ItemCount Parts</span>
+                                <span class="spec-badge"><i class="bi bi-shield-check text-success me-1"></i>Verified</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-top border-dark-subtle">
+                            <div class="d-flex justify-content-between align-items-baseline mb-3">
+                                <span class="text-secondary small fw-semibold">Est. Total Price</span>
+                                <span class="fs-4 fw-bold text-success mono-font">$@build.TotalPrice.ToString("F2")</span>
+                            </div>
+
+                            <div class="d-flex justify-content-between gap-1 flex-wrap">
+                                <a href="/dashboard/builds/@build.Id" class="btn btn-outline-primary btn-sm rounded-pill px-3 flex-grow-1 fw-semibold">
+                                    <i class="bi bi-pencil-square me-1"></i>Studio Edit
+                                </a>
+                                <a href="/dashboard/builds/@build.Id/compare" class="btn btn-outline-info btn-sm rounded-pill px-2" title="Compare Rig">
+                                    <i class="bi bi-arrow-left-right"></i>
+                                </a>
+
+                                <form method="post" action="/dashboard/builds/duplicate/@build.Id" class="d-inline m-0">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-outline-secondary btn-sm rounded-pill" title="Duplicate Build">
+                                        <i class="bi bi-copy"></i>
+                                    </button>
+                                </form>
+
+                                <form method="post" action="/dashboard/builds/delete/@build.Id" class="d-inline m-0" onsubmit="return confirm('Are you sure you want to delete this build?');">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill" title="Delete Build">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@section Scripts {
+    @if (openWizard)
+    {
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const modalEl = document.getElementById('createBuildModal');
+                if (modalEl && window.bootstrap) {
+                    new bootstrap.Modal(modalEl).show();
+                }
+            });
+        </script>
+    }
+}

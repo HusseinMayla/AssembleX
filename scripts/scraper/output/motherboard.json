@@ -1,0 +1,418 @@
+[
+  {
+    "categorySlug": "motherboard",
+    "manufacturer": "ASUS",
+    "modelName": "ASUS ROG STRIX B650-A GAMING WIFI",
+    "partNumber": "ROG-STRIX-B650-A",
+    "socket": "AM5",
+    "formFactor": "ATX",
+    "estimatedWattage": 45,
+    "basePrice": 219.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/81xZ9I7m8ZL._AC_SL1500_.jpg",
+    "specs": {
+      "Chipset": "AMD B650",
+      "MemorySlots": 4,
+      "MaxMemory": "192GB DDR5-7600+(OC)",
+      "PCIeSlots": "1x PCIe 4.0 x16, 1x PCIe 4.0 x16 (x4 mode)",
+      "M2Slots": "1x PCIe 5.0 M.2 + 2x PCIe 4.0 M.2",
+      "WiFi": "WiFi 6E + Intel 2.5Gb LAN",
+      "PowerDesign": "12+2 Power Stages"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0BHHVDY4F",
+        "defaultPrice": 219.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16813119597",
+        "defaultPrice": 214.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/81xZ9I7m8ZL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0BHHVDY4F",
+        "price": 219.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:30.483Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16813119597",
+        "price": 214.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:30.330Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:30.483Z"
+  },
+  {
+    "categorySlug": "motherboard",
+    "manufacturer": "MSI",
+    "modelName": "MSI MAG B650 TOMAHAWK WIFI",
+    "partNumber": "MAG-B650-TOMAHAWK",
+    "socket": "AM5",
+    "formFactor": "ATX",
+    "estimatedWattage": 45,
+    "basePrice": 199.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/81r1U1O5vUL._AC_SL1500_.jpg",
+    "specs": {
+      "Chipset": "AMD B650",
+      "MemorySlots": 4,
+      "MaxMemory": "192GB DDR5-7600+(OC)",
+      "PCIeSlots": "1x PCIe 4.0 x16, 1x PCIe 4.0 x4",
+      "M2Slots": "3x PCIe 4.0 M.2",
+      "WiFi": "AMD Wi-Fi 6E + Realtek 2.5G LAN",
+      "PowerDesign": "14+2+1 Duet Rail VRM"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0BHCCN7LS",
+        "defaultPrice": 199.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16813144557",
+        "defaultPrice": 194.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/81r1U1O5vUL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0BHCCN7LS",
+        "price": 199.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:30.498Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16813144557",
+        "price": 194.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:30.342Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:30.498Z"
+  },
+  {
+    "categorySlug": "motherboard",
+    "manufacturer": "Gigabyte",
+    "modelName": "Gigabyte B650 AORUS ELITE AX",
+    "partNumber": "B650-AORUS-ELITE-AX",
+    "socket": "AM5",
+    "formFactor": "ATX",
+    "estimatedWattage": 45,
+    "basePrice": 189.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/81Q1y1T5TQL._AC_SL1500_.jpg",
+    "specs": {
+      "Chipset": "AMD B650",
+      "MemorySlots": 4,
+      "MaxMemory": "192GB DDR5-8000(OC)",
+      "PCIeSlots": "1x PCIe 4.0 x16, 2x PCIe 3.0 x1",
+      "M2Slots": "1x PCIe 5.0 M.2 + 2x PCIe 4.0 M.2",
+      "WiFi": "Intel Wi-Fi 6E + 2.5GbE LAN",
+      "PowerDesign": "14+2+1 Twin Digital VRM"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0BH7G19PN",
+        "defaultPrice": 189.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16813145412",
+        "defaultPrice": 184.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/81Q1y1T5TQL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0BH7G19PN",
+        "price": 189.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:30.568Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16813145412",
+        "price": 184.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:30.352Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:30.568Z"
+  },
+  {
+    "categorySlug": "motherboard",
+    "manufacturer": "ASRock",
+    "modelName": "ASRock B650M Pro RS WiFi",
+    "partNumber": "B650M-PRO-RS-WIFI",
+    "socket": "AM5",
+    "formFactor": "Micro-ATX",
+    "estimatedWattage": 35,
+    "basePrice": 139.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/81QW2aR2pVL._AC_SL1500_.jpg",
+    "specs": {
+      "Chipset": "AMD B650",
+      "MemorySlots": 4,
+      "MaxMemory": "192GB DDR5-7200+(OC)",
+      "PCIeSlots": "1x PCIe 4.0 x16, 1x PCIe 3.0 x16",
+      "M2Slots": "1x Blazing M.2 (PCIe Gen5) + 2x Hyper M.2 (PCIe Gen4)",
+      "WiFi": "Wi-Fi 6E + Dragon 2.5G LAN",
+      "PowerDesign": "8+2+1 Power Phase"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0C3T4TY83",
+        "defaultPrice": 139.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16813162130",
+        "defaultPrice": 134.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/81QW2aR2pVL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0C3T4TY83",
+        "price": 139.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:30.517Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16813162130",
+        "price": 134.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:30.362Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:30.517Z"
+  },
+  {
+    "categorySlug": "motherboard",
+    "manufacturer": "ASUS",
+    "modelName": "ASUS ROG MAXIMUS Z790 HERO",
+    "partNumber": "ROG-MAXIMUS-Z790-HERO",
+    "socket": "LGA1700",
+    "formFactor": "ATX",
+    "estimatedWattage": 65,
+    "basePrice": 599.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/81y5e0T6WQL._AC_SL1500_.jpg",
+    "specs": {
+      "Chipset": "Intel Z790",
+      "MemorySlots": 4,
+      "MaxMemory": "192GB DDR5-7800+(OC)",
+      "PCIeSlots": "2x PCIe 5.0 x16, 1x PCIe 4.0 x16",
+      "M2Slots": "5x M.2 Slots (1x PCIe 5.0 via ROG Hyper M.2 card)",
+      "WiFi": "WiFi 6E + Intel 2.5Gb LAN + Dual Thunderbolt 4",
+      "PowerDesign": "20+1 Power Stages (90A)"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0BHD83D7P",
+        "defaultPrice": 599.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16813119582",
+        "defaultPrice": 589.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/81y5e0T6WQL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0BHD83D7P",
+        "price": 599.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:30.530Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16813119582",
+        "price": 589.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:30.372Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:30.530Z"
+  },
+  {
+    "categorySlug": "motherboard",
+    "manufacturer": "MSI",
+    "modelName": "MSI PRO Z790-P WIFI",
+    "partNumber": "PRO-Z790-P",
+    "socket": "LGA1700",
+    "formFactor": "ATX",
+    "estimatedWattage": 50,
+    "basePrice": 189.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/81S6s7f4P+L._AC_SL1500_.jpg",
+    "specs": {
+      "Chipset": "Intel Z790",
+      "MemorySlots": 4,
+      "MaxMemory": "192GB DDR5-7200+(OC)",
+      "PCIeSlots": "1x PCIe 5.0 x16, 2x PCIe 4.0 x16 (x4, x1)",
+      "M2Slots": "4x PCIe 4.0 M.2",
+      "WiFi": "Intel Wi-Fi 6E + 2.5G LAN",
+      "PowerDesign": "14+1+1 Duet Rail VRM"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0BHD8CLH9",
+        "defaultPrice": 189.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16813144567",
+        "defaultPrice": 184.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/81S6s7f4P+L._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0BHD8CLH9",
+        "price": 189.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:30.574Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16813144567",
+        "price": 184.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:30.389Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:30.574Z"
+  },
+  {
+    "categorySlug": "motherboard",
+    "manufacturer": "Gigabyte",
+    "modelName": "Gigabyte Z790 AORUS ELITE AX",
+    "partNumber": "Z790-AORUS-ELITE-AX",
+    "socket": "LGA1700",
+    "formFactor": "ATX",
+    "estimatedWattage": 50,
+    "basePrice": 229.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/81P8s+w+m+L._AC_SL1500_.jpg",
+    "specs": {
+      "Chipset": "Intel Z790",
+      "MemorySlots": 4,
+      "MaxMemory": "192GB DDR5-7600(OC)",
+      "PCIeSlots": "1x PCIe 5.0 x16, 2x PCIe 4.0 x4",
+      "M2Slots": "4x PCIe 4.0 M.2 with Thermal Guards",
+      "WiFi": "Intel Wi-Fi 6E + 2.5GbE LAN",
+      "PowerDesign": "16+1+2 Twin Digital VRM (70A)"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0BHC51PGL",
+        "defaultPrice": 229.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16813145417",
+        "defaultPrice": 224.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/81P8s+w+m+L._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0BHC51PGL",
+        "price": 229.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:30.785Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16813145417",
+        "price": 224.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:30.391Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:30.785Z"
+  },
+  {
+    "categorySlug": "motherboard",
+    "manufacturer": "MSI",
+    "modelName": "MSI B760 GAMING PLUS WIFI",
+    "partNumber": "B760-GAMING-PLUS-WIFI",
+    "socket": "LGA1700",
+    "formFactor": "ATX",
+    "estimatedWattage": 40,
+    "basePrice": 149.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/81v7d3O3QUL._AC_SL1500_.jpg",
+    "specs": {
+      "Chipset": "Intel B760",
+      "MemorySlots": 4,
+      "MaxMemory": "192GB DDR5-6800+(OC)",
+      "PCIeSlots": "1x PCIe 4.0 x16, 1x PCIe 4.0 x4",
+      "M2Slots": "2x PCIe 4.0 M.2",
+      "WiFi": "Intel Wi-Fi 6E + 2.5G LAN",
+      "PowerDesign": "12+1+1 Duet Rail VRM"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0C5R96T9B",
+        "defaultPrice": 149.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16813144603",
+        "defaultPrice": 144.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/81v7d3O3QUL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0C5R96T9B",
+        "price": 149.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:31.083Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16813144603",
+        "price": 144.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:30.398Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:31.083Z"
+  }
+]

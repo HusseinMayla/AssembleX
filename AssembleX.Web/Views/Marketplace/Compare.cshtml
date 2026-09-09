@@ -1,0 +1,242 @@
+@model AssembleX.Web.Models.ComponentComparisonPageViewModel
+@{
+    ViewData["Title"] = "Hardware Spec Comparison & Benchmark Matrix";
+    var compCount = Model.Comparison.Components.Count;
+}
+
+<div class="container-fluid px-3 px-lg-5 my-4 marketplace-compare-container">
+    <!-- Header Bar -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-3 gap-3">
+        <div>
+            <div class="d-flex align-items-center gap-2 mb-1 flex-wrap">
+                <span class="brand-badge bg-info text-white px-2 py-0.5 rounded-2 fs-6">
+                    <i class="bi bi-arrow-left-right"></i>
+                </span>
+                <h1 class="h4 h3-md fw-bold text-white mb-0">Hardware Spec Differential Matrix</h1>
+            </div>
+            <div class="d-flex align-items-center gap-2 mt-1 flex-wrap">
+                <span class="badge bg-primary bg-opacity-20 text-primary border border-primary-subtle rounded-pill px-3 py-1 small">
+                    <i class="bi bi-cpu me-1"></i>@Model.Comparison.CategoryName
+                </span>
+                <span class="text-secondary small">
+                    Comparing <strong>@compCount</strong> selected @(compCount == 1 ? "component" : "components") side-by-side
+                </span>
+            </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2 flex-wrap w-100 w-md-auto">
+            <button type="button" class="btn btn-outline-secondary rounded-pill btn-sm px-3 flex-fill flex-md-grow-0" onclick="clearCompare(); window.location.href='/marketplace';">
+                <i class="bi bi-x-circle me-1"></i>Clear & Pick New Parts
+            </button>
+            <a href="/marketplace" class="btn btn-outline-light rounded-pill btn-sm px-3 flex-fill flex-md-grow-0 text-center">
+                <i class="bi bi-shop me-1"></i>Back to Marketplace
+            </a>
+        </div>
+    </div>
+
+    @if (!Model.Comparison.Components.Any())
+    {
+        <div class="card bg-dark border-dark-subtle p-4 p-md-5 text-center rounded-4 shadow-sm my-4">
+            <i class="bi bi-cpu text-secondary display-4 mb-3"></i>
+            <h4 class="text-white fw-bold">No components selected for comparison</h4>
+            <p class="text-secondary small mb-4">Browse the marketplace and click the "Compare" button on any 2 to 4 components to compare them here.</p>
+            <a href="/marketplace" class="btn btn-primary btn-sm rounded-pill px-4 mx-auto btn-primary-gradient fw-semibold">
+                Explore Marketplace
+            </a>
+        </div>
+    }
+    else
+    {
+        <!-- Mobile Horizontal Scroll Indicator -->
+        <div class="d-md-none d-flex align-items-center justify-content-between text-secondary small bg-dark border border-dark-subtle rounded-pill px-3 py-1_5 mb-2 shadow-sm">
+            <span><i class="bi bi-arrows-left-right text-info me-1"></i> Scroll horizontally to compare all specs</span>
+            <span class="badge bg-secondary bg-opacity-25 text-light-emphasis">@compCount parts</span>
+        </div>
+
+        <!-- Dedicated Stats & Benchmark Matrix Table (Horizontal Scroll) -->
+        <div class="card bg-dark border-dark-subtle rounded-4 shadow-sm overflow-hidden mb-5">
+            <div class="marketplace-compare-scroll-wrapper">
+                <table class="table table-dark table-bordered border-dark-subtle align-middle marketplace-compare-table">
+                    <thead class="bg-black bg-opacity-40">
+                        <tr>
+                            <th class="text-secondary small spec-label-col p-3">HARDWARE COMPONENT</th>
+                            @foreach (var comp in Model.Comparison.Components)
+                            {
+                                <th style="width: @(80 / Model.Comparison.Components.Count)%; min-width: 220px;" class="text-center p-3">
+                                    <div class="position-relative">
+                                        <div class="bg-black bg-opacity-30 p-2 rounded-3 mb-2 d-inline-block">
+                                            <img src="@comp.ImageUrl" class="object-fit-contain rounded img-fluid" style="height: 100px; width: 100px;" onerror="this.onerror=null; this.src='@comp.BackupSvgUrl';" alt="@comp.ModelName" />
+                                        </div>
+                                        <div class="small text-secondary mb-1 text-truncate" title="@comp.ManufacturerName @comp.PartNumber">
+                                            @comp.ManufacturerName @(string.IsNullOrEmpty(comp.PartNumber) ? "" : $"• {comp.PartNumber}")
+                                        </div>
+                                        <h5 class="fw-bold text-white mb-2 fs-6 text-truncate" title="@comp.ModelName">@comp.ModelName</h5>
+                                        
+                                        <div class="d-flex justify-content-center align-items-baseline gap-2 mb-3">
+                                            <span class="fs-5 fs-md-4 fw-bold text-success mono-font">
+                                                $@((comp.BestRetailerPrice ?? comp.BasePrice).ToString("F2"))
+                                            </span>
+                                            @if (comp.BestRetailerPrice.HasValue && comp.BestRetailerPrice < comp.BasePrice)
+                                            {
+                                                <span class="small text-muted text-decoration-line-through mono-font">$@comp.BasePrice.ToString("F2")</span>
+                                            }
+                                        </div>
+
+                                        <div class="d-flex justify-content-center gap-1 gap-sm-2 flex-wrap">
+                                            <button type="button" class="btn btn-primary btn-sm rounded-pill px-2 px-sm-3 btn-primary-gradient fw-semibold shadow-sm small" onclick='openAddToBuildModal(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(new { id = comp.Id, modelName = comp.ModelName, categoryName = comp.CategorySlug, categorySlug = comp.CategorySlug, basePrice = comp.BestRetailerPrice ?? comp.BasePrice, imageUrl = comp.ImageUrl })))'>
+                                                <i class="bi bi-tools me-1"></i>Add to Rig
+                                            </button>
+                                            <button type="button" class="btn btn-outline-light btn-sm rounded-pill px-2 px-sm-3 small" onclick='addToCart(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(new { id = comp.Id, modelName = comp.ModelName, categoryName = comp.CategorySlug, categorySlug = comp.CategorySlug, basePrice = comp.BestRetailerPrice ?? comp.BasePrice, imageUrl = comp.ImageUrl })))' title="Save to Cart">
+                                                <i class="bi bi-cart3 me-1"></i>Save
+                                            </button>
+                                        </div>
+                                    </div>
+                                </th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Architecture & Power Section -->
+                        <tr class="table-active">
+                            <td colspan="@(compCount + 1)" class="fw-bold small text-uppercase mono-font text-primary py-2 px-3">
+                                <i class="bi bi-lightning-charge-fill me-1"></i>Architecture & Power Consumption
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="text-secondary small fw-semibold spec-label-col">Estimated TDP / Power Draw</td>
+                            @foreach (var comp in Model.Comparison.Components)
+                            {
+                                <td class="text-center mono-font text-warning fw-bold fs-6">
+                                    @(comp.EstimatedWattage > 0 ? $"{comp.EstimatedWattage} Watts" : "—")
+                                </td>
+                            }
+                        </tr>
+                        @if (Model.Comparison.Components.Any(c => !string.IsNullOrEmpty(c.Socket)))
+                        {
+                            <tr>
+                                <td class="text-secondary small fw-semibold spec-label-col">Socket / Interface</td>
+                                @foreach (var comp in Model.Comparison.Components)
+                                {
+                                    <td class="text-center mono-font">@(comp.Socket ?? "—")</td>
+                                }
+                            </tr>
+                        }
+                        @if (Model.Comparison.Components.Any(c => !string.IsNullOrEmpty(c.FormFactor)))
+                        {
+                            <tr>
+                                <td class="text-secondary small fw-semibold spec-label-col">Form Factor / Dimensions</td>
+                                @foreach (var comp in Model.Comparison.Components)
+                                {
+                                    <td class="text-center">@(comp.FormFactor ?? "—")</td>
+                                }
+                            </tr>
+                        }
+
+                        <!-- Performance & Benchmark Rating Section -->
+                        <tr class="table-active">
+                            <td colspan="@(compCount + 1)" class="fw-bold small text-uppercase mono-font text-info py-2 px-3">
+                                <i class="bi bi-speedometer2 me-1"></i>Benchmark & Value Rating
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="text-secondary small fw-semibold spec-label-col">Synthetic Benchmark Score</td>
+                            @foreach (var comp in Model.Comparison.Components)
+                            {
+                                <td class="text-center">
+                                    <div class="fs-5 fw-bold text-info mono-font">@comp.BenchmarkScore</div>
+                                    <span class="badge bg-info bg-opacity-10 text-info border border-info-subtle rounded-pill" style="font-size: 0.7rem;">@comp.BenchmarkLabel</span>
+                                </td>
+                            }
+                        </tr>
+                        <tr>
+                            <td class="text-secondary small fw-semibold spec-label-col">Performance / $ Ratio</td>
+                            @foreach (var comp in Model.Comparison.Components)
+                            {
+                                <td class="text-center mono-font fw-bold text-success">@comp.PerformancePerDollar pts / $</td>
+                            }
+                        </tr>
+                        <tr>
+                            <td class="text-secondary small fw-semibold spec-label-col">Community Rating</td>
+                            @foreach (var comp in Model.Comparison.Components)
+                            {
+                                <td class="text-center">
+                                    @if (comp.ReviewCount > 0)
+                                    {
+                                        <div class="text-warning small">
+                                            <i class="bi bi-star-fill me-1"></i><strong>@comp.AverageRating.ToString("F1")</strong> <span class="text-secondary">(@comp.ReviewCount reviews)</span>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-secondary small">No reviews yet</span>
+                                    }
+                                </td>
+                            }
+                        </tr>
+
+                        <!-- Retailer Live Pricing Breakdown -->
+                        <tr class="table-active">
+                            <td colspan="@(compCount + 1)" class="fw-bold small text-uppercase mono-font text-success py-2 px-3">
+                                <i class="bi bi-shop me-1"></i>Multi-Store Retailer Live Pricing
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="text-secondary small fw-semibold spec-label-col">Store Pricing Comparison</td>
+                            @foreach (var comp in Model.Comparison.Components)
+                            {
+                                <td class="p-2">
+                                    @if (comp.RetailerListings.Any())
+                                    {
+                                        <div class="d-flex flex-column gap-1">
+                                            @foreach (var listing in comp.RetailerListings)
+                                            {
+                                                <div class="d-flex justify-content-between align-items-center p-2 rounded bg-black bg-opacity-30 small gap-1">
+                                                    <span class="text-white text-truncate flex-grow-1" style="max-width: 110px;" title="@listing.RetailerName">@listing.RetailerName</span>
+                                                    <div class="d-flex align-items-center gap-1 gap-sm-2 flex-shrink-0">
+                                                        <span class="text-success fw-bold mono-font small">$@listing.CurrentPrice.ToString("F2")</span>
+                                                        <a href="@listing.ProductUrl" target="_blank" class="btn btn-outline-secondary btn-sm p-0 px-1 border-0 text-secondary hover-primary" title="Go to store">
+                                                            <i class="bi bi-box-arrow-up-right"></i>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            }
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="text-center text-secondary small py-2">Base price: $@comp.BasePrice.ToString("F2")</div>
+                                    }
+                                </td>
+                            }
+                        </tr>
+
+                        <!-- Detailed Technical Specifications -->
+                        @if (Model.Comparison.SpecKeys.Any())
+                        {
+                            <tr class="table-active">
+                                <td colspan="@(compCount + 1)" class="fw-bold small text-uppercase mono-font text-warning py-2 px-3">
+                                    <i class="bi bi-list-check me-1"></i>Detailed Technical Specifications
+                                </td>
+                            </tr>
+                            @foreach (var key in Model.Comparison.SpecKeys)
+                            {
+                                <tr>
+                                    <td class="text-secondary small fw-semibold spec-label-col">@key</td>
+                                    @foreach (var comp in Model.Comparison.Components)
+                                    {
+                                        var hasVal = comp.Specs.TryGetValue(key, out var val);
+                                        <td class="text-center small">@(hasVal ? val : "—")</td>
+                                    }
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>
+
+
+
+

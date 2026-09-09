@@ -1,0 +1,30 @@
+@{
+    ViewData["Title"] = "Access Denied";
+}
+
+<div class="container my-5 text-center">
+    <div class="card bg-dark border-danger p-5 rounded-4 shadow-sm mx-auto" style="max-width: 600px;">
+        <div class="p-4 bg-danger bg-opacity-10 text-danger rounded-circle d-inline-block fs-1 mb-3 mx-auto">
+            <i class="bi bi-shield-x"></i>
+        </div>
+        <h1 class="h2 fw-bold text-white mb-2">403 — Access Denied</h1>
+        <p class="text-secondary mb-4">
+            You do not have sufficient permissions to access this administrative section. Please sign in with an authorized Staff or Admin account.
+        </p>
+        <div class="d-flex flex-wrap justify-content-center gap-3 mb-3">
+            <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-outline-light rounded-pill px-4">
+                <i class="bi bi-house me-1"></i>Return Home
+            </a>
+            <a asp-area="" asp-controller="Account" asp-action="Login" class="btn btn-primary rounded-pill px-4">
+                <i class="bi bi-box-arrow-in-right me-1"></i>Sign In with Different Account
+            </a>
+        </div>
+        <div>
+            <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                <button type="submit" class="btn btn-link text-danger text-decoration-none small">
+                    <i class="bi bi-box-arrow-right me-1"></i>Sign Out
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

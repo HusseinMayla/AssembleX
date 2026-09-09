@@ -1,0 +1,2113 @@
+@model AssembleX.Web.Models.BuilderViewModel
+@{
+    ViewData["Title"] = $"{Model.BuildName} - 3D PC Studio Workstation";
+    Layout = "_DashboardLayout";
+}
+
+@functions {
+    string GetShortSlotName(string slug) => slug switch {
+        "cpu" => "CPU",
+        "motherboard" => "MOBO",
+        "gpu" => "GPU",
+        "ram" => "RAM",
+        "storage" => "SSD",
+        "power-supply" => "PSU",
+        "case" => "CASE",
+        "cpu-cooler" => "COOL",
+        _ => slug.ToUpper()
+    };
+}
+
+<div class="builder-studio-fullpage position-relative overflow-hidden rounded-4 border border-dark-subtle shadow-2xl">
+    <!-- 3D WebGL Canvas Layer (Tap on canvas dismisses open mobile sheets) -->
+    <div id="case3dContainer" class="case-3d-canvas-container" onclick="handleCanvasTap()"></div>
+
+    <!-- 2D Projected Hotspot Pins Layer -->
+    <div id="studioHotspotLayer" class="studio-hotspot-layer"></div>
+
+    <!-- Cinematic Retro Video Game Upgrade HUD Layer -->
+    <div id="studioUpgradeCinematicHud" class="studio-upgrade-cinematic-hud d-none"></div>
+
+    <!-- =========================================================================
+         DESKTOP TOP HUD PANELS (Visible on >= 768px)
+         ========================================================================= -->
+    <div class="studio-desktop-hud d-none d-md-block">
+        <!-- TOP-LEFT: Identity & Metadata HUD -->
+        <div class="studio-hud-panel top-left-hud p-3 backdrop-blur rounded-4 border border-dark-subtle bg-dark bg-opacity-85 shadow-lg">
+            <div class="d-flex align-items-center gap-2 mb-2">
+                <a href="/dashboard/builds" class="btn btn-outline-secondary btn-xs rounded-pill py-0 px-2 text-decoration-none" title="Back to My Builds">
+                    <i class="bi bi-chevron-left me-1"></i>Builds
+                </a>
+                <span class="badge badge-primary-glow rounded-pill px-2 py-1 small">
+                    <i class="bi bi-badge-3d-fill me-1"></i>Studio
+                </span>
+                <span class="badge bg-dark text-light border border-secondary border-opacity-50 mono-font small">
+                    @Model.ShareCode
+                </span>
+            </div>
+
+            <div class="d-flex align-items-center gap-2 mb-2">
+                <input type="text" id="buildNameInput" class="form-control form-control-sm bg-transparent border-0 text-white fw-bold fs-5 px-1 py-0 studio-title-input" value="@Model.BuildName" placeholder="Build Name..." title="Click to edit rig name" />
+            </div>
+
+            <div class="d-flex align-items-center justify-content-between gap-3 pt-2 border-top border-dark-subtle">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="form-check form-switch m-0 p-0 d-flex align-items-center gap-2">
+                        <input class="form-check-input ms-0 mt-0" type="checkbox" role="switch" id="buildIsPublicSwitch" @(Model.IsPublic ? "checked" : "") style="cursor: pointer;">
+                        <label class="form-check-label text-secondary small fw-semibold" for="buildIsPublicSwitch" id="publicLabel" style="cursor: pointer;">
+                            @(Model.IsPublic ? "Public" : "Private")
+                        </label>
+                    </div>
+                </div>
+
+                <button type="button" class="btn btn-link text-secondary p-0 small text-decoration-none hover-primary" data-bs-toggle="collapse" data-bs-target="#descCollapse" aria-expanded="false">
+                    <i class="bi bi-card-text me-1"></i>Notes
+                </button>
+            </div>
+
+            <div class="collapse mt-2" id="descCollapse">
+                <textarea id="buildDescriptionInput" class="form-control form-control-sm bg-dark-subtle border-secondary-subtle text-white small" rows="2" placeholder="Add rig description, target resolution, or overclock notes...">@Model.Description</textarea>
+            </div>
+        </div>
+
+        <!-- TOP-RIGHT: Telemetry & Status HUD -->
+        <div class="studio-hud-panel top-right-hud p-3 backdrop-blur rounded-4 border border-dark-subtle bg-dark bg-opacity-85 shadow-lg">
+            <div class="row g-3 align-items-center">
+                <div class="col-6 border-end border-dark-subtle">
+                    <span class="small text-secondary text-uppercase mono-font d-block" style="font-size: 0.7rem;">Est. Power Draw</span>
+                    <div class="d-flex align-items-baseline gap-1">
+                        <span class="fs-4 fw-bold text-warning mono-font" id="totalWattageDisplay">@Model.TotalWattage</span>
+                        <span class="text-secondary mono-font small">Watts</span>
+                    </div>
+                    <div class="watt-meter-container mt-1" style="height: 6px;">
+                        <div class="watt-meter-bar" id="wattMeterBar" style="width: @Math.Min(100, (Model.TotalWattage / 850.0 * 100))%;"></div>
+                    </div>
+                    <div class="small text-muted mono-font mt-1" id="recPsuDisplay" style="font-size: 0.68rem;">
+                        Rec. PSU: @(Math.Max(550, (int)Math.Ceiling(Model.TotalWattage * 1.3 / 50.0) * 50))W
+                    </div>
+                </div>
+
+                <div class="col-6 text-end">
+                    <span class="small text-secondary text-uppercase mono-font d-block" style="font-size: 0.7rem;">Total Cost</span>
+                    <div class="fs-4 fw-bold text-success mono-font" id="totalPriceDisplay">$@Model.TotalPrice.ToString("F2")</div>
+                    <button type="button" class="btn btn-primary btn-sm rounded-pill btn-primary-gradient px-3 mt-1 fw-semibold shadow-sm w-100" id="saveBuildBtn">
+                        <i class="bi bi-check2 me-1"></i><span id="saveBtnText">Save Rig</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Secondary Quick Actions -->
+            <div class="d-flex align-items-center justify-content-between gap-2 pt-2 mt-2 border-top border-dark-subtle">
+                <button type="button" class="btn btn-dark btn-xs rounded-pill border border-secondary-subtle text-secondary hover-white" onclick="copyShareCode('@Model.ShareCode')" title="Copy shareable rig link">
+                    <i class="bi bi-share me-1"></i>Share
+                </button>
+                <a href="/dashboard/builds/@Model.BuildId/compare" class="btn btn-dark btn-xs rounded-pill border border-secondary-subtle text-info hover-white" title="Compare against other builds">
+                    <i class="bi bi-arrow-left-right me-1"></i>Compare
+                </a>
+                <div class="dropdown">
+                    <button class="btn btn-dark btn-xs rounded-pill border border-secondary-subtle text-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-download me-1"></i>Export
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 bg-dark">
+                        <li><a class="dropdown-item small text-white" href="/Builder/ExportPdf?buildId=@Model.BuildId"><i class="bi bi-file-earmark-pdf text-danger me-2"></i>Export PDF</a></li>
+                        <li><a class="dropdown-item small text-white" href="/Builder/ExportExcel?buildId=@Model.BuildId"><i class="bi bi-file-earmark-excel text-success me-2"></i>Export Excel</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- LEFT-CENTER: 3D Viewport Controls & RGB Toolbar (Desktop) -->
+        <div class="studio-hud-panel left-tools-hud">
+            <div class="d-flex flex-column align-items-center gap-2 bg-dark bg-opacity-80 backdrop-blur p-2 rounded-5 border border-dark-subtle shadow-2xl">
+                <!-- Glass Panel Button -->
+                <button type="button" class="btn btn-dark btn-sm rounded-circle border border-secondary border-opacity-25 studio-tool-btn" id="btnToggleGlass" onclick="toggleGlass()" title="Remove / Attach Glass Panel">
+                    <i class="bi bi-window-sidebar" id="glassIcon"></i>
+                </button>
+                <!-- Exploded View Button -->
+                <button type="button" class="btn btn-dark btn-sm rounded-circle border border-secondary border-opacity-25 studio-tool-btn" id="btnToggleExplode" onclick="toggleExplode()" title="Exploded Assembly View">
+                    <i class="bi bi-boxes" id="explodeIcon"></i>
+                </button>
+                <!-- Auto-Rotate Button -->
+                <button type="button" class="btn btn-dark btn-sm rounded-circle border border-secondary border-opacity-25 studio-tool-btn" id="btnToggleRotate" onclick="toggleRotate()" title="Turntable Auto-Rotate">
+                    <i class="bi bi-arrow-repeat" id="rotateIcon"></i>
+                </button>
+                <!-- Zoom Out / Reset Camera Button -->
+                <button type="button" class="btn btn-dark btn-sm rounded-circle border border-secondary border-opacity-25 studio-tool-btn" onclick="resetStudioCamera()" title="Reset Camera View & Zoom Out">
+                    <i class="bi bi-arrows-fullscreen"></i>
+                </button>
+                <div class="w-75 bg-secondary opacity-25 my-1" style="height: 1px;"></div>
+                <!-- RGB Theme Dropdown -->
+                <div class="dropdown dropend">
+                    <button class="btn btn-dark btn-sm rounded-circle border border-secondary border-opacity-25 studio-tool-btn" type="button" data-bs-toggle="dropdown" id="rgbPresetBtn" title="RGB Lighting Themes">
+                        <i class="bi bi-palette-fill text-info" id="rgbColorDot"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-dark shadow-2xl border border-dark-subtle bg-dark ms-2">
+                        <li><h6 class="dropdown-header text-secondary small text-uppercase mono-font">RGB Aura Presets</h6></li>
+                        <li><button type="button" class="dropdown-item small" onclick="setRgbPreset('cyberpunk', '#00f0ff')"><i class="bi bi-circle-fill text-info me-2"></i>Cyberpunk (Cyan/Pink)</button></li>
+                        <li><button type="button" class="dropdown-item small" onclick="setRgbPreset('arctic', '#38bdf8')"><i class="bi bi-circle-fill text-primary me-2"></i>Arctic Ice</button></li>
+                        <li><button type="button" class="dropdown-item small" onclick="setRgbPreset('sunset', '#f59e0b')"><i class="bi bi-circle-fill text-warning me-2"></i>Neon Sunset</button></li>
+                        <li><button type="button" class="dropdown-item small" onclick="setRgbPreset('matrix', '#22c55e')"><i class="bi bi-circle-fill text-success me-2"></i>Matrix Green</button></li>
+                        <li><button type="button" class="dropdown-item small" onclick="setRgbPreset('stealth', '#475569')"><i class="bi bi-circle-fill text-secondary me-2"></i>Stealth Dark</button></li>
+                    </ul>
+                </div>
+                <div class="w-75 bg-secondary opacity-25 my-1" style="height: 1px;"></div>
+                <!-- AI Studio Copilot Launcher -->
+                <button type="button" class="btn btn-dark btn-sm rounded-circle border border-primary border-opacity-50 studio-tool-btn ai-pulse-btn position-relative" data-bs-toggle="offcanvas" data-bs-target="#aiCopilotDrawer" title="AI PC Build Copilot">
+                    <i class="bi bi-robot text-primary"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle p-1 bg-primary border border-dark rounded-circle"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- FLOATING RIGHT: Active Component Inspector Card (Desktop) -->
+        <div id="studioInspectorCard" class="studio-inspector-card backdrop-blur rounded-4 border border-dark-subtle bg-dark bg-opacity-90 shadow-2xl p-3" style="display: none;">
+            <div class="d-flex align-items-center justify-content-between border-bottom border-dark-subtle pb-2 mb-3">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="p-2 bg-primary bg-opacity-10 text-primary rounded-3" id="inspectorSlotIcon">
+                        <i class="bi bi-cpu"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold text-white mb-0" id="inspectorSlotTitle">Component Slot</h6>
+                        <span class="small text-secondary mono-font" id="inspectorSlotSlug">slot</span>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-link text-secondary p-1 hover-white" onclick="closeInspectorCard()" title="Minimize inspector">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+
+            <div id="inspectorContent">
+                <!-- Dynamic Content Injected via JS -->
+            </div>
+        </div>
+
+        <!-- BOTTOM-CENTER: Floating Hardware Slot Quick-Dock (Desktop) -->
+        <div class="studio-hud-panel bottom-center-hud">
+            <div class="studio-slot-dock d-flex align-items-center gap-1 p-2 rounded-5 backdrop-blur bg-dark bg-opacity-80 border border-dark-subtle shadow-2xl">
+                @foreach (var slot in Model.Slots)
+                {
+                    var hasComponent = slot.SelectedComponent != null;
+                    <button type="button" 
+                            class="slot-dock-pill d-flex align-items-center gap-2 px-3 py-2 rounded-pill border-0 text-decoration-none transition-all @(hasComponent ? "has-part" : "is-empty")" 
+                            id="dock_@slot.CategorySlug" 
+                            data-slug="@slot.CategorySlug" 
+                            data-slot-type="@((int)slot.SlotType)" 
+                            onclick="selectSlotFromDock('@slot.CategorySlug')">
+                        <i class="bi @slot.IconClass"></i>
+                        <span class="dock-slot-name">@slot.Title.Split('(')[0].Trim()</span>
+                        <span class="dock-status-dot @(hasComponent ? "bg-success" : "bg-info")"></span>
+                    </button>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         MOBILE ZEN WORKSTATION INTERFACE (Visible on < 768px)
+         ========================================================================= -->
+    <div class="mobile-zen-studio d-block d-md-none">
+        <!-- TOP ULTRA-CLEAN FLOATING BAR (Direct Inline Editing & Quick Save) -->
+        <div class="mobile-top-pill position-absolute top-0 start-0 end-0 p-2 d-flex align-items-center justify-content-between gap-1.5 pointer-events-none" style="z-index: 20;">
+            <a href="/dashboard/builds" class="btn btn-dark btn-sm rounded-pill backdrop-blur bg-dark bg-opacity-90 border border-dark-subtle text-white pointer-events-auto px-2.5 py-1 shadow-lg" title="Back to My Builds">
+                <i class="bi bi-chevron-left"></i>
+            </a>
+
+            <!-- Direct Name Editing Pill -->
+            <div class="d-flex align-items-center gap-1 backdrop-blur bg-dark bg-opacity-90 border border-dark-subtle rounded-pill px-2 py-1 shadow-lg pointer-events-auto flex-grow-1 mx-1" style="max-width: 200px;">
+                <i class="bi bi-pencil-fill text-primary small ms-1"></i>
+                <input type="text" id="buildNameInputMob" class="bg-transparent border-0 text-white fw-bold small text-truncate studio-title-input px-1 w-100" value="@Model.BuildName" placeholder="Build Name..." title="Tap to rename rig" oninput="syncMobileBuildName(this)" onchange="saveBuildLive()" style="font-size: 0.8rem;" />
+            </div>
+
+            <!-- Quick Save Rig Pill -->
+            <button type="button" class="btn btn-primary btn-sm rounded-pill btn-primary-gradient px-3 py-1 fw-semibold shadow-lg pointer-events-auto flex-shrink-0" id="mobileSaveBtn" onclick="saveBuildLive()" title="Save Rig Configuration">
+                <i class="bi bi-check2 me-1"></i><span id="mobileSaveBtnText">Save</span>
+            </button>
+        </div>
+
+        <!-- LEFT FLOATING 3D TOOLS DOCK (Clear & Unmistakable Icons) -->
+        <div class="mobile-left-tools position-absolute start-0 p-2 d-flex flex-column gap-2 pointer-events-none" style="top: 54px; z-index: 22;">
+            <div class="d-flex flex-column gap-1.5 p-1.5 rounded-pill backdrop-blur bg-dark bg-opacity-90 border border-dark-subtle shadow-2xl pointer-events-auto">
+                <!-- Glass Panel Toggle -->
+                <button type="button" class="btn btn-dark btn-sm rounded-circle studio-tool-btn" onclick="toggleGlass()" title="Glass Panel (Open/Close)">
+                    <i class="bi bi-window-sidebar" id="glassIconMob"></i>
+                </button>
+                <!-- Exploded Assembly Toggle -->
+                <button type="button" class="btn btn-dark btn-sm rounded-circle studio-tool-btn" onclick="toggleExplode()" title="Exploded Assembly View">
+                    <i class="bi bi-boxes" id="explodeIconMob"></i>
+                </button>
+                <!-- Turntable Rotate Toggle -->
+                <button type="button" class="btn btn-dark btn-sm rounded-circle studio-tool-btn" onclick="toggleRotate()" title="Turntable Auto-Rotate">
+                    <i class="bi bi-arrow-repeat" id="rotateIconMob"></i>
+                </button>
+                <!-- Zoom Out / Reset View -->
+                <button type="button" class="btn btn-dark btn-sm rounded-circle studio-tool-btn" onclick="resetStudioCamera()" title="Reset Camera & Zoom Out">
+                    <i class="bi bi-arrows-fullscreen"></i>
+                </button>
+                <!-- RGB Themes Dropup -->
+                <div class="dropdown dropend">
+                    <button class="btn btn-dark btn-sm rounded-circle studio-tool-btn" type="button" data-bs-toggle="dropdown" title="RGB Lighting">
+                        <i class="bi bi-palette-fill text-info" id="rgbColorDotMob"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-dark shadow-2xl border border-dark-subtle bg-dark ms-2 mb-2">
+                        <li><h6 class="dropdown-header text-secondary small text-uppercase mono-font">RGB Themes</h6></li>
+                        <li><button type="button" class="dropdown-item small" onclick="setRgbPreset('cyberpunk', '#00f0ff')"><i class="bi bi-circle-fill text-info me-2"></i>Cyberpunk</button></li>
+                        <li><button type="button" class="dropdown-item small" onclick="setRgbPreset('arctic', '#38bdf8')"><i class="bi bi-circle-fill text-primary me-2"></i>Arctic</button></li>
+                        <li><button type="button" class="dropdown-item small" onclick="setRgbPreset('sunset', '#f59e0b')"><i class="bi bi-circle-fill text-warning me-2"></i>Sunset</button></li>
+                        <li><button type="button" class="dropdown-item small" onclick="setRgbPreset('matrix', '#22c55e')"><i class="bi bi-circle-fill text-success me-2"></i>Matrix</button></li>
+                        <li><button type="button" class="dropdown-item small" onclick="setRgbPreset('stealth', '#475569')"><i class="bi bi-circle-fill text-secondary me-2"></i>Stealth</button></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- HARDWARE SLOTS & INSPECTOR BOTTOM SHEET (On-demand Toggle) -->
+        <div id="mobileWorkstationSheet" class="mobile-workstation-sheet position-absolute start-0 end-0 backdrop-blur bg-dark bg-opacity-95 border-top border-dark-subtle shadow-2xl d-none" style="bottom: 64px; z-index: 21; border-radius: 20px 20px 0 0;">
+            <!-- Sheet Header -->
+            <div class="d-flex align-items-center justify-content-between px-3 pt-2 pb-1">
+                <div class="small fw-bold text-secondary text-uppercase mono-font" style="font-size: 0.68rem;">
+                    <i class="bi bi-cpu-fill text-primary me-1"></i>Hardware Workstation
+                </div>
+                <div class="mobile-sheet-handle bg-secondary bg-opacity-50 rounded-pill" style="width: 32px; height: 4px;"></div>
+                <button type="button" class="btn btn-link text-secondary p-0 text-decoration-none" onclick="toggleMobileWorkstationSheet(false)">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+
+            <!-- Horizontal Scrollable Slot Tabs -->
+            <div class="mobile-slot-tabs-scroll d-flex gap-1.5 px-3 py-1.5 overflow-x-auto custom-scroll" style="scrollbar-width: none;">
+                @foreach (var slot in Model.Slots)
+                {
+                    var hasComponent = slot.SelectedComponent != null;
+                    <button type="button" 
+                            class="mobile-slot-pill d-flex align-items-center gap-1.5 px-2.5 py-1.5 rounded-pill border-0 text-decoration-none flex-shrink-0 @(hasComponent ? "has-part" : "is-empty")" 
+                            id="mobdock_@slot.CategorySlug" 
+                            data-slug="@slot.CategorySlug" 
+                            data-slot-type="@((int)slot.SlotType)" 
+                            onclick="selectSlotFromDock('@slot.CategorySlug')">
+                        <i class="bi @slot.IconClass"></i>
+                        <span class="slot-short-title font-monospace fw-bold" style="font-size: 0.72rem;">@GetShortSlotName(slot.CategorySlug)</span>
+                        <span class="dock-status-dot @(hasComponent ? "bg-success" : "bg-info")"></span>
+                    </button>
+                }
+            </div>
+
+            <!-- Mobile Active Component Inspector Card Body -->
+            <div class="px-3 pb-3 pt-1">
+                <div id="inspectorContentMob">
+                    <!-- Injected dynamically via JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTTOM FLOATING COMMAND BAR (Clear Visible Actions) -->
+        <div class="mobile-bottom-bar position-absolute bottom-0 start-0 end-0 p-2.5 d-flex justify-content-center pointer-events-none" style="z-index: 25;">
+            <div class="floating-nav-pill d-flex align-items-center gap-1.5 p-1.5 rounded-pill backdrop-blur bg-dark bg-opacity-90 border border-dark-subtle shadow-2xl pointer-events-auto">
+                <!-- Toggle Hardware Sheet -->
+                <button type="button" class="btn btn-dark btn-sm rounded-pill px-3 py-1.5 d-flex align-items-center gap-1.5 mobile-nav-btn" id="btnToggleMobileSheet" onclick="toggleMobileWorkstationSheet()">
+                    <i class="bi bi-cpu-fill text-primary"></i>
+                    <span class="small fw-semibold">Parts</span>
+                </button>
+
+                <!-- Open AI Copilot Offcanvas -->
+                <button type="button" class="btn btn-dark btn-sm rounded-pill px-3 py-1.5 d-flex align-items-center gap-1.5 mobile-nav-btn ai-pulse-btn" data-bs-toggle="offcanvas" data-bs-target="#aiCopilotDrawer" title="AI PC Build Copilot">
+                    <i class="bi bi-robot text-primary"></i>
+                    <span class="small fw-semibold">AI Copilot</span>
+                </button>
+
+                <!-- Open Rig Overview Drawer (Telemetry & Export) -->
+                <button type="button" class="btn btn-dark btn-sm rounded-pill px-2.5 py-1.5 d-flex align-items-center gap-1 mobile-nav-btn" data-bs-toggle="offcanvas" data-bs-target="#mobileRigOverviewDrawer" title="Rig Overview & Settings">
+                    <span class="badge badge-success-glow mono-font" id="mobileHeaderPrice">$@Model.TotalPrice.ToString("F0")</span>
+                    <i class="bi bi-sliders text-secondary small"></i>
+                </button>
+
+                <!-- Toggle Zen Fullscreen Mode -->
+                <button type="button" class="btn btn-dark btn-sm rounded-circle studio-tool-btn text-secondary" id="btnToggleZen" onclick="toggleZenMode()" title="Toggle Zen Clean Mode">
+                    <i class="bi bi-eye" id="zenIcon"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Mobile Rig Overview & Details Offcanvas Sheet -->
+<div class="offcanvas offcanvas-bottom bg-dark text-white border-top border-dark-subtle shadow-2xl" tabindex="-1" id="mobileRigOverviewDrawer" style="height: auto; max-height: 85vh; border-radius: 20px 20px 0 0;">
+    <div class="offcanvas-header border-bottom border-dark-subtle py-3">
+        <div class="d-flex align-items-center gap-2">
+            <div class="p-2 bg-primary bg-opacity-20 text-primary rounded-3">
+                <i class="bi bi-sliders"></i>
+            </div>
+            <div>
+                <h5 class="offcanvas-title fw-bold mb-0 text-white">Rig Overview & Settings</h5>
+                <span class="small text-secondary mono-font">Share Code: @Model.ShareCode</span>
+            </div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body p-3">
+        <!-- Rig Name in Drawer -->
+        <div class="mb-3">
+            <label class="form-label text-secondary small fw-bold text-uppercase mono-font">Rig Title</label>
+            <input type="text" id="buildNameInputDrawer" class="form-control bg-dark-subtle border-secondary-subtle text-white fw-bold" value="@Model.BuildName" placeholder="Rig Name..." oninput="syncMobileBuildName(this)" />
+        </div>
+
+        <!-- Telemetry Summary Cards -->
+        <div class="row g-2 mb-3">
+            <div class="col-6">
+                <div class="p-3 bg-dark-subtle border border-dark-subtle rounded-4 text-center">
+                    <span class="small text-secondary text-uppercase mono-font d-block" style="font-size: 0.68rem;">Total Rig Cost</span>
+                    <div class="fs-4 fw-bold text-success mono-font" id="mobileDrawerPriceDisplay">$@Model.TotalPrice.ToString("F2")</div>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="p-3 bg-dark-subtle border border-dark-subtle rounded-4 text-center">
+                    <span class="small text-secondary text-uppercase mono-font d-block" style="font-size: 0.68rem;">Est. Power Draw</span>
+                    <div class="fs-4 fw-bold text-warning mono-font" id="mobileDrawerWattDisplay">@Model.TotalWattage W</div>
+                    <span class="small text-muted mono-font d-block mt-1" id="mobileDrawerRecPsuDisplay" style="font-size: 0.65rem;">Rec: @(Math.Max(550, (int)Math.Ceiling(Model.TotalWattage * 1.3 / 50.0) * 50))W</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Privacy Switch -->
+        <div class="d-flex align-items-center justify-content-between p-3 bg-dark-subtle border border-dark-subtle rounded-4 mb-3">
+            <div>
+                <div class="fw-bold text-white small">Visibility Setting</div>
+                <div class="small text-secondary">Make visible in community showcase</div>
+            </div>
+            <div class="form-check form-switch m-0">
+                <input class="form-check-input ms-0" type="checkbox" role="switch" id="buildIsPublicSwitchMob" @(Model.IsPublic ? "checked" : "") onchange="syncMobilePublicSwitch(this)" style="cursor: pointer;">
+                <label class="form-check-label text-secondary small fw-semibold ms-2" for="buildIsPublicSwitchMob" id="publicLabelMob">
+                    @(Model.IsPublic ? "Public" : "Private")
+                </label>
+            </div>
+        </div>
+
+        <!-- Rig Description / Notes -->
+        <div class="mb-3">
+            <label class="form-label text-secondary small fw-bold text-uppercase mono-font">Notes & Specifications</label>
+            <textarea id="buildDescriptionInputMob" class="form-control bg-dark-subtle border-secondary-subtle text-white small" rows="3" placeholder="Add rig description, target resolution, or overclock notes..." oninput="syncMobileNotes(this)">@Model.Description</textarea>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="d-grid gap-2 mb-2">
+            <button type="button" class="btn btn-primary btn-sm rounded-pill btn-primary-gradient py-2 fw-semibold" onclick="saveBuildLive(); bootstrap.Offcanvas.getInstance(document.getElementById('mobileRigOverviewDrawer'))?.hide();">
+                <i class="bi bi-check2 me-1"></i>Save Rig Configuration
+            </button>
+            <div class="d-flex gap-2">
+                <button type="button" class="btn btn-dark btn-sm rounded-pill border border-secondary border-opacity-25 text-white flex-grow-1" onclick="copyShareCode('@Model.ShareCode')">
+                    <i class="bi bi-share me-1"></i>Share Rig
+                </button>
+                <a href="/dashboard/builds/@Model.BuildId/compare" class="btn btn-dark btn-sm rounded-pill border border-secondary border-opacity-25 text-info flex-grow-1 text-center">
+                    <i class="bi bi-arrow-left-right me-1"></i>Compare
+                </a>
+            </div>
+            <div class="d-flex gap-2 mt-1">
+                <a class="btn btn-outline-danger btn-sm rounded-pill flex-grow-1" href="/Builder/ExportPdf?buildId=@Model.BuildId"><i class="bi bi-file-earmark-pdf me-1"></i>PDF Spec Sheet</a>
+                <a class="btn btn-outline-success btn-sm rounded-pill flex-grow-1" href="/Builder/ExportExcel?buildId=@Model.BuildId"><i class="bi bi-file-earmark-excel me-1"></i>Excel CSV</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Part Picker Offcanvas Drawer (Fully Responsive with Flexible Wrapping Cards) -->
+<div class="offcanvas offcanvas-end bg-dark text-white border-start border-dark-subtle shadow-2xl" tabindex="-1" id="partPickerDrawer" style="width: 520px; max-width: 100vw;">
+    <div class="offcanvas-header border-bottom border-dark-subtle py-3">
+        <div class="d-flex align-items-center gap-2">
+            <div class="p-2 bg-primary bg-opacity-20 text-primary rounded-3" id="pickerHeaderIcon">
+                <i class="bi bi-grid"></i>
+            </div>
+            <div class="min-w-0">
+                <h5 class="offcanvas-title fw-bold mb-0 text-truncate" id="pickerTitle">Choose Hardware</h5>
+                <span class="small text-secondary text-truncate d-block" id="pickerSubtitle">Select compatible hardware for this slot</span>
+            </div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body p-2 p-sm-3 d-flex flex-column">
+        <div class="mb-3 position-relative">
+            <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-secondary"></i>
+            <input type="text" id="pickerSearchInput" class="form-control bg-dark-subtle border-secondary-subtle text-white ps-5 rounded-pill" placeholder="Filter by brand, model, or socket..." />
+        </div>
+        <div id="pickerItemsList" class="flex-grow-1 overflow-y-auto pe-1 custom-scroll">
+            <div class="text-center py-5 text-secondary">
+                <div class="spinner-border spinner-border-sm text-primary me-2"></div> Loading components...
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- AI Copilot Offcanvas Drawer -->
+<div class="offcanvas offcanvas-end bg-dark text-white border-start border-dark-subtle shadow-2xl" tabindex="-1" id="aiCopilotDrawer" style="width: 560px; max-width: 100vw;">
+    <div class="offcanvas-header border-bottom border-dark-subtle py-3 bg-dark bg-opacity-95">
+        <div class="d-flex align-items-center gap-2">
+            <div class="p-2 bg-primary bg-opacity-20 text-primary rounded-3">
+                <i class="bi bi-robot fs-5"></i>
+            </div>
+            <div>
+                <div class="d-flex align-items-center gap-2">
+                    <h5 class="offcanvas-title fw-bold mb-0 text-white">AssembleX AI Copilot</h5>
+                    <span class="badge badge-primary-glow rounded-pill font-monospace" style="font-size: 0.65rem;">Agentic</span>
+                </div>
+                <span class="small text-secondary">PC building advisor & auto-modification engine</span>
+            </div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body p-3 d-flex flex-column" style="height: 100%;">
+        <!-- Quick Prompts Chips -->
+        <div class="mb-3">
+            <span class="text-secondary small fw-semibold d-block mb-2 text-uppercase mono-font" style="font-size: 0.68rem;">Suggested Prompts</span>
+            <div class="d-flex flex-wrap gap-1">
+                <button type="button" class="btn btn-dark btn-xs rounded-pill border border-secondary-subtle text-light quick-prompt-btn" onclick="sendQuickPrompt('Upgrade my GPU for 1440p high-FPS gaming')">
+                    🎮 1440p GPU Upgrade
+                </button>
+                <button type="button" class="btn btn-dark btn-xs rounded-pill border border-secondary-subtle text-light quick-prompt-btn" onclick="sendQuickPrompt('Optimize my CPU and memory to eliminate bottlenecks')">
+                    ⚡ Optimize CPU & RAM
+                </button>
+                <button type="button" class="btn btn-dark btn-xs rounded-pill border border-secondary-subtle text-light quick-prompt-btn" onclick="sendQuickPrompt('Check my power supply wattage and ensure safe headroom')">
+                    🔌 Check PSU Headroom
+                </button>
+                <button type="button" class="btn btn-dark btn-xs rounded-pill border border-secondary-subtle text-light quick-prompt-btn" onclick="sendQuickPrompt('Upgrade cooling to a quiet AIO liquid cooler')">
+                    ❄️ Max Cooling
+                </button>
+                <button type="button" class="btn btn-dark btn-xs rounded-pill border border-secondary-subtle text-light quick-prompt-btn" onclick="sendQuickPrompt('Suggest best value upgrades for this rig')">
+                    💰 Best Value Upgrades
+                </button>
+            </div>
+        </div>
+
+        <!-- Chat History Log -->
+        <div id="aiChatLog" class="flex-grow-1 overflow-y-auto pe-1 custom-scroll d-flex flex-column gap-3 mb-3" style="min-height: 280px; max-height: calc(100vh - 310px);">
+            <!-- System Welcome Message -->
+            <div class="d-flex gap-2 align-items-start">
+                <div class="p-2 bg-primary bg-opacity-20 text-primary rounded-circle flex-shrink-0" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;">
+                    <i class="bi bi-robot small"></i>
+                </div>
+                <div class="bg-dark-subtle border border-dark-subtle rounded-4 p-3 text-white small" style="max-width: 90%;">
+                    <div class="fw-bold mb-1 text-primary">AssembleX AI Copilot</div>
+                    <div>Hello! I've loaded your current build <strong>@Model.BuildName</strong>. Ask me to upgrade hardware, optimize budget, or eliminate bottlenecks, and I will search our catalog and propose live modifications!</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Thinking State Indicator -->
+        <div id="aiThinkingIndicator" class="d-none mb-2">
+            <div class="d-flex align-items-center gap-2 p-2 rounded-3 bg-dark-subtle border border-primary border-opacity-25 text-primary small">
+                <div class="spinner-border spinner-border-sm" role="status"></div>
+                <span id="aiThinkingText">Searching hardware catalog & optimizing build...</span>
+            </div>
+        </div>
+
+        <!-- User Input Bar -->
+        <div class="input-group mt-auto">
+            <input type="text" id="aiChatInput" class="form-control bg-dark-subtle border-secondary-subtle text-white rounded-start-pill ps-3" placeholder="Ask AI (e.g. Upgrade GPU for 1440p gaming)..." onkeydown="if(event.key==='Enter') submitAiPrompt();" />
+            <button type="button" id="aiChatSendBtn" class="btn btn-primary rounded-end-pill px-4 btn-primary-gradient fw-semibold" onclick="submitAiPrompt()">
+                <i class="bi bi-send-fill me-1"></i>Send
+            </button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <!-- Three.js (Local with CDN fallback) -->
+    <script src="~/lib/three/three.min.js" asp-append-version="true"></script>
+    <script>if (typeof THREE === 'undefined') { document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>'); }</script>
+
+    <!-- GSAP (Local with CDN fallback) -->
+    <script src="~/lib/gsap/gsap.min.js" asp-append-version="true"></script>
+    <script>if (typeof gsap === 'undefined') { document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"><\/script>'); }</script>
+
+    <!-- Custom 3D Case Studio Engine -->
+    <script src="~/js/case-studio-3d.js" asp-append-version="true"></script>
+
+    <script>
+        const BUILD_ID = @Model.BuildId;
+        let activeSelectedSlot = null;
+        let currentSlotComponents = [];
+        let studio3D = null;
+        let isZenMode = false;
+
+        // Slot Data Map serialized from Razor Model
+        const slotsData = {
+            @foreach (var slot in Model.Slots)
+            {
+                var comp = slot.SelectedComponent;
+                <text>
+                '@slot.CategorySlug': {
+                    slotType: @((int)slot.SlotType),
+                    title: '@Html.Raw(slot.Title)',
+                    slug: '@slot.CategorySlug',
+                    iconClass: '@slot.IconClass',
+                    isRequired: @(slot.IsRequired ? "true" : "false"),
+                    hasComponent: @(comp != null ? "true" : "false"),
+                    compId: @(comp?.Id ?? 0),
+                    modelName: '@Html.Raw(comp?.ModelName?.Replace("'", "\\'") ?? "")',
+                    manufacturer: '@Html.Raw(comp?.ManufacturerName?.Replace("'", "\\'") ?? "")',
+                    price: @(comp?.BasePrice ?? 0),
+                    wattage: @(comp?.EstimatedWattage ?? 0),
+                    socket: '@Html.Raw(comp?.Socket?.Replace("'", "\\'") ?? "")',
+                    imageUrl: '@Html.Raw(comp?.ImageUrl ?? comp?.BackupSvgUrl ?? "/images/placeholder.svg")',
+                    backupSvgUrl: '@Html.Raw(comp?.BackupSvgUrl ?? "/images/placeholder.svg")'
+                },
+                </text>
+            }
+        };
+
+        function initEditor3D() {
+            if (studio3D) return;
+            if (typeof THREE === 'undefined' || typeof CaseStudio3D === 'undefined') {
+                setTimeout(initEditor3D, 50);
+                return;
+            }
+
+            studio3D = new CaseStudio3D('case3dContainer', {
+                initialMode: 'studio',
+                rgbTheme: 'cyberpunk',
+                onComponentSelect: (slug) => {
+                    selectSlot(slug, false);
+                    if (window.innerWidth < 768) {
+                        toggleMobileWorkstationSheet(true);
+                    }
+                }
+            });
+
+            studio3D.updateSlotData(slotsData);
+            // By default nothing is selected on initial render so the full PC remains in view
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initEditor3D);
+        } else {
+            initEditor3D();
+        }
+
+        function selectSlotFromDock(slug) {
+            selectSlot(slug, true);
+        }
+
+        function selectSlot(slug, trigger3DFocus = true) {
+            activeSelectedSlot = slug;
+            const slot = slotsData[slug];
+            if (!slot) return;
+
+            if (trigger3DFocus && studio3D) {
+                studio3D.focusComponent(slug);
+            }
+
+            // Update Desktop & Mobile Dock Active Pills
+            document.querySelectorAll('.slot-dock-pill, .mobile-slot-pill').forEach(pill => pill.classList.remove('active'));
+            const dockPill = document.getElementById(`dock_${slug}`);
+            const mobDockPill = document.getElementById(`mobdock_${slug}`);
+            if (dockPill) dockPill.classList.add('active');
+            if (mobDockPill) {
+                mobDockPill.classList.add('active');
+                mobDockPill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            }
+
+            // Render Floating / Bottom Sheet Inspector Card
+            renderInspectorCard(slot);
+        }
+
+        function renderInspectorCard(slot) {
+            const card = document.getElementById('studioInspectorCard');
+            const titleEl = document.getElementById('inspectorSlotTitle');
+            const slugEl = document.getElementById('inspectorSlotSlug');
+            const iconContainer = document.getElementById('inspectorSlotIcon');
+            const contentEl = document.getElementById('inspectorContent');
+            const contentMobEl = document.getElementById('inspectorContentMob');
+
+            if (titleEl) titleEl.textContent = slot.title;
+            if (slugEl) slugEl.textContent = `SLOT: ${slot.slug.toUpperCase()}`;
+            if (iconContainer) iconContainer.innerHTML = `<i class="bi ${slot.iconClass}"></i>`;
+
+            const bodyHtml = slot.hasComponent ? `
+                <div class="d-flex gap-2.5 align-items-start mb-2.5">
+                    <img src="${slot.imageUrl}" class="rounded-3 object-fit-contain bg-black bg-opacity-40 p-1.5 border border-dark-subtle flex-shrink-0" style="width: 54px; height: 54px;" onerror="this.onerror=null; this.src='${slot.backupSvgUrl}';" />
+                    <div class="flex-grow-1 min-w-0">
+                        <a href="/marketplace/parts/${slot.compId}" target="_blank" class="fw-bold text-white text-decoration-none hover-primary d-block text-break line-clamp-2 small" title="${slot.modelName}" style="line-height: 1.25;">
+                            ${escapeHtml(slot.modelName)}
+                        </a>
+                        <div class="small text-secondary mt-0.5" style="font-size: 0.72rem;">${escapeHtml(slot.manufacturer)} ${slot.socket ? '&bull; ' + escapeHtml(slot.socket) : ''}</div>
+                        <div class="d-flex align-items-baseline gap-2 mt-1">
+                            <span class="fs-5 fw-bold text-success mono-font">$${slot.price.toFixed(2)}</span>
+                            ${slot.wattage > 0 ? `<span class="badge badge-warning-glow mono-font" style="font-size: 0.65rem;">${slot.wattage}W</span>` : ''}
+                        </div>
+                    </div>
+                </div>
+                <div class="d-grid gap-1.5">
+                    <button type="button" class="btn btn-outline-light btn-sm rounded-pill py-1.5 fw-semibold" onclick="openPartPicker('${slot.slug}', ${slot.slotType})">
+                        <i class="bi bi-arrow-repeat me-1"></i>Swap Component
+                    </button>
+                    <div class="d-flex gap-2">
+                        <a href="/marketplace/parts/${slot.compId}" target="_blank" class="btn btn-dark btn-sm rounded-pill border border-secondary border-opacity-25 flex-grow-1 text-secondary hover-white text-center py-1">
+                            <i class="bi bi-box-arrow-up-right me-1"></i>Specs
+                        </a>
+                        <button type="button" class="btn btn-outline-danger btn-sm rounded-pill px-3 py-1" onclick="removeComponentFromSlot('${slot.slug}')" title="Remove Component">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            ` : `
+                <div class="text-center py-2.5">
+                    <div class="rounded-circle bg-primary bg-opacity-10 text-primary p-2 d-inline-flex mb-1.5">
+                        <i class="bi ${slot.iconClass} fs-4"></i>
+                    </div>
+                    <h6 class="text-white fw-bold mb-0.5 small">Slot is Empty</h6>
+                    <p class="small text-secondary mb-2" style="font-size: 0.72rem;">No hardware selected for this slot.</p>
+                    <button type="button" class="btn btn-primary btn-sm rounded-pill btn-primary-gradient px-3 py-1.5 fw-semibold shadow-sm" onclick="openPartPicker('${slot.slug}', ${slot.slotType})">
+                        <i class="bi bi-plus-lg me-1"></i>Choose ${slot.title.split('(')[0].trim()}
+                    </button>
+                </div>
+            `;
+
+            if (contentEl) contentEl.innerHTML = bodyHtml;
+            if (contentMobEl) contentMobEl.innerHTML = bodyHtml;
+            if (card) card.style.display = 'block';
+        }
+
+        function closeInspectorCard() {
+            const card = document.getElementById('studioInspectorCard');
+            if (card) card.style.display = 'none';
+            toggleMobileWorkstationSheet(false);
+        }
+
+        // =========================================================================
+        // Mobile Zen Workstation Toggle Handlers
+        // =========================================================================
+        function toggleMobileWorkstationSheet(forceState) {
+            const sheet = document.getElementById('mobileWorkstationSheet');
+            if (!sheet) return;
+
+            const shouldShow = forceState !== undefined ? forceState : sheet.classList.contains('d-none');
+            if (shouldShow) {
+                sheet.classList.remove('d-none');
+                const slot = slotsData[activeSelectedSlot];
+                if (slot) renderInspectorCard(slot);
+            } else {
+                sheet.classList.add('d-none');
+            }
+        }
+
+        function toggleZenMode() {
+            isZenMode = !isZenMode;
+            const topPill = document.querySelector('.mobile-top-pill');
+            const leftTools = document.querySelector('.mobile-left-tools');
+            const sheet = document.getElementById('mobileWorkstationSheet');
+            const hotspotLayer = document.getElementById('studioHotspotLayer');
+            const zenIcon = document.getElementById('zenIcon');
+
+            if (sheet) sheet.classList.add('d-none');
+
+            if (topPill) topPill.classList.toggle('d-none', isZenMode);
+            if (leftTools) leftTools.classList.toggle('d-none', isZenMode);
+            if (hotspotLayer) hotspotLayer.style.display = isZenMode ? 'none' : 'block';
+            if (zenIcon) zenIcon.className = isZenMode ? 'bi bi-eye-slash text-warning' : 'bi bi-eye';
+        }
+
+        function handleCanvasTap() {
+            const sheet = document.getElementById('mobileWorkstationSheet');
+            if (sheet && !sheet.classList.contains('d-none')) sheet.classList.add('d-none');
+        }
+
+        function syncMobileBuildName(el) {
+            const val = el.value.trim() || 'Custom Rig';
+            const mainInput = document.getElementById('buildNameInput');
+            const drawerInput = document.getElementById('buildNameInputDrawer');
+            const mobInput = document.getElementById('buildNameInputMob');
+            if (mainInput && mainInput !== el) mainInput.value = el.value;
+            if (drawerInput && drawerInput !== el) drawerInput.value = el.value;
+            if (mobInput && mobInput !== el) mobInput.value = el.value;
+        }
+
+        function syncMobilePublicSwitch(el) {
+            const mainSwitch = document.getElementById('buildIsPublicSwitch');
+            const labelMob = document.getElementById('publicLabelMob');
+            const labelMain = document.getElementById('publicLabel');
+            if (mainSwitch) mainSwitch.checked = el.checked;
+            if (labelMob) labelMob.textContent = el.checked ? 'Public' : 'Private';
+            if (labelMain) labelMain.textContent = el.checked ? 'Public' : 'Private';
+            saveBuildLive();
+        }
+
+        function syncMobileNotes(el) {
+            const mainInput = document.getElementById('buildDescriptionInput');
+            if (mainInput) mainInput.value = el.value;
+        }
+
+        async function openPartPicker(categorySlug, slotType) {
+            const drawerEl = document.getElementById('partPickerDrawer');
+            const titleEl = document.getElementById('pickerTitle');
+            const subtitleEl = document.getElementById('pickerSubtitle');
+            const listEl = document.getElementById('pickerItemsList');
+            const searchInput = document.getElementById('pickerSearchInput');
+
+            if (searchInput) searchInput.value = '';
+            if (titleEl) titleEl.textContent = `Choose ${categorySlug.toUpperCase()}`;
+            if (subtitleEl) subtitleEl.textContent = `Select compatible hardware for ${categorySlug}`;
+            if (listEl) listEl.innerHTML = '<div class="text-center py-5 text-secondary"><div class="spinner-border spinner-border-sm text-primary me-2"></div> Loading components...</div>';
+
+            const bsDrawer = new bootstrap.Offcanvas(drawerEl);
+            bsDrawer.show();
+
+            try {
+                const res = await fetch(`/Builder/ApiGetSlotOptions?categorySlug=${categorySlug}`);
+                if (res.ok) {
+                    currentSlotComponents = await res.json();
+                    renderPickerOptions('');
+                }
+            } catch (err) {
+                if (listEl) listEl.innerHTML = '<div class="text-danger small py-4 text-center">Failed to load component catalog.</div>';
+            }
+        }
+
+        function renderPickerOptions(searchTerm) {
+            const listEl = document.getElementById('pickerItemsList');
+            if (!listEl) return;
+
+            let filtered = currentSlotComponents;
+            if (searchTerm) {
+                filtered = currentSlotComponents.filter(c => 
+                    c.modelName.toLowerCase().includes(searchTerm) || 
+                    c.manufacturerName.toLowerCase().includes(searchTerm) ||
+                    (c.socket && c.socket.toLowerCase().includes(searchTerm))
+                );
+            }
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = '<div class="text-secondary small text-center py-5">No matching hardware components found.</div>';
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(comp => {
+                const img = comp.imageUrl || comp.backupSvgUrl || '/images/placeholder.svg';
+                const compJson = JSON.stringify(comp).replace(/'/g, "\\'");
+                return `
+                <div class="card bg-dark-subtle border border-dark-subtle p-2.5 p-sm-3 mb-2 rounded-4 card-hover w-100 part-picker-card">
+                    <div class="d-flex gap-2.5 align-items-start">
+                        <img src="${img}" class="rounded-3 object-fit-contain bg-black bg-opacity-40 p-1.5 border border-dark-subtle flex-shrink-0" style="width: 52px; height: 52px;" onerror="this.onerror=null; this.src='${comp.backupSvgUrl || '/images/placeholder.svg'}';" />
+                        
+                        <div class="flex-grow-1 min-w-0">
+                            <div class="fw-bold text-white small text-break line-clamp-2" style="font-size: 0.84rem; line-height: 1.3;" title="${escapeHtml(comp.modelName)}">
+                                ${escapeHtml(comp.modelName)}
+                            </div>
+                            <div class="d-flex flex-wrap align-items-center gap-1.5 mt-1" style="font-size: 0.72rem;">
+                                <span class="badge bg-secondary bg-opacity-30 text-white">${escapeHtml(comp.manufacturerName)}</span>
+                                ${comp.socket ? `<span class="badge badge-info-glow mono-font">${escapeHtml(comp.socket)}</span>` : ''}
+                                ${comp.estimatedWattage > 0 ? `<span class="badge badge-warning-glow mono-font">${comp.estimatedWattage}W</span>` : ''}
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between mt-2 pt-1 border-top border-dark-subtle border-opacity-50">
+                                <div class="fs-6 fw-bold text-success mono-font">$${comp.basePrice.toFixed(2)}</div>
+                                <button type="button" class="btn btn-primary btn-sm rounded-pill btn-primary-gradient px-3 py-1 fw-semibold flex-shrink-0" onclick='selectPartForSlot(${compJson})'>
+                                    <i class="bi bi-check2 me-1"></i>Select
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            }).join('');
+        }
+
+        function selectPartForSlot(component) {
+            const slot = slotsData[activeSelectedSlot];
+            if (!slot) return;
+
+            slot.hasComponent = true;
+            slot.compId = component.id;
+            slot.modelName = component.modelName;
+            slot.manufacturer = component.manufacturerName;
+            slot.price = component.basePrice;
+            slot.wattage = component.estimatedWattage || 0;
+            slot.socket = component.socket || '';
+            slot.imageUrl = component.imageUrl || component.backupSvgUrl || '/images/placeholder.svg';
+
+            // Update UI & 3D state
+            updateDockPill(activeSelectedSlot);
+            renderInspectorCard(slot);
+            if (studio3D) studio3D.updateSlotData(slotsData);
+
+            const drawerEl = document.getElementById('partPickerDrawer');
+            if (drawerEl && window.bootstrap) bootstrap.Offcanvas.getInstance(drawerEl)?.hide();
+
+            saveBuildLive();
+        }
+
+        function removeComponentFromSlot(slug) {
+            const slot = slotsData[slug];
+            if (!slot) return;
+
+            slot.hasComponent = false;
+            slot.compId = 0;
+            slot.modelName = '';
+            slot.manufacturer = '';
+            slot.price = 0;
+            slot.wattage = 0;
+            slot.socket = '';
+
+            updateDockPill(slug);
+            renderInspectorCard(slot);
+            if (studio3D) studio3D.updateSlotData(slotsData);
+
+            saveBuildLive();
+        }
+
+        function updateDockPill(slug) {
+            const slot = slotsData[slug];
+            if (!slot) return;
+
+            ['dock_', 'mobdock_'].forEach(prefix => {
+                const pill = document.getElementById(`${prefix}${slug}`);
+                if (!pill) return;
+                pill.classList.toggle('has-part', slot.hasComponent);
+                pill.classList.toggle('is-empty', !slot.hasComponent);
+                const dot = pill.querySelector('.dock-status-dot');
+                if (dot) {
+                    dot.className = `dock-status-dot ${slot.hasComponent ? 'bg-success' : 'bg-info'}`;
+                }
+            });
+        }
+
+        async function saveBuildLive() {
+            const nameInput = document.getElementById('buildNameInput');
+            const mobInput = document.getElementById('buildNameInputMob');
+            const drawerInput = document.getElementById('buildNameInputDrawer');
+            const descInput = document.getElementById('buildDescriptionInput');
+            const isPublicSwitch = document.getElementById('buildIsPublicSwitch');
+            const saveBtnText = document.getElementById('saveBtnText');
+            const mobSaveBtnText = document.getElementById('mobileSaveBtnText');
+
+            if (saveBtnText) saveBtnText.textContent = 'Saving...';
+            if (mobSaveBtnText) mobSaveBtnText.textContent = '...';
+
+            const items = [];
+            Object.values(slotsData).forEach(slot => {
+                if (slot.hasComponent && slot.compId > 0) {
+                    items.push({
+                        componentId: slot.compId,
+                        slotType: slot.slotType,
+                        quantity: 1
+                    });
+                }
+            });
+
+            const currentName = (mobInput?.value || drawerInput?.value || nameInput?.value || 'Custom Rig').trim();
+            const currentDesc = (document.getElementById('buildDescriptionInputMob')?.value || descInput?.value || '').trim();
+            const currentPublic = document.getElementById('buildIsPublicSwitchMob') ? document.getElementById('buildIsPublicSwitchMob').checked : (isPublicSwitch?.checked || false);
+
+            const payload = {
+                id: BUILD_ID,
+                buildName: currentName,
+                description: currentDesc,
+                isPublic: currentPublic,
+                items: items
+            };
+
+            try {
+                const res = await fetch('/dashboard/api/save-build-live', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.success) {
+                        const wattDisplay = document.getElementById('totalWattageDisplay');
+                        const priceDisplay = document.getElementById('totalPriceDisplay');
+                        const wattMeter = document.getElementById('wattMeterBar');
+                        const recPsu = document.getElementById('recPsuDisplay');
+
+                        const mobPrice = document.getElementById('mobileHeaderPrice');
+                        const mobDrawerPrice = document.getElementById('mobileDrawerPriceDisplay');
+                        const mobDrawerWatt = document.getElementById('mobileDrawerWattDisplay');
+                        const mobDrawerRecPsu = document.getElementById('mobileDrawerRecPsuDisplay');
+
+                        const psuW = Math.max(550, Math.ceil(data.totalWattage * 1.3 / 50.0) * 50);
+
+                        if (wattDisplay) wattDisplay.textContent = data.totalWattage;
+                        if (priceDisplay) priceDisplay.textContent = '$' + data.totalPrice.toFixed(2);
+                        if (wattMeter) wattMeter.style.width = Math.min(100, (data.totalWattage / 850.0 * 100)) + '%';
+                        if (recPsu) recPsu.textContent = `Rec. PSU: ${psuW}W`;
+
+                        if (mobPrice) mobPrice.textContent = '$' + data.totalPrice.toFixed(0);
+                        if (mobDrawerPrice) mobDrawerPrice.textContent = '$' + data.totalPrice.toFixed(2);
+                        if (mobDrawerWatt) mobDrawerWatt.textContent = data.totalWattage + ' W';
+                        if (mobDrawerRecPsu) mobDrawerRecPsu.textContent = `Rec: ${psuW}W`;
+
+                        if (saveBtnText) saveBtnText.textContent = 'Saved ✓';
+                        if (mobSaveBtnText) mobSaveBtnText.textContent = 'Saved ✓';
+                        setTimeout(() => { 
+                            if (saveBtnText) saveBtnText.textContent = 'Save Rig'; 
+                            if (mobSaveBtnText) mobSaveBtnText.textContent = 'Save';
+                        }, 2000);
+                    }
+                }
+            } catch (err) {
+                if (saveBtnText) saveBtnText.textContent = 'Save Rig';
+                if (mobSaveBtnText) mobSaveBtnText.textContent = 'Save';
+            }
+        }
+
+        function toggleGlass() {
+            if (!studio3D) return;
+            const isOpen = studio3D.toggleGlassPanel();
+            const icon = document.getElementById('glassIcon');
+            const iconMob = document.getElementById('glassIconMob');
+            const cls = isOpen ? 'bi bi-window-sidebar text-info' : 'bi bi-window-sidebar';
+            if (icon) icon.className = cls;
+            if (iconMob) iconMob.className = cls;
+        }
+
+        function toggleExplode() {
+            if (!studio3D) return;
+            const isExploded = studio3D.toggleExplode();
+            const icon = document.getElementById('explodeIcon');
+            const iconMob = document.getElementById('explodeIconMob');
+            const cls = isExploded ? 'bi bi-boxes text-info' : 'bi bi-boxes';
+            if (icon) icon.className = cls;
+            if (iconMob) iconMob.className = cls;
+        }
+
+        function toggleRotate() {
+            if (!studio3D) return;
+            const isRotating = studio3D.toggleAutoRotate();
+            const icon = document.getElementById('rotateIcon');
+            const iconMob = document.getElementById('rotateIconMob');
+            const cls = isRotating ? 'bi bi-arrow-repeat text-info' : 'bi bi-arrow-repeat';
+            if (icon) icon.className = cls;
+            if (iconMob) iconMob.className = cls;
+        }
+
+        function resetStudioCamera() {
+            if (studio3D) studio3D.resetCamera();
+        }
+
+        function setRgbPreset(theme, colorHex) {
+            if (studio3D) studio3D.setRgbTheme(theme);
+            const dot = document.getElementById('rgbColorDot');
+            const dotMob = document.getElementById('rgbColorDotMob');
+            if (dot) dot.style.color = colorHex;
+            if (dotMob) dotMob.style.color = colorHex;
+        }
+
+        // =========================================================================
+        // AI PC Build Copilot Frontend Engine
+        // =========================================================================
+        function sendQuickPrompt(promptText) {
+            const input = document.getElementById('aiChatInput');
+            if (input) {
+                input.value = promptText;
+                submitAiPrompt();
+            }
+        }
+
+        async function submitAiPrompt() {
+            const input = document.getElementById('aiChatInput');
+            const sendBtn = document.getElementById('aiChatSendBtn');
+            const chatLog = document.getElementById('aiChatLog');
+            const thinking = document.getElementById('aiThinkingIndicator');
+
+            if (!input || !chatLog) return;
+            const prompt = input.value.trim();
+            if (!prompt) return;
+
+            // Clear input & disable send
+            input.value = '';
+            if (sendBtn) sendBtn.disabled = true;
+
+            // 1. Append User Message Bubble
+            const userMsgHtml = `
+                <div class="d-flex gap-2 align-items-start justify-content-end">
+                    <div class="bg-primary text-white rounded-4 p-3 small shadow-sm" style="max-width: 85%;">
+                        <div class="fw-bold mb-1 mono-font text-uppercase" style="font-size: 0.68rem; opacity: 0.8;">You</div>
+                        <div>${escapeHtml(prompt)}</div>
+                    </div>
+                </div>
+            `;
+            chatLog.insertAdjacentHTML('beforeend', userMsgHtml);
+            chatLog.scrollTop = chatLog.scrollHeight;
+
+            // 2. Show thinking indicator
+            if (thinking) thinking.classList.remove('d-none');
+
+            try {
+                const response = await fetch('/dashboard/api/ai-chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        buildId: BUILD_ID,
+                        userPrompt: prompt
+                    })
+                });
+
+                const data = await response.json();
+
+                if (thinking) thinking.classList.add('d-none');
+                if (sendBtn) sendBtn.disabled = false;
+
+                if (data && data.success) {
+                    renderAiChatResponse(data.reply, data.changes);
+                } else {
+                    renderAiErrorMessage(data.errorMessage || "Sorry, I encountered an issue analyzing your build.");
+                }
+            } catch (err) {
+                if (thinking) thinking.classList.add('d-none');
+                if (sendBtn) sendBtn.disabled = false;
+                renderAiErrorMessage("Network or server error while communicating with AI.");
+            }
+        }
+
+        function renderAiChatResponse(replyMarkdown, changes) {
+            const chatLog = document.getElementById('aiChatLog');
+            if (!chatLog) return;
+
+            const cardId = 'proposal_' + Date.now();
+            let html = `
+                <div class="d-flex gap-2 align-items-start">
+                    <div class="p-2 badge-primary-glow rounded-circle flex-shrink-0" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-robot small"></i>
+                    </div>
+                    <div class="bg-dark-subtle border border-dark-subtle rounded-4 p-3 text-white small" style="max-width: 90%;">
+                        <div class="fw-bold mb-1 text-primary mono-font" style="font-size: 0.72rem;">AssembleX AI</div>
+                        <div class="ai-reply-text mb-2">${formatMarkdownToHtml(replyMarkdown)}</div>
+            `;
+
+            if (changes && changes.length > 0) {
+                html += `
+                    <div class="ai-changes-proposal-card bg-dark border border-primary border-opacity-30 rounded-3 p-3 mt-2 shadow-sm" id="${cardId}">
+                        <div class="d-flex align-items-center justify-content-between mb-2">
+                            <span class="fw-bold text-primary small d-flex align-items-center gap-1">
+                                <i class="bi bi-cpu-fill"></i> Proposed Modifications (${changes.length})
+                            </span>
+                            <span class="badge badge-primary-glow mono-font" style="font-size: 0.65rem;">Action Ready</span>
+                        </div>
+                        <div class="changes-list d-flex flex-column gap-2 mb-3">
+                `;
+
+                changes.forEach(c => {
+                    const priceDiffStr = c.priceDelta >= 0 ? `+$${c.priceDelta.toFixed(2)}` : `-$${Math.abs(c.priceDelta).toFixed(2)}`;
+                    const priceDiffClass = c.priceDelta >= 0 ? 'text-warning' : 'text-success';
+                    html += `
+                        <div class="p-2 rounded bg-dark-subtle border border-secondary border-opacity-25 d-flex align-items-center gap-2">
+                            <div class="badge badge-info-glow mono-font text-uppercase" style="font-size: 0.65rem;">${escapeHtml(c.slotType)}</div>
+                            <div class="flex-grow-1 min-w-0">
+                                <div class="fw-semibold text-truncate text-white" style="font-size: 0.78rem;">
+                                    ${c.oldComponentName ? `<span class="text-secondary text-decoration-line-through me-1">${escapeHtml(c.oldComponentName)}</span> ➔ ` : ''}
+                                    <span class="text-info">${escapeHtml(c.newComponentName)}</span>
+                                </div>
+                                <div class="d-flex gap-2 mono-font" style="font-size: 0.7rem;">
+                                    <span class="text-success fw-bold">$${c.newPrice.toFixed(2)}</span>
+                                    <span class="${priceDiffClass}">(${priceDiffStr})</span>
+                                    ${c.estimatedWattage > 0 ? `<span class="text-warning">&bull; ${c.estimatedWattage}W</span>` : ''}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += `
+                        </div>
+                        <div class="d-flex align-items-center gap-2" id="btnGroup_${cardId}">
+                            <button type="button" class="btn btn-primary btn-sm rounded-pill btn-primary-gradient px-3 fw-semibold flex-grow-1" onclick='acceptAiChanges("${cardId}", ${JSON.stringify(changes).replace(/'/g, "\\'")})'>
+                                <i class="bi bi-check2-circle me-1"></i>Accept & Apply Changes
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3" onclick='rejectAiChanges("${cardId}")'>
+                                Dismiss
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            html += `
+                    </div>
+                </div>
+            `;
+
+            chatLog.insertAdjacentHTML('beforeend', html);
+            chatLog.scrollTop = chatLog.scrollHeight;
+        }
+
+        function renderAiErrorMessage(msg) {
+            const chatLog = document.getElementById('aiChatLog');
+            if (!chatLog) return;
+            const html = `
+                <div class="d-flex gap-2 align-items-start">
+                    <div class="p-2 badge-danger-glow rounded-circle flex-shrink-0" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-exclamation-triangle small"></i>
+                    </div>
+                    <div class="bg-dark-subtle border border-danger border-opacity-30 rounded-4 p-3 text-white small" style="max-width: 90%;">
+                        <div class="fw-bold mb-1 text-danger">Assistant Error</div>
+                        <div>${escapeHtml(msg)}</div>
+                    </div>
+                </div>
+            `;
+            chatLog.insertAdjacentHTML('beforeend', html);
+            chatLog.scrollTop = chatLog.scrollHeight;
+        }
+
+        let currentUpgradeSequence = null;
+
+        async function acceptAiChanges(cardId, changes) {
+            if (!changes || !changes.length) return;
+
+            // 1. Hide/close AI copilot offcanvas so user sees the 3D model unobstructed
+            const aiDrawerEl = document.getElementById('aiCopilotDrawer');
+            if (aiDrawerEl && window.bootstrap) {
+                const bsOffcanvas = bootstrap.Offcanvas.getInstance(aiDrawerEl);
+                if (bsOffcanvas) bsOffcanvas.hide();
+            }
+
+            // 2. Hide component picker if open
+            const pickerDrawerEl = document.getElementById('partPickerDrawer');
+            if (pickerDrawerEl && window.bootstrap) {
+                const bsPicker = bootstrap.Offcanvas.getInstance(pickerDrawerEl);
+                if (bsPicker) bsPicker.hide();
+            }
+
+            // 3. Close active inspector card during sequence
+            closeInspectorCard();
+
+            // 4. Mark Copilot proposal button as in progress
+            const btnGroup = document.getElementById(`btnGroup_${cardId}`);
+            if (btnGroup) {
+                btnGroup.innerHTML = `
+                    <div class="badge badge-primary-glow p-2 w-100 d-flex align-items-center justify-content-center gap-2">
+                        <div class="spinner-border spinner-border-sm" role="status"></div>
+                        <span>Installing hardware upgrades in 3D...</span>
+                    </div>
+                `;
+            }
+
+            const hudEl = document.getElementById('studioUpgradeCinematicHud');
+            if (hudEl) {
+                hudEl.classList.remove('d-none');
+                hudEl.classList.add('active');
+            }
+
+            if (!studio3D) {
+                applyAllChangesData(changes);
+                await saveBuildLive();
+                finalizeProposalCard(cardId);
+                if (hudEl) hudEl.classList.remove('active', 'd-none');
+                return;
+            }
+
+            // 5. Start 3D Video Game Assembly Sequence!
+            currentUpgradeSequence = studio3D.playUpgradeSequence(changes, {
+                onStepStart: (change, index, total, slug) => {
+                    renderCinematicHudStep(change, index, total, slug, 'targeting');
+
+                    // Highlight dock pills
+                    document.querySelectorAll('.slot-dock-pill, .mobile-slot-pill').forEach(p => p.classList.remove('active'));
+                    const pill = document.getElementById(`dock_${slug}`);
+                    const mobPill = document.getElementById(`mobdock_${slug}`);
+                    if (pill) pill.classList.add('active', 'hud-pulsing-slot');
+                    if (mobPill) mobPill.classList.add('active', 'hud-pulsing-slot');
+                },
+                onStepComplete: (change, index, total, slug) => {
+                    applySingleChangeData(change, slug);
+                    renderCinematicHudStep(change, index, total, slug, 'installed');
+
+                    const pill = document.getElementById(`dock_${slug}`);
+                    const mobPill = document.getElementById(`mobdock_${slug}`);
+                    if (pill) pill.classList.remove('hud-pulsing-slot');
+                    if (mobPill) mobPill.classList.remove('hud-pulsing-slot');
+                    updateDockPill(slug);
+
+                    if (studio3D) studio3D.updateSlotData(slotsData);
+                    recalculateLiveTelemetry();
+                },
+                onComplete: async (isSkipped) => {
+                    applyAllChangesData(changes);
+                    if (studio3D) studio3D.updateSlotData(slotsData);
+
+                    await saveBuildLive();
+                    finalizeProposalCard(cardId);
+
+                    renderCinematicHudComplete(changes.length);
+
+                    setTimeout(() => {
+                        if (hudEl) {
+                            hudEl.classList.remove('active');
+                            setTimeout(() => hudEl.classList.add('d-none'), 400);
+                        }
+                        currentUpgradeSequence = null;
+                    }, 2600);
+                }
+            });
+        }
+
+        function applySingleChangeData(change, slug) {
+            const slot = slotsData[slug];
+            if (slot) {
+                slot.hasComponent = true;
+                slot.compId = change.newComponentId;
+                slot.modelName = change.newComponentName;
+                slot.manufacturer = change.manufacturerName || '';
+                slot.price = change.newPrice;
+                slot.wattage = change.estimatedWattage || 0;
+                if (change.socket) slot.socket = change.socket;
+                if (change.imageUrl) slot.imageUrl = change.imageUrl;
+
+                updateDockPill(slug);
+                if (activeSelectedSlot === slug) {
+                    renderInspectorCard(slot);
+                }
+            }
+        }
+
+        function applyAllChangesData(changes) {
+            changes.forEach(c => {
+                const slug = studio3D ? studio3D.normalizeSlug(c.categorySlug || c.slotType) : (c.categorySlug || c.slotType.toLowerCase());
+                applySingleChangeData(c, slug);
+            });
+            recalculateLiveTelemetry();
+        }
+
+        function recalculateLiveTelemetry() {
+            let totalWatt = 0;
+            let totalPrice = 0;
+            Object.values(slotsData).forEach(s => {
+                if (s.hasComponent) {
+                    totalWatt += (s.wattage || 0);
+                    totalPrice += (s.price || 0);
+                }
+            });
+
+            const wattDisplay = document.getElementById('totalWattageDisplay');
+            const priceDisplay = document.getElementById('totalPriceDisplay');
+            const wattMeter = document.getElementById('wattMeterBar');
+            const recPsu = document.getElementById('recPsuDisplay');
+
+            const mobPrice = document.getElementById('mobileHeaderPrice');
+            const mobDrawerPrice = document.getElementById('mobileDrawerPriceDisplay');
+            const mobDrawerWatt = document.getElementById('mobileDrawerWattDisplay');
+            const mobDrawerRecPsu = document.getElementById('mobileDrawerRecPsuDisplay');
+            const psuW = Math.max(550, Math.ceil(totalWatt * 1.3 / 50.0) * 50);
+
+            if (wattDisplay) wattDisplay.textContent = totalWatt;
+            if (priceDisplay) priceDisplay.textContent = '$' + totalPrice.toFixed(2);
+            if (wattMeter) wattMeter.style.width = Math.min(100, (totalWatt / 850.0 * 100)) + '%';
+            if (recPsu) recPsu.textContent = `Rec. PSU: ${psuW}W`;
+
+            if (mobPrice) mobPrice.textContent = '$' + totalPrice.toFixed(0);
+            if (mobDrawerPrice) mobDrawerPrice.textContent = '$' + totalPrice.toFixed(2);
+            if (mobDrawerWatt) mobDrawerWatt.textContent = totalWatt + ' W';
+            if (mobDrawerRecPsu) mobDrawerRecPsu.textContent = `Rec: ${psuW}W`;
+        }
+
+        function finalizeProposalCard(cardId) {
+            const btnGroup = document.getElementById(`btnGroup_${cardId}`);
+            if (btnGroup) {
+                btnGroup.innerHTML = `
+                    <div class="badge badge-success-glow p-2 w-100 d-flex align-items-center justify-content-center gap-1">
+                        <i class="bi bi-check-circle-fill"></i> Applied to Build & Saved!
+                    </div>
+                `;
+            }
+        }
+
+        function renderCinematicHudStep(change, index, total, slug, state) {
+            const hudEl = document.getElementById('studioUpgradeCinematicHud');
+            if (!hudEl) return;
+
+            const stepNum = index + 1;
+            const pips = Array.from({ length: total }, (_, i) => 
+                `<span class="hud-pip ${i < stepNum ? 'active' : ''}"></span>`
+            ).join('');
+
+            const priceDelta = change.priceDelta >= 0 ? `+$${change.priceDelta.toFixed(2)}` : `-$${Math.abs(change.priceDelta).toFixed(2)}`;
+            const priceDeltaClass = change.priceDelta >= 0 ? 'text-warning' : 'text-success';
+
+            const slotObj = slotsData[slug];
+            const slotTitle = slotObj ? (slotObj.title.split('(')[0].trim().toUpperCase()) : slug.toUpperCase();
+            const slotIcon = slotObj?.iconClass || 'bi-cpu';
+
+            hudEl.innerHTML = `
+                <div class="hud-scanline-overlay"></div>
+                <div class="hud-corner hud-top-left"></div>
+                <div class="hud-corner hud-top-right"></div>
+                <div class="hud-corner hud-bottom-left"></div>
+                <div class="hud-corner hud-bottom-right"></div>
+
+                <!-- Center Viewport Aim Reticle -->
+                <div class="hud-aim-reticle ${state === 'installed' ? 'locked' : ''}">
+                    <div class="reticle-box"></div>
+                    <div class="reticle-circle"></div>
+                    <div class="reticle-crosshair-h"></div>
+                    <div class="reticle-crosshair-v"></div>
+                    <div class="reticle-badge mono-font">${state === 'installed' ? '✓ SEATED &amp; ONLINE' : 'ALIGNING HARDWARE...'}</div>
+                </div>
+
+                <!-- Top Center Cinematic Banner -->
+                <div class="hud-top-banner backdrop-blur bg-dark bg-opacity-90 border border-primary border-opacity-50 shadow-2xl rounded-4 p-3">
+                    <div class="d-flex align-items-center justify-content-between gap-3 mb-2">
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="hud-status-blink"></span>
+                            <span class="mono-font text-primary fw-bold small text-uppercase letter-spacing-1">SYSTEM UPGRADE IN PROGRESS</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="mono-font text-secondary small">STEP ${stepNum}/${total}</span>
+                            <div class="hud-pips-container d-flex gap-1">${pips}</div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center justify-content-between gap-3 pt-2 border-top border-dark-subtle">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="p-2 badge-primary-glow rounded-3">
+                                <i class="bi ${slotIcon} fs-5"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="mono-font text-info small fw-bold">${slotTitle}</div>
+                                <div class="text-white fw-bold text-truncate" style="max-width: 340px;">
+                                    ${change.oldComponentName ? `<span class="text-secondary text-decoration-line-through me-1 small">${escapeHtml(change.oldComponentName)}</span> ➔ ` : ''}
+                                    <span class="text-success">${escapeHtml(change.newComponentName)}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-end mono-font d-none d-sm-block">
+                            <div class="fs-6 fw-bold text-success">$${change.newPrice.toFixed(2)} <span class="small ${priceDeltaClass}">(${priceDelta})</span></div>
+                            ${change.estimatedWattage > 0 ? `<div class="small text-warning">${change.estimatedWattage} Watts</div>` : ''}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Floating HUD Actions -->
+                <div class="hud-bottom-controls d-flex align-items-center gap-2">
+                    <button type="button" class="btn btn-outline-light btn-sm rounded-pill px-3 shadow backdrop-blur mono-font" onclick="skipUpgradeSequence()">
+                        <i class="bi bi-fast-forward-fill me-1"></i>Skip Animation
+                    </button>
+                    <button type="button" class="btn btn-dark btn-sm rounded-circle border border-secondary shadow backdrop-blur" onclick="toggleUpgradeSound(this)" title="Toggle Audio FX">
+                        <i class="bi ${studio3D && studio3D.audioFX && studio3D.audioFX.isMuted ? 'bi-volume-mute-fill text-danger' : 'bi-volume-up-fill text-success'}" id="hudSoundIcon"></i>
+                    </button>
+                </div>
+            `;
+        }
+
+        function renderCinematicHudComplete(totalParts) {
+            const hudEl = document.getElementById('studioUpgradeCinematicHud');
+            if (!hudEl) return;
+
+            hudEl.innerHTML = `
+                <div class="hud-scanline-overlay"></div>
+                <div class="hud-corner hud-top-left"></div>
+                <div class="hud-corner hud-top-right"></div>
+                <div class="hud-corner hud-bottom-left"></div>
+                <div class="hud-corner hud-bottom-right"></div>
+
+                <div class="hud-victory-card backdrop-blur bg-dark bg-opacity-95 border border-success border-opacity-60 shadow-2xl rounded-4 p-4 text-center animate-victory-pop">
+                    <div class="rounded-circle badge-success-glow p-3 d-inline-flex mb-3">
+                        <i class="bi bi-check-circle-fill fs-2"></i>
+                    </div>
+                    <h4 class="fw-bold text-white mb-1 mono-font">★ UPGRADE COMPLETE ★</h4>
+                    <p class="text-secondary small mb-3">Successfully installed and configured ${totalParts} hardware ${totalParts === 1 ? 'part' : 'parts'}.</p>
+                    <div class="d-flex justify-content-center gap-4 py-2 px-3 bg-black bg-opacity-40 rounded-3 border border-dark-subtle mono-font">
+                        <div>
+                            <span class="small text-secondary d-block">NEW TOTAL</span>
+                            <span class="fw-bold text-success fs-5">${document.getElementById('totalPriceDisplay')?.textContent || document.getElementById('mobileHeaderPrice')?.textContent || ''}</span>
+                        </div>
+                        <div class="border-end border-dark-subtle"></div>
+                        <div>
+                            <span class="small text-secondary d-block">EST. DRAW</span>
+                            <span class="fw-bold text-warning fs-5">${document.getElementById('totalWattageDisplay')?.textContent || document.getElementById('mobileDrawerWattDisplay')?.textContent || ''}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function skipUpgradeSequence() {
+            if (currentUpgradeSequence && currentUpgradeSequence.skip) {
+                currentUpgradeSequence.skip();
+            }
+        }
+
+        function toggleUpgradeSound(btn) {
+            if (studio3D && studio3D.audioFX) {
+                const isMuted = studio3D.audioFX.toggleMute();
+                const icon = document.getElementById('hudSoundIcon');
+                if (icon) {
+                    icon.className = isMuted ? 'bi bi-volume-mute-fill text-danger' : 'bi bi-volume-up-fill text-success';
+                }
+            }
+        }
+
+        function rejectAiChanges(cardId) {
+            const btnGroup = document.getElementById(`btnGroup_${cardId}`);
+            if (btnGroup) {
+                btnGroup.innerHTML = `
+                    <span class="text-secondary small fst-italic"><i class="bi bi-x-circle me-1"></i>Suggested changes dismissed.</span>
+                `;
+            }
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+
+        function formatMarkdownToHtml(text) {
+            if (!text) return '';
+            let out = escapeHtml(text);
+            out = out.replace(/^### (.*$)/gim, '<h6 class="fw-bold text-primary mt-2 mb-1">$1</h6>');
+            out = out.replace(/^## (.*$)/gim, '<h6 class="fw-bold text-info mt-2 mb-1">$1</h6>');
+            out = out.replace(/^# (.*$)/gim, '<h5 class="fw-bold text-white mt-2 mb-1">$1</h5>');
+            out = out.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            out = out.replace(/\*(.*?)\*/g, '<em>$1</em>');
+            out = out.replace(/`([^`]+)`/g, '<code class="bg-dark px-1 py-0.5 rounded text-info mono-font">$1</code>');
+            out = out.replace(/\n\n/g, '<br/><br/>');
+            out = out.replace(/\n/g, '<br/>');
+            return out;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const isPublicSwitch = document.getElementById('buildIsPublicSwitch');
+            const publicLabel = document.getElementById('publicLabel');
+            if (isPublicSwitch && publicLabel) {
+                isPublicSwitch.addEventListener('change', () => {
+                    publicLabel.textContent = isPublicSwitch.checked ? 'Public' : 'Private';
+                    saveBuildLive();
+                });
+            }
+
+            const buildNameInput = document.getElementById('buildNameInput');
+            if (buildNameInput) {
+                buildNameInput.addEventListener('change', saveBuildLive);
+            }
+
+            const saveBtn = document.getElementById('saveBuildBtn');
+            if (saveBtn) {
+                saveBtn.addEventListener('click', saveBuildLive);
+            }
+
+            const searchInput = document.getElementById('pickerSearchInput');
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    const term = e.target.value.toLowerCase().trim();
+                    renderPickerOptions(term);
+                });
+            }
+        });
+    </script>
+}
+
+<style>
+    /* High-Contrast Crystal-Clear Badge & Pill Tokens */
+    .badge-success-glow {
+        background-color: rgba(16, 185, 129, 0.22) !important;
+        color: #4ade80 !important;
+        border: 1px solid rgba(74, 222, 128, 0.5) !important;
+        font-weight: 700;
+        text-shadow: 0 0 6px rgba(74, 222, 128, 0.3);
+    }
+    .badge-warning-glow {
+        background-color: rgba(245, 158, 11, 0.22) !important;
+        color: #fde047 !important;
+        border: 1px solid rgba(253, 224, 71, 0.5) !important;
+        font-weight: 700;
+        text-shadow: 0 0 6px rgba(253, 224, 71, 0.3);
+    }
+    .badge-primary-glow {
+        background-color: rgba(37, 99, 235, 0.25) !important;
+        color: #93c5fd !important;
+        border: 1px solid rgba(147, 197, 253, 0.5) !important;
+        font-weight: 700;
+        text-shadow: 0 0 6px rgba(147, 197, 253, 0.3);
+    }
+    .badge-info-glow {
+        background-color: rgba(6, 182, 212, 0.25) !important;
+        color: #67e8f9 !important;
+        border: 1px solid rgba(103, 232, 249, 0.5) !important;
+        font-weight: 700;
+        text-shadow: 0 0 6px rgba(103, 232, 249, 0.3);
+    }
+    .badge-danger-glow {
+        background-color: rgba(239, 68, 68, 0.25) !important;
+        color: #fca5a5 !important;
+        border: 1px solid rgba(252, 165, 165, 0.5) !important;
+        font-weight: 700;
+        text-shadow: 0 0 6px rgba(252, 165, 165, 0.3);
+    }
+
+    .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .ai-pulse-btn {
+        box-shadow: 0 0 12px rgba(59, 130, 246, 0.4);
+        animation: aiGlow 2.5s infinite ease-in-out;
+    }
+    @@keyframes aiGlow {
+        0%, 100% { box-shadow: 0 0 10px rgba(59, 130, 246, 0.3); border-color: rgba(59, 130, 246, 0.5); }
+        50% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.8), 0 0 30px rgba(0, 240, 255, 0.4); border-color: rgba(0, 240, 255, 0.9); }
+    }
+
+    .quick-prompt-btn {
+        font-size: 0.75rem;
+        transition: all 0.2s ease;
+    }
+    .quick-prompt-btn:hover {
+        background: #2563eb !important;
+        border-color: #3b82f6 !important;
+        color: #ffffff !important;
+        transform: translateY(-1px);
+    }
+
+    /* Full-Screen Builder Studio Layout */
+    .builder-studio-fullpage {
+        height: calc(100vh - 120px);
+        min-height: 560px;
+        background: radial-gradient(circle at 50% 40%, #0d1322 0%, #05070c 100%);
+    }
+
+    .case-3d-canvas-container {
+        width: 100%;
+        height: 100%;
+        cursor: grab;
+        display: block;
+        touch-action: none;
+    }
+    .case-3d-canvas-container:active {
+        cursor: grabbing;
+    }
+    .case-3d-canvas-container canvas {
+        display: block;
+        width: 100% !important;
+        height: 100% !important;
+        touch-action: none;
+    }
+
+    .backdrop-blur {
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+    }
+
+    .studio-title-input {
+        outline: none !important;
+        box-shadow: none !important;
+        border-bottom: 1px dashed rgba(255, 255, 255, 0.2) !important;
+        border-radius: 0;
+        transition: border-color 0.2s ease;
+    }
+    .studio-title-input:focus {
+        border-bottom-color: #3b82f6 !important;
+        background: rgba(255, 255, 255, 0.05) !important;
+    }
+
+    /* Floating Studio HUD Panels & Desktop Wrappers */
+    .studio-hud-panel {
+        position: absolute;
+        z-index: 10;
+    }
+
+    .top-left-hud {
+        top: 16px;
+        left: 16px;
+        width: 320px;
+        max-width: calc(100vw - 32px);
+    }
+
+    .top-right-hud {
+        top: 16px;
+        right: 16px;
+        width: 320px;
+        max-width: calc(100vw - 32px);
+    }
+
+    .left-tools-hud {
+        top: 50%;
+        left: 16px;
+        transform: translateY(-50%);
+        z-index: 15;
+    }
+
+    .bottom-center-hud {
+        bottom: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        max-width: 90vw;
+        z-index: 10;
+    }
+
+    /* Floating Inspector Card */
+    .studio-inspector-card {
+        position: absolute;
+        top: 200px;
+        right: 16px;
+        width: 320px;
+        max-width: calc(100vw - 32px);
+        z-index: 12;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        max-height: calc(100vh - 280px);
+        overflow-y: auto;
+    }
+
+    .studio-tool-btn {
+        width: 38px;
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        transition: all 0.2s ease;
+    }
+    .studio-tool-btn:hover {
+        background: #2563eb !important;
+        border-color: #3b82f6 !important;
+        color: #ffffff !important;
+        transform: scale(1.08);
+    }
+
+    /* Hardware Slot Dock (Desktop) */
+    .studio-slot-dock {
+        overflow-x: auto;
+        max-width: 100%;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .slot-dock-pill {
+        background: rgba(255, 255, 255, 0.05);
+        color: #94a3b8;
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 0.2s ease;
+    }
+
+    .slot-dock-pill:hover {
+        background: rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+        transform: translateY(-2px);
+    }
+
+    .slot-dock-pill.active {
+        background: #2563eb !important;
+        color: #ffffff !important;
+        box-shadow: 0 0 16px rgba(37, 99, 235, 0.5);
+    }
+
+    .dock-status-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        display: inline-block;
+    }
+
+    /* 3D Hotspot Pins */
+    .studio-hotspot-layer {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 5;
+    }
+
+    .studio-hotspot-pin {
+        position: absolute;
+        pointer-events: auto;
+        display: none;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 10px;
+        background: rgba(10, 15, 26, 0.88);
+        border: 1px solid rgba(0, 240, 255, 0.5);
+        border-radius: 9999px;
+        color: #ffffff;
+        cursor: pointer;
+        transform: translate(-50%, -50%);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6), 0 0 10px rgba(0, 240, 255, 0.2);
+        transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+        white-space: nowrap;
+    }
+
+    .studio-hotspot-pin .pin-text-col {
+        display: flex;
+        flex-direction: column;
+        text-align: left;
+        line-height: 1.1;
+    }
+
+    .studio-hotspot-pin .pin-label {
+        font-size: 0.68rem;
+        color: #94a3b8;
+        font-weight: 500;
+    }
+
+    .studio-hotspot-pin .pin-detail {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #ffffff;
+        font-family: 'JetBrains Mono', monospace;
+    }
+
+    .studio-hotspot-pin .empty-detail {
+        color: #00f0ff;
+        font-weight: 600;
+    }
+
+    .pin-status-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        display: inline-block;
+    }
+
+    .pin-status-dot.active {
+        background-color: #10b981;
+        box-shadow: 0 0 8px #10b981;
+    }
+
+    .pin-status-dot.empty {
+        background-color: #00f0ff;
+        box-shadow: 0 0 8px #00f0ff;
+        animation: pulsePin 1.5s infinite;
+    }
+
+    .studio-hotspot-pin:hover, .studio-hotspot-pin.active {
+        background: linear-gradient(135deg, rgba(0, 240, 255, 0.9) 0%, rgba(255, 0, 127, 0.9) 100%);
+        border-color: #ff007f;
+        transform: translate(-50%, -50%) scale(1.08);
+        box-shadow: 0 0 20px rgba(0, 240, 255, 0.7), 0 0 25px rgba(255, 0, 127, 0.5);
+    }
+    .studio-hotspot-pin:hover .pin-label,
+    .studio-hotspot-pin:hover .pin-detail,
+    .studio-hotspot-pin.active .pin-label,
+    .studio-hotspot-pin.active .pin-detail {
+        color: #000000 !important;
+    }
+
+    @@keyframes pulsePin {
+        0% { transform: scale(0.95); opacity: 0.8; }
+        50% { transform: scale(1.4); opacity: 1; }
+        100% { transform: scale(0.95); opacity: 0.8; }
+    }
+
+    /* =========================================================================
+       MOBILE ZEN WORKSTATION STYLING (< 768px)
+       ========================================================================= */
+    @@media (max-width: 767.98px) {
+        .builder-studio-fullpage {
+            height: calc(100dvh - 58px);
+            min-height: calc(100dvh - 58px);
+            border-radius: 0 !important;
+            border-left: none !important;
+            border-right: none !important;
+            border-top: none !important;
+        }
+
+        .pointer-events-none {
+            pointer-events: none !important;
+        }
+        .pointer-events-auto {
+            pointer-events: auto !important;
+        }
+
+        .mobile-left-tools .studio-tool-btn {
+            width: 36px;
+            height: 36px;
+            font-size: 0.9rem;
+        }
+
+        .floating-nav-pill {
+            background: rgba(10, 15, 26, 0.94) !important;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.14) !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85), 0 0 20px rgba(0, 240, 255, 0.15) !important;
+        }
+
+        .mobile-nav-btn {
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        }
+
+        .mobile-workstation-sheet {
+            background: rgba(10, 15, 26, 0.96) !important;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-top: 1px solid rgba(0, 240, 255, 0.4) !important;
+            box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.95) !important;
+            max-height: 52vh;
+            overflow-y: auto;
+        }
+
+        .mobile-slot-pill {
+            background: rgba(255, 255, 255, 0.06);
+            color: #94a3b8;
+            font-size: 0.75rem;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+        .mobile-slot-pill:hover,
+        .mobile-slot-pill.active {
+            background: #2563eb !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 12px rgba(37, 99, 235, 0.6);
+        }
+
+        /* Mobile Minimal Hotspot Pins */
+        .studio-hotspot-pin {
+            padding: 6px !important;
+            border-radius: 50% !important;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+        }
+        .studio-hotspot-pin .pin-text-col {
+            display: none !important;
+        }
+        .studio-hotspot-pin.active {
+            padding: 5px 10px !important;
+            border-radius: 9999px !important;
+        }
+        .studio-hotspot-pin.active .pin-text-col {
+            display: flex !important;
+        }
+    }
+
+    /* Extra Small Phones (max-width: 576px) */
+    @@media (max-width: 576px) {
+        #partPickerDrawer,
+        #aiCopilotDrawer {
+            width: 100vw !important;
+            max-width: 100vw !important;
+            border-radius: 0 !important;
+        }
+
+        .hud-top-banner {
+            max-width: 96% !important;
+            padding: 0.75rem !important;
+        }
+
+        .hud-victory-card {
+            max-width: 92% !important;
+            padding: 1.25rem !important;
+        }
+
+        .hud-bottom-controls {
+            bottom: 68px !important;
+            right: 10px !important;
+        }
+    }
+
+    /* =========================================================================
+       Retro Video Game 3D Hardware Upgrade Cinematic HUD
+       ========================================================================= */
+    .studio-upgrade-cinematic-hud {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 25;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 24px;
+        transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        overflow: hidden;
+    }
+
+    .studio-upgrade-cinematic-hud.active {
+        opacity: 1;
+    }
+
+    /* Scanline & Vignette CRT Effect */
+    .hud-scanline-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 255, 0, 0.03));
+        background-size: 100% 4px, 6px 100%;
+        pointer-events: none;
+        opacity: 0.7;
+        z-index: 1;
+    }
+
+    /* Sci-Fi HUD Viewfinder Corner Brackets */
+    .hud-corner {
+        position: absolute;
+        width: 32px;
+        height: 32px;
+        border: 2px solid rgba(0, 240, 255, 0.6);
+        pointer-events: none;
+        z-index: 2;
+        box-shadow: 0 0 12px rgba(0, 240, 255, 0.3);
+    }
+    .hud-top-left { top: 20px; left: 20px; border-right: none; border-bottom: none; }
+    .hud-top-right { top: 20px; right: 20px; border-left: none; border-bottom: none; }
+    .hud-bottom-left { bottom: 20px; left: 20px; border-right: none; border-top: none; }
+    .hud-bottom-right { bottom: 20px; right: 20px; border-left: none; border-top: none; }
+
+    /* Top Center Upgrade Banner */
+    .hud-top-banner {
+        max-width: 620px;
+        width: 100%;
+        margin: 0 auto;
+        pointer-events: auto;
+        z-index: 5;
+        position: relative;
+        animation: hudSlideDown 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        border: 1px solid rgba(0, 240, 255, 0.4) !important;
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.8), 0 0 25px rgba(0, 240, 255, 0.25) !important;
+    }
+
+    @@keyframes hudSlideDown {
+        from { transform: translateY(-30px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+
+    .hud-status-blink {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background-color: #ef4444;
+        box-shadow: 0 0 10px #ef4444;
+        animation: hudBlink 1s infinite alternate ease-in-out;
+    }
+
+    @@keyframes hudBlink {
+        0% { opacity: 0.3; transform: scale(0.8); }
+        100% { opacity: 1; transform: scale(1.15); }
+    }
+
+    .hud-pips-container .hud-pip {
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+        background: rgba(255, 255, 255, 0.15);
+        transition: all 0.3s ease;
+    }
+
+    .hud-pips-container .hud-pip.active {
+        background: #00f0ff;
+        box-shadow: 0 0 8px #00f0ff;
+    }
+
+    /* Central Viewport Aiming Reticle */
+    .hud-aim-reticle {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 160px;
+        height: 160px;
+        pointer-events: none;
+        z-index: 3;
+        transition: all 0.35s ease;
+    }
+
+    .reticle-box {
+        position: absolute;
+        inset: 0;
+        border: 1px dashed rgba(0, 240, 255, 0.35);
+        border-radius: 12px;
+        animation: reticleSpin 20s linear infinite;
+    }
+
+    .reticle-circle {
+        position: absolute;
+        inset: 20px;
+        border: 2px solid rgba(0, 240, 255, 0.6);
+        border-radius: 50%;
+        box-shadow: 0 0 14px rgba(0, 240, 255, 0.3);
+    }
+
+    .reticle-crosshair-h {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: rgba(0, 240, 255, 0.4);
+    }
+
+    .reticle-crosshair-v {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: rgba(0, 240, 255, 0.4);
+    }
+
+    .reticle-badge {
+        position: absolute;
+        bottom: -28px;
+        left: 50%;
+        transform: translateX(-50%);
+        white-space: nowrap;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        padding: 3px 10px;
+        border-radius: 9999px;
+        background: rgba(10, 15, 26, 0.85);
+        border: 1px solid rgba(0, 240, 255, 0.5);
+        color: #00f0ff;
+        box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+    }
+
+    .hud-aim-reticle.locked .reticle-circle {
+        border-color: #10b981;
+        box-shadow: 0 0 20px #10b981;
+        transform: scale(1.1);
+    }
+
+    .hud-aim-reticle.locked .reticle-badge {
+        color: #10b981;
+        border-color: #10b981;
+        box-shadow: 0 0 14px rgba(16, 185, 129, 0.4);
+    }
+
+    @@keyframes reticleSpin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+
+    /* Bottom Floating Action Controls */
+    .hud-bottom-controls {
+        position: absolute;
+        bottom: 80px;
+        right: 24px;
+        pointer-events: auto;
+        z-index: 10;
+    }
+
+    /* Victory Celebration Card */
+    .hud-victory-card {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        max-width: 440px;
+        width: 90%;
+        pointer-events: auto;
+        z-index: 15;
+    }
+
+    .animate-victory-pop {
+        animation: victoryPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @@keyframes victoryPop {
+        0% { transform: translate(-50%, -50%) scale(0.6); opacity: 0; }
+        100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    }
+
+    /* Pulsing Slot Dock Glow during Upgrade */
+    .hud-pulsing-slot {
+        animation: slotPulse 0.8s infinite alternate ease-in-out !important;
+        border: 1px solid #00f0ff !important;
+    }
+
+    @@keyframes slotPulse {
+        0% { box-shadow: 0 0 8px rgba(0, 240, 255, 0.4); }
+        100% { box-shadow: 0 0 22px rgba(0, 240, 255, 0.9), 0 0 35px rgba(255, 0, 127, 0.5); }
+    }
+</style>

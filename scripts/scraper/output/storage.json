@@ -1,0 +1,440 @@
+[
+  {
+    "categorySlug": "storage",
+    "manufacturer": "Samsung",
+    "modelName": "Samsung 990 PRO 2TB PCIe 4.0 NVMe M.2 SSD",
+    "partNumber": "MZ-V9P2T0B/AM",
+    "socket": "M.2 M-Key",
+    "formFactor": "M.2 2280",
+    "estimatedWattage": 10,
+    "basePrice": 169.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/71ZpTfB2P9L._AC_SL1500_.jpg",
+    "specs": {
+      "Capacity": "2TB",
+      "Interface": "PCIe Gen 4.0 x4, NVMe 2.0",
+      "SequentialRead": "7,450 MB/s",
+      "SequentialWrite": "6,900 MB/s",
+      "RandomReadIOPS": "1,400,000 IOPS",
+      "RandomWriteIOPS": "1,550,000 IOPS",
+      "Endurance": "1,200 TBW",
+      "Controller": "Samsung Pascal",
+      "DRAMCache": "2GB LPDDR4",
+      "NAND": "Samsung V-NAND TLC"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0BHJJ9Y77",
+        "defaultPrice": 169.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16820147861",
+        "defaultPrice": 164.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/71ZpTfB2P9L._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0BHJJ9Y77",
+        "price": 169.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:27.120Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16820147861",
+        "price": 164.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:26.912Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:27.120Z"
+  },
+  {
+    "categorySlug": "storage",
+    "manufacturer": "Samsung",
+    "modelName": "Samsung 990 PRO 4TB PCIe 4.0 NVMe M.2 SSD",
+    "partNumber": "MZ-V9P4T0B/AM",
+    "socket": "M.2 M-Key",
+    "formFactor": "M.2 2280",
+    "estimatedWattage": 11,
+    "basePrice": 319.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/71ZpTfB2P9L._AC_SL1500_.jpg",
+    "specs": {
+      "Capacity": "4TB",
+      "Interface": "PCIe Gen 4.0 x4, NVMe 2.0",
+      "SequentialRead": "7,450 MB/s",
+      "SequentialWrite": "6,900 MB/s",
+      "RandomReadIOPS": "1,600,000 IOPS",
+      "RandomWriteIOPS": "1,550,000 IOPS",
+      "Endurance": "2,400 TBW",
+      "Controller": "Samsung Pascal",
+      "DRAMCache": "4GB LPDDR4",
+      "NAND": "Samsung V-NAND TLC"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0CHGT1KFJ",
+        "defaultPrice": 319.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16820147879",
+        "defaultPrice": 309.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/71ZpTfB2P9L._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0CHGT1KFJ",
+        "price": 319.99,
+        "inStock": false,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:29.661Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16820147879",
+        "price": 309.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:26.956Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:29.661Z"
+  },
+  {
+    "categorySlug": "storage",
+    "manufacturer": "Western Digital",
+    "modelName": "WD_BLACK SN850X 2TB PCIe 4.0 NVMe M.2 SSD",
+    "partNumber": "WDS200T2X0E",
+    "socket": "M.2 M-Key",
+    "formFactor": "M.2 2280",
+    "estimatedWattage": 9,
+    "basePrice": 154.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/71k3zD+D7yL._AC_SL1500_.jpg",
+    "specs": {
+      "Capacity": "2TB",
+      "Interface": "PCIe Gen 4.0 x4, NVMe 1.4",
+      "SequentialRead": "7,300 MB/s",
+      "SequentialWrite": "6,600 MB/s",
+      "RandomReadIOPS": "1,200,000 IOPS",
+      "RandomWriteIOPS": "1,100,000 IOPS",
+      "Endurance": "1,200 TBW",
+      "Controller": "SanDisk Proprietary",
+      "DRAMCache": "2GB DDR4",
+      "NAND": "BiCS5 112-Layer 3D TLC"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0B7CMZ3QH",
+        "defaultPrice": 154.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16820250247",
+        "defaultPrice": 149.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/71k3zD+D7yL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0B7CMZ3QH",
+        "price": 154.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:27.123Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16820250247",
+        "price": 149.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:26.968Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:27.123Z"
+  },
+  {
+    "categorySlug": "storage",
+    "manufacturer": "Crucial",
+    "modelName": "Crucial T700 2TB PCIe 5.0 NVMe M.2 SSD",
+    "partNumber": "CT2000T700SSD3",
+    "socket": "M.2 M-Key",
+    "formFactor": "M.2 2280",
+    "estimatedWattage": 14,
+    "basePrice": 279.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/61kM2T+T3LL._AC_SL1500_.jpg",
+    "specs": {
+      "Capacity": "2TB",
+      "Interface": "PCIe Gen 5.0 x4, NVMe 2.0",
+      "SequentialRead": "12,400 MB/s",
+      "SequentialWrite": "11,800 MB/s",
+      "RandomReadIOPS": "1,500,000 IOPS",
+      "RandomWriteIOPS": "1,500,000 IOPS",
+      "Endurance": "1,200 TBW",
+      "Controller": "Phison E26",
+      "DRAMCache": "4GB LPDDR4",
+      "NAND": "Micron 232-Layer 3D TLC"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0C3K7W9SG",
+        "defaultPrice": 279.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16820156345",
+        "defaultPrice": 269.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/61kM2T+T3LL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0C3K7W9SG",
+        "price": 279.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:27.271Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16820156345",
+        "price": 269.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:26.988Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:27.271Z"
+  },
+  {
+    "categorySlug": "storage",
+    "manufacturer": "Kingston",
+    "modelName": "Kingston KC3000 2TB PCIe 4.0 NVMe M.2 SSD",
+    "partNumber": "SKC3000D/2048G",
+    "socket": "M.2 M-Key",
+    "formFactor": "M.2 2280",
+    "estimatedWattage": 9,
+    "basePrice": 149.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/71Y+z6kE4SL._AC_SL1500_.jpg",
+    "specs": {
+      "Capacity": "2TB",
+      "Interface": "PCIe Gen 4.0 x4, NVMe 1.4",
+      "SequentialRead": "7,000 MB/s",
+      "SequentialWrite": "7,000 MB/s",
+      "RandomReadIOPS": "1,000,000 IOPS",
+      "RandomWriteIOPS": "1,000,000 IOPS",
+      "Endurance": "1,600 TBW",
+      "Controller": "Phison E18",
+      "DRAMCache": "2GB DDR4",
+      "NAND": "Micron 176-Layer 3D TLC"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B09K7DRMSC",
+        "defaultPrice": 149.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16820242660",
+        "defaultPrice": 144.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/71Y+z6kE4SL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B09K7DRMSC",
+        "price": 149.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:30.032Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16820242660",
+        "price": 144.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:27.045Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:30.032Z"
+  },
+  {
+    "categorySlug": "storage",
+    "manufacturer": "Crucial",
+    "modelName": "Crucial P3 Plus 1TB PCIe 4.0 3D NAND NVMe M.2",
+    "partNumber": "CT1000P3PSSD8",
+    "socket": "M.2 M-Key",
+    "formFactor": "M.2 2280",
+    "estimatedWattage": 8,
+    "basePrice": 68.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/61q4E1K8r8L._AC_SL1500_.jpg",
+    "specs": {
+      "Capacity": "1TB",
+      "Interface": "PCIe Gen 4.0 x4, NVMe 1.4",
+      "SequentialRead": "5,000 MB/s",
+      "SequentialWrite": "3,600 MB/s",
+      "RandomReadIOPS": "650,000 IOPS",
+      "RandomWriteIOPS": "800,000 IOPS",
+      "Endurance": "220 TBW",
+      "Controller": "Phison E21T (DRAM-less)",
+      "NAND": "Micron 176-Layer QLC"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0B25NXWC7",
+        "defaultPrice": 68.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16820156300",
+        "defaultPrice": 66.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/61q4E1K8r8L._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0B25NXWC7",
+        "price": 68.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:27.276Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16820156300",
+        "price": 66.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:27.060Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:27.276Z"
+  },
+  {
+    "categorySlug": "storage",
+    "manufacturer": "TeamGroup",
+    "modelName": "TeamGroup MP44L 1TB PCIe 4.0 NVMe M.2 SSD",
+    "partNumber": "TM8FPK001T0C101",
+    "socket": "M.2 M-Key",
+    "formFactor": "M.2 2280",
+    "estimatedWattage": 7,
+    "basePrice": 59.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/71vC9H3r2ML._AC_SL1500_.jpg",
+    "specs": {
+      "Capacity": "1TB",
+      "Interface": "PCIe Gen 4.0 x4, NVMe 1.4",
+      "SequentialRead": "5,000 MB/s",
+      "SequentialWrite": "4,500 MB/s",
+      "RandomReadIOPS": "520,000 IOPS",
+      "RandomWriteIOPS": "550,000 IOPS",
+      "Endurance": "600 TBW",
+      "Controller": "Maxio MAP1602",
+      "NAND": "YMTC 128-Layer TLC"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0B9Y3DB2K",
+        "defaultPrice": 59.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16820331988",
+        "defaultPrice": 57.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/71vC9H3r2ML._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0B9Y3DB2K",
+        "price": 59.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:27.276Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16820331988",
+        "price": 57.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:27.072Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:27.276Z"
+  },
+  {
+    "categorySlug": "storage",
+    "manufacturer": "Samsung",
+    "modelName": "Samsung 870 EVO 1TB 2.5\" SATA III SSD",
+    "partNumber": "MZ-77E1T0B/AM",
+    "socket": "SATA III",
+    "formFactor": "2.5-Inch (7mm)",
+    "estimatedWattage": 4,
+    "basePrice": 89.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/81m8W7F+tVL._AC_SL1500_.jpg",
+    "specs": {
+      "Capacity": "1TB",
+      "Interface": "SATA 6 Gb/s",
+      "SequentialRead": "560 MB/s",
+      "SequentialWrite": "530 MB/s",
+      "RandomReadIOPS": "98,000 IOPS",
+      "RandomWriteIOPS": "88,000 IOPS",
+      "Endurance": "600 TBW",
+      "Controller": "Samsung MKX",
+      "DRAMCache": "1GB LPDDR4",
+      "NAND": "Samsung V-NAND 3bit MLC"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B08QBJ2YMG",
+        "defaultPrice": 89.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16820147793",
+        "defaultPrice": 86.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/81m8W7F+tVL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B08QBJ2YMG",
+        "price": 89.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:30.032Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16820147793",
+        "price": 86.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:28.408Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:30.032Z"
+  }
+]

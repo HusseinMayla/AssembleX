@@ -1,0 +1,49 @@
+@model AssembleX.Core.DTOs.DashboardMetricsDto
+@{
+    ViewData["Title"] = "Reports & Data Export";
+}
+
+<div class="mb-4">
+    <h1 class="h3 fw-bold text-white mb-1 d-flex align-items-center gap-2">
+        <i class="bi bi-file-earmark-spreadsheet text-primary"></i>Analytics & Data Export Portal
+    </h1>
+    <p class="text-secondary small mb-0">Export hardware catalogs, telemetry, and community custom rig data into CSV format</p>
+</div>
+
+<div class="row g-4 mb-4">
+    <!-- Export Components Card -->
+    <div class="col-12 col-md-6">
+        <div class="card bg-dark border-dark-subtle p-3 p-sm-4 rounded-4 shadow-sm h-100 d-flex flex-column justify-content-between">
+            <div>
+                <div class="p-3 bg-primary bg-opacity-10 text-primary rounded-3 d-inline-block fs-3 mb-3">
+                    <i class="bi bi-cpu-fill"></i>
+                </div>
+                <h4 class="fw-bold text-white mb-2">Export Hardware Catalog</h4>
+                <p class="text-secondary small mb-4">
+                    Download the complete hardware catalog including categories, manufacturers, base pricing, TDP wattages, sockets, and active statuses.
+                </p>
+            </div>
+            <a asp-action="DownloadComponentsCsv" class="btn btn-primary rounded-pill py-2 fw-semibold btn-primary-gradient w-100">
+                <i class="bi bi-download me-1"></i>Download Components CSV
+            </a>
+        </div>
+    </div>
+
+    <!-- Export Builds Card -->
+    <div class="col-12 col-md-6">
+        <div class="card bg-dark border-dark-subtle p-3 p-sm-4 rounded-4 shadow-sm h-100 d-flex flex-column justify-content-between">
+            <div>
+                <div class="p-3 bg-success bg-opacity-10 text-success rounded-3 d-inline-block fs-3 mb-3">
+                    <i class="bi bi-pc-display"></i>
+                </div>
+                <h4 class="fw-bold text-white mb-2">Export Custom Rig Builds</h4>
+                <p class="text-secondary small mb-4">
+                    Download all saved and public computer configurations, total costs, wattage demands, share codes, and component inventory totals.
+                </p>
+            </div>
+            <a asp-action="DownloadBuildsCsv" class="btn btn-success rounded-pill py-2 fw-semibold w-100">
+                <i class="bi bi-download me-1"></i>Download Builds CSV
+            </a>
+        </div>
+    </div>
+</div>

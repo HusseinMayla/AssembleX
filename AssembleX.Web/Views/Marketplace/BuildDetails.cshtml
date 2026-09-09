@@ -1,0 +1,119 @@
+@model AssembleX.Core.DTOs.PcBuildDto
+@{
+    ViewData["Title"] = $"{Model.BuildName} - Rig Architecture & Parts";
+}
+
+<div class="container my-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb small">
+            <li class="breadcrumb-item"><a href="/" class="text-secondary text-decoration-none">Home</a></li>
+            <li class="breadcrumb-item"><a href="/marketplace" class="text-secondary text-decoration-none">Marketplace</a></li>
+            <li class="breadcrumb-item"><a href="/marketplace/community" class="text-secondary text-decoration-none">Community Rigs</a></li>
+            <li class="breadcrumb-item active text-white" aria-current="page">@Model.BuildName</li>
+        </ol>
+    </nav>
+
+    <!-- Rig Summary Banner -->
+    <div class="card bg-dark border-dark-subtle p-4 rounded-4 shadow-sm mb-4">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="badge bg-info-subtle text-info border border-info-subtle rounded-pill px-3 py-1">@Model.EstimatedPerformanceTier</span>
+                    <span class="badge bg-dark-subtle text-secondary border border-secondary-subtle mono-font">CODE: @Model.ShareCode</span>
+                    @if (Model.IsPublic)
+                    {
+                        <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-1"><i class="bi bi-globe me-1"></i>Public</span>
+                    }
+                </div>
+                <h1 class="h2 fw-bold text-white mb-2">@Model.BuildName</h1>
+                <p class="text-secondary mb-1">Built by <strong>@(Model.UserDisplayName ?? "AssembleX Community")</strong> &bull; Created @Model.CreatedAtUtc.ToString("MMM dd, yyyy")</p>
+                <p class="text-secondary-emphasis">@(Model.Description ?? "No additional build notes provided.")</p>
+            </div>
+            <div class="col-lg-5 text-lg-end">
+                <div class="p-3 bg-dark-subtle rounded-3 border border-dark-subtle d-inline-block text-start" style="min-width: 250px;">
+                    <div class="d-flex justify-content-between text-secondary small mb-1">
+                        <span>Total Power Draw:</span>
+                        <strong class="text-warning mono-font">@Model.TotalWattage W</strong>
+                    </div>
+                    <div class="d-flex justify-content-between text-secondary small mb-2">
+                        <span>Rec. Power Supply:</span>
+                        <strong class="text-white mono-font">@(Math.Max(550, (int)Math.Ceiling(Model.TotalWattage * 1.3 / 50.0) * 50))W</strong>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-baseline pt-2 border-top border-dark-subtle">
+                        <span class="fw-bold text-white">Estimated Cost:</span>
+                        <span class="fs-3 fw-bold text-success mono-font">$@Model.TotalPrice.ToString("F2")</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Bar -->
+        <div class="pt-3 mt-3 border-top border-dark-subtle d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                <button type="button" class="btn btn-outline-primary btn-sm rounded-pill" onclick="copyShareCode('@Model.ShareCode')">
+                    <i class="bi bi-share me-1"></i>Copy Shareable Link
+                </button>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <form method="post" action="/dashboard/community/clone" class="d-inline m-0">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="buildId" value="@Model.Id" />
+                        <button type="submit" class="btn btn-primary btn-sm rounded-pill btn-primary-gradient px-3">
+                            <i class="bi bi-copy me-1"></i>Clone to My Collection
+                        </button>
+                    </form>
+                }
+                <a href="/dashboard/builds/@Model.Id/compare" class="btn btn-outline-info btn-sm rounded-pill">
+                    <i class="bi bi-arrow-left-right me-1"></i>Compare Rig
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Component Breakdown Table -->
+    <div class="card bg-dark border-dark-subtle rounded-4 shadow-sm overflow-hidden mb-5">
+        <div class="card-header bg-black bg-opacity-30 border-dark-subtle p-3">
+            <h5 class="fw-bold text-white mb-0 fs-6"><i class="bi bi-list-check me-2 text-primary"></i>Hardware Components Inventory</h5>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle mb-0">
+                <thead class="text-secondary small">
+                    <tr>
+                        <th style="width: 20%;">Slot Type</th>
+                        <th style="width: 45%;">Hardware Component</th>
+                        <th style="width: 15%;" class="text-center">Power Draw</th>
+                        <th style="width: 10%;" class="text-center">Qty</th>
+                        <th style="width: 10%;" class="text-end">Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <td class="fw-semibold">
+                                <i class="bi @item.CategoryIconClass me-2 text-primary"></i>@item.CategoryName
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center gap-3">
+                                    <img src="@item.ImageUrl" class="rounded object-fit-contain bg-black bg-opacity-30 p-1" style="width: 45px; height: 45px;" onerror="this.onerror=null; this.src='@item.BackupSvgUrl';" />
+                                    <div>
+                                        <a href="/marketplace/parts/@item.ComponentId" class="fw-bold text-white text-decoration-none hover-primary">
+                                            @item.ComponentModelName
+                                        </a>
+                                        <div class="small text-secondary">@item.ManufacturerName @(item.Socket != null ? $"• {item.Socket}" : "")</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-center mono-font text-warning">
+                                @(item.EstimatedWattage > 0 ? $"{item.EstimatedWattage} W" : "—")
+                            </td>
+                            <td class="text-center mono-font">@item.Quantity</td>
+                            <td class="text-end fw-bold text-success mono-font">$@item.UnitPriceAtAddition.ToString("F2")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

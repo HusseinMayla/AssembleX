@@ -1,0 +1,307 @@
+[
+  {
+    "categorySlug": "power-supply",
+    "manufacturer": "Corsair",
+    "modelName": "Corsair RM850x (2021) 850W 80 Plus Gold Fully Modular",
+    "partNumber": "CP-9020200-NA",
+    "socket": "ATX",
+    "formFactor": "ATX 160mm",
+    "estimatedWattage": 0,
+    "basePrice": 129.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/71R2nJ4YQIL._AC_SL1500_.jpg",
+    "specs": {
+      "Wattage": "850W",
+      "Efficiency": "80 PLUS Gold Certified",
+      "Modular": "Full Modular",
+      "FanSize": "135mm Magnetic Levitation Fan",
+      "JapaneseCapacitors": "100% 105°C Rated",
+      "Warranty": "10 Years"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B08R5JPTMZ",
+        "defaultPrice": 129.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16817139272",
+        "defaultPrice": 124.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/71R2nJ4YQIL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B08R5JPTMZ",
+        "price": 129.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:31.596Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16817139272",
+        "price": 124.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:31.426Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:31.596Z"
+  },
+  {
+    "categorySlug": "power-supply",
+    "manufacturer": "Corsair",
+    "modelName": "Corsair RM1000x Shift 1000W 80+ Gold ATX 3.0 Modular",
+    "partNumber": "CP-9020253-NA",
+    "socket": "ATX 3.0",
+    "formFactor": "ATX Side-Interface (180mm)",
+    "estimatedWattage": 0,
+    "basePrice": 179.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/71O6R8T4ZUL._AC_SL1500_.jpg",
+    "specs": {
+      "Wattage": "1000W",
+      "Efficiency": "80 PLUS Gold & Cybenetics Platinum",
+      "Modular": "Side-Mounted Full Modular",
+      "PCIe5_12VHPWR": "Included Native 600W 12VHPWR Cable",
+      "FanSize": "140mm FDB Fan with Zero RPM",
+      "Warranty": "10 Years"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0BP8GL77K",
+        "defaultPrice": 179.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16817139304",
+        "defaultPrice": 174.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/71O6R8T4ZUL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0BP8GL77K",
+        "price": 179.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:31.604Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16817139304",
+        "price": 174.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:31.442Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:31.604Z"
+  },
+  {
+    "categorySlug": "power-supply",
+    "manufacturer": "Seasonic",
+    "modelName": "Seasonic FOCUS GX-750 750W 80+ Gold Modular",
+    "partNumber": "FOCUS-GX-750",
+    "socket": "ATX",
+    "formFactor": "Compact ATX (140mm)",
+    "estimatedWattage": 0,
+    "basePrice": 109.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/71O3W5J6VLL._AC_SL1500_.jpg",
+    "specs": {
+      "Wattage": "750W",
+      "Efficiency": "80 PLUS Gold Certified",
+      "Modular": "Full Modular",
+      "FanSize": "120mm Fluid Dynamic Bearing",
+      "FanControl": "Hybrid Silent Fan Control",
+      "Warranty": "10 Years"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B077J9QTDR",
+        "defaultPrice": 109.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16817151187",
+        "defaultPrice": 104.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/71O3W5J6VLL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B077J9QTDR",
+        "price": 109.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:31.597Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16817151187",
+        "price": 104.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:31.447Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:31.597Z"
+  },
+  {
+    "categorySlug": "power-supply",
+    "manufacturer": "Seasonic",
+    "modelName": "Seasonic VERTEX GX-1000 1000W ATX 3.0 PCIe 5.0 80+ Gold",
+    "partNumber": "VERTEX-GX-1000",
+    "socket": "ATX 3.0",
+    "formFactor": "ATX (160mm)",
+    "estimatedWattage": 0,
+    "basePrice": 199.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/71W8Q8p+YQL._AC_SL1500_.jpg",
+    "specs": {
+      "Wattage": "1000W",
+      "Efficiency": "80 PLUS Gold Certified",
+      "Modular": "Full Modular",
+      "PCIe5_12VHPWR": "Native 16-pin PCIe 5.0 Cable",
+      "FanSize": "135mm FDB Fan",
+      "Warranty": "12 Years Seasonic Warranty"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0BLYY53N4",
+        "defaultPrice": 199.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16817151259",
+        "defaultPrice": 194.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/71W8Q8p+YQL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0BLYY53N4",
+        "price": 199.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:31.617Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16817151259",
+        "price": 194.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:31.455Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:31.617Z"
+  },
+  {
+    "categorySlug": "power-supply",
+    "manufacturer": "be quiet!",
+    "modelName": "be quiet! Pure Power 12 M 850W 80+ Gold ATX 3.0",
+    "partNumber": "BN344",
+    "socket": "ATX 3.0",
+    "formFactor": "ATX (160mm)",
+    "estimatedWattage": 0,
+    "basePrice": 119.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/71X8k8X4+UL._AC_SL1500_.jpg",
+    "specs": {
+      "Wattage": "850W",
+      "Efficiency": "80 PLUS Gold (up to 93.1%)",
+      "Modular": "Full Modular",
+      "PCIe5_12VHPWR": "1x 12VHPWR 600W & 4x PCIe 6+2 pin",
+      "FanSize": "Silence-Optimized 120mm be quiet! Fan",
+      "Warranty": "10 Years"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0BT37H11N",
+        "defaultPrice": 119.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16817182436",
+        "defaultPrice": 114.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/71X8k8X4+UL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0BT37H11N",
+        "price": 119.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:31.614Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16817182436",
+        "price": 114.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:31.466Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:31.614Z"
+  },
+  {
+    "categorySlug": "power-supply",
+    "manufacturer": "EVGA",
+    "modelName": "EVGA SuperNOVA 750 GT 750W 80+ Gold Fully Modular",
+    "partNumber": "220-GT-0750-Y1",
+    "socket": "ATX",
+    "formFactor": "Compact ATX (150mm)",
+    "estimatedWattage": 0,
+    "basePrice": 99.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/71O5Q5R7nSL._AC_SL1500_.jpg",
+    "specs": {
+      "Wattage": "750W",
+      "Efficiency": "80 PLUS Gold Certified",
+      "Modular": "Full Modular",
+      "FanSize": "135mm FDB Fan with Auto ECO Mode",
+      "Warranty": "7 Years"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B088SSX883",
+        "defaultPrice": 99.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16817438187",
+        "defaultPrice": 94.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/71O5Q5R7nSL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B088SSX883",
+        "price": 99.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:31.635Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16817438187",
+        "price": 94.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:31.479Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:31.635Z"
+  }
+]

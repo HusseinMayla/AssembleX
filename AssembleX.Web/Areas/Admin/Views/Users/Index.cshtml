@@ -1,0 +1,109 @@
+@model List<AssembleX.Web.Models.UserItemViewModel>
+@{
+    ViewData["Title"] = "User Accounts & Role Permissions";
+    var allRoles = (List<string>)(ViewBag.AllRoles ?? new List<string>());
+    var currentUserId = (string)(ViewBag.CurrentUserId ?? "");
+}
+
+<div class="mb-4">
+    <h1 class="h3 fw-bold text-white mb-1 d-flex align-items-center gap-2">
+        <i class="bi bi-people-fill text-primary"></i>User & Role Management
+    </h1>
+    <p class="text-secondary small mb-0">Assign system roles (Admin, Staff, Customer) and manage account access or block suspended users</p>
+</div>
+
+<div class="card bg-dark border-dark-subtle rounded-4 shadow-sm overflow-hidden mb-4">
+    <div class="table-responsive">
+        <table class="table table-dark table-hover align-middle mb-0 small text-nowrap">
+            <thead class="text-secondary bg-black bg-opacity-30">
+                <tr>
+                    <th style="min-width: 180px;">User</th>
+                    <th>Role</th>
+                    <th>Account Status</th>
+                    <th style="min-width: 180px;">Assign Role</th>
+                    <th class="text-end">Account Access</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var user in Model)
+                {
+                    var isSelf = user.Id == currentUserId;
+                    <tr class="@(user.IsBlocked ? "bg-danger bg-opacity-10" : "")">
+                        <td>
+                            <div class="fw-bold text-white text-truncate" style="max-width: 220px;">@user.Email</div>
+                            <div class="mono-font text-secondary" style="font-size: 0.72rem;">@user.Id</div>
+                        </td>
+                        <td>
+                            @if (user.Role == "Admin")
+                            {
+                                <span class="badge bg-danger px-2.5 py-1 rounded-pill"><i class="bi bi-shield-lock me-1"></i>Admin</span>
+                            }
+                            else if (user.Role == "Staff")
+                            {
+                                <span class="badge bg-warning text-dark px-2.5 py-1 rounded-pill"><i class="bi bi-person-badge me-1"></i>Staff</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-info-subtle text-info px-2.5 py-1 rounded-pill"><i class="bi bi-person me-1"></i>Customer</span>
+                            }
+                        </td>
+                        <td>
+                            @if (user.IsBlocked)
+                            {
+                                <span class="badge bg-danger bg-opacity-25 text-danger border border-danger-subtle px-2.5 py-1 rounded-pill">
+                                    <i class="bi bi-slash-circle me-1"></i>Blocked
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-success bg-opacity-25 text-success border border-success-subtle px-2.5 py-1 rounded-pill">
+                                    <i class="bi bi-check-circle me-1"></i>Active
+                                </span>
+                            }
+                        </td>
+                        <td>
+                            <form asp-action="AssignRole" method="post" class="d-inline-flex gap-1 align-items-center">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="userId" value="@user.Id" />
+                                <select name="newRole" class="form-select form-select-sm bg-dark-subtle border-secondary-subtle" style="width: auto;" @(isSelf ? "disabled" : "")>
+                                    @foreach (var r in allRoles)
+                                    {
+                                        <option value="@r" selected="@(user.Role == r ? "selected" : null)">@r</option>
+                                    }
+                                </select>
+                                <button type="submit" class="btn btn-outline-primary btn-sm rounded-pill px-2.5" @(isSelf ? "disabled" : "")>
+                                    Update
+                                </button>
+                            </form>
+                        </td>
+                        <td class="text-end">
+                            @if (isSelf)
+                            {
+                                <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2.5 py-1">Current Account</span>
+                            }
+                            else
+                            {
+                                <form asp-action="ToggleBlock" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="userId" value="@user.Id" />
+                                    @if (user.IsBlocked)
+                                    {
+                                        <button type="submit" class="btn btn-outline-success btn-sm rounded-pill px-3" title="Unblock user access" onclick="return confirm('Are you sure you want to unblock @user.Email?');">
+                                            <i class="bi bi-unlock-fill me-1"></i>Unblock
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3" title="Block user access" onclick="return confirm('Are you sure you want to block @user.Email? They will not be able to log in.');">
+                                            <i class="bi bi-slash-circle me-1"></i>Block
+                                        </button>
+                                    }
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,46 @@
+@model AssembleX.Core.DTOs.ManufacturerCreateDto
+@{
+    ViewData["Title"] = "Create Manufacturer";
+}
+
+<div class="card bg-dark border-dark-subtle p-3 p-sm-4 rounded-4 shadow-sm mb-4" style="max-width: 700px;">
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2 mb-4">
+        <h3 class="fw-bold text-white mb-0 d-flex align-items-center gap-2">
+            <i class="bi bi-plus-circle text-primary"></i>Create Manufacturer
+        </h3>
+        <a asp-action="Index" class="btn btn-outline-secondary btn-sm rounded-pill"><i class="bi bi-arrow-left me-1"></i>Back</a>
+    </div>
+
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger p-2 small mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label small text-secondary fw-semibold">Manufacturer Name</label>
+            <input asp-for="Name" class="form-control bg-dark-subtle border-secondary-subtle" placeholder="e.g. ASUS" required />
+            <span asp-validation-for="Name" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Slug" class="form-label small text-secondary fw-semibold">URL Slug</label>
+            <input asp-for="Slug" class="form-control bg-dark-subtle border-secondary-subtle" placeholder="e.g. asus" required />
+            <span asp-validation-for="Slug" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="WebsiteUrl" class="form-label small text-secondary fw-semibold">Official Website</label>
+            <input asp-for="WebsiteUrl" class="form-control bg-dark-subtle border-secondary-subtle" placeholder="https://www.asus.com" />
+            <span asp-validation-for="WebsiteUrl" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="Country" class="form-label small text-secondary fw-semibold">Country of Origin</label>
+            <input asp-for="Country" class="form-control bg-dark-subtle border-secondary-subtle" placeholder="e.g. Taiwan" />
+            <span asp-validation-for="Country" class="text-danger small"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary rounded-pill px-4 fw-semibold shadow-sm w-100 w-sm-auto">
+            <i class="bi bi-check2-circle me-1"></i>Save Manufacturer
+        </button>
+    </form>
+</div>

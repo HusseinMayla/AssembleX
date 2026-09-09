@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 320" width="100%" height="100%">
+  <defs>
+    <linearGradient id="finStack" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="50%" stop-color="#334155" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="copperBase" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d97706" />
+      <stop offset="50%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#0a0c10" rx="16" />
+
+  <!-- Pure Copper Coldplate Base -->
+  <rect x="210" y="260" width="80" height="15" rx="2" fill="url(#copperBase)" stroke="#92400e" stroke-width="1" />
+
+  <!-- 6x U-Shaped Heatpipes -->
+  <path d="M 220 260 L 160 160 L 160 50" fill="none" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" />
+  <path d="M 235 260 L 180 160 L 180 50" fill="none" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" />
+  <path d="M 265 260 L 320 160 L 320 50" fill="none" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" />
+  <path d="M 280 260 L 340 160 L 340 50" fill="none" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" />
+
+  <!-- Tower 1 (Left Aluminum Fin Stack) -->
+  <g transform="translate(120, 50)">
+    <rect x="0" y="0" width="100" height="190" rx="4" fill="url(#finStack)" stroke="#475569" stroke-width="1.5" />
+    <!-- Fin horizontal lines -->
+    <line x1="0" y1="20" x2="100" y2="20" stroke="#1e293b" stroke-width="2" />
+    <line x1="0" y1="40" x2="100" y2="40" stroke="#1e293b" stroke-width="2" />
+    <line x1="0" y1="60" x2="100" y2="60" stroke="#1e293b" stroke-width="2" />
+    <line x1="0" y1="80" x2="100" y2="80" stroke="#1e293b" stroke-width="2" />
+    <line x1="0" y1="100" x2="100" y2="100" stroke="#1e293b" stroke-width="2" />
+    <line x1="0" y1="120" x2="100" y2="120" stroke="#1e293b" stroke-width="2" />
+    <line x1="0" y1="140" x2="100" y2="140" stroke="#1e293b" stroke-width="2" />
+    <line x1="0" y1="160" x2="100" y2="160" stroke="#1e293b" stroke-width="2" />
+  </g>
+
+  <!-- Tower 2 (Right Aluminum Fin Stack) -->
+  <g transform="translate(280, 50)">
+    <rect x="0" y="0" width="100" height="190" rx="4" fill="url(#finStack)" stroke="#475569" stroke-width="1.5" />
+    <!-- Fin horizontal lines -->
+    <line x1="0" y1="20" x2="100" y2="20" stroke="#1e293b" stroke-width="2" />
+    <line x1="0" y1="40" x2="100" y2="40" stroke="#1e293b" stroke-width="2" />
+    <line x1="0" y1="60" x2="100" y2="60" stroke="#1e293b" stroke-width="2" />
+    <line x1="0" y1="80" x2="100" y2="80" stroke="#1e293b" stroke-width="2" />
+    <line x1="0" y1="100" x2="100" y2="100" stroke="#1e293b" stroke-width="2" />
+    <line x1="0" y1="120" x2="100" y2="120" stroke="#1e293b" stroke-width="2" />
+    <line x1="0" y1="140" x2="100" y2="140" stroke="#1e293b" stroke-width="2" />
+    <line x1="0" y1="160" x2="100" y2="160" stroke="#1e293b" stroke-width="2" />
+  </g>
+
+  <!-- Center 140mm Silent PWM Fan -->
+  <g transform="translate(250, 145)">
+    <circle cx="0" cy="0" r="50" fill="#090d16" stroke="#334155" stroke-width="2" />
+    <circle cx="0" cy="0" r="46" fill="#111827" />
+    <!-- Blades -->
+    <path d="M 0 0 C 12 -28 36 -32 42 -16 C 22 -6 12 -6 0 0 Z" fill="#1e293b" />
+    <path d="M 0 0 C 28 12 32 36 16 42 C 6 22 6 12 0 0 Z" fill="#1e293b" />
+    <path d="M 0 0 C -12 28 -36 32 -42 16 C -22 6 -12 6 0 0 Z" fill="#1e293b" />
+    <path d="M 0 0 C -28 -12 -32 -36 -16 -42 C -6 -22 -6 -12 0 0 Z" fill="#1e293b" />
+    <circle cx="0" cy="0" r="15" fill="#1e293b" stroke="#64748b" stroke-width="1.5" />
+    <text x="0" y="4" font-family="'Inter', sans-serif" font-size="8" font-weight="900" fill="#94a3b8" text-anchor="middle">PWM</text>
+  </g>
+</svg>

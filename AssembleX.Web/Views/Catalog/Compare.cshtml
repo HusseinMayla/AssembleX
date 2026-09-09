@@ -1,0 +1,405 @@
+@model AssembleX.Web.Models.ComponentComparisonPageViewModel
+@{
+    ViewData["Title"] = $"Compare {Model.Comparison.CategoryName} - Hardware Specs & Benchmark Matchup";
+    var maxBenchmark = Model.Comparison.Components.Any() ? Math.Max(1, Model.Comparison.Components.Max(c => c.BenchmarkScore)) : 1;
+    var lowestPrice = Model.Comparison.Components.Any() ? Model.Comparison.Components.Min(c => c.BestRetailerPrice ?? c.BasePrice) : 0;
+    var highestPerfPerDollar = Model.Comparison.Components.Any() ? Model.Comparison.Components.Max(c => c.PerformancePerDollar) : 0;
+}
+
+<div class="container my-4">
+    <!-- Header -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+        <div>
+            <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="badge bg-primary px-3 py-1 rounded-pill"><i class="bi bi-arrow-left-right me-1"></i>Head-to-Head Comparison</span>
+                <span class="badge bg-dark border border-secondary-subtle text-secondary-emphasis px-3 py-1 rounded-pill">Up to 4 Parts</span>
+            </div>
+            <h1 class="h2 fw-bold text-white mb-1">Hardware Component Comparison</h1>
+            <p class="text-secondary mb-0">Deep side-by-side technical specification analysis, synthetic benchmark matchup, and live multi-store pricing.</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a asp-controller="Catalog" asp-action="Index" class="btn btn-outline-light rounded-pill px-3 btn-sm">
+                <i class="bi bi-grid me-1"></i>Component Catalog
+            </a>
+            <a asp-controller="Builder" asp-action="Index" class="btn btn-primary rounded-pill shadow-sm btn-primary-gradient px-4 btn-sm">
+                <i class="bi bi-tools me-1"></i>Open PC Builder
+            </a>
+        </div>
+    </div>
+
+    <!-- Category Selector Tabs -->
+    <div class="card bg-dark border-dark-subtle p-2 rounded-4 shadow-sm mb-4">
+        <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-md-start">
+            @foreach (var cat in Model.Categories)
+            {
+                var isActive = cat.Slug.Equals(Model.ActiveCategorySlug, StringComparison.OrdinalIgnoreCase);
+                <a asp-action="Compare" asp-route-category="@cat.Slug" 
+                   class="btn btn-sm rounded-pill px-3 d-flex align-items-center gap-2 @(isActive ? "btn-primary shadow-sm" : "btn-dark text-secondary border border-dark-subtle hover-light")">
+                    <i class="bi @cat.IconClass"></i>
+                    <span>@cat.Name</span>
+                </a>
+            }
+        </div>
+    </div>
+
+    @if (!Model.Comparison.Components.Any())
+    {
+        <div class="card bg-dark border-dark-subtle p-5 text-center rounded-4 shadow-sm my-5">
+            <i class="bi bi-cpu text-secondary display-3 mb-3"></i>
+            <h3 class="text-white">No components selected for @Model.Comparison.CategoryName</h3>
+            <p class="text-secondary mb-4">Select components from the dropdown below or browse the catalog to begin comparing.</p>
+            <div class="col-md-6 mx-auto">
+                <select id="quickAddSelect" class="form-select bg-dark-subtle border-secondary-subtle mb-3" onchange="addSelectedComponentToCompare(this.value)">
+                    <option value="">-- Choose a @Model.Comparison.CategoryName to compare --</option>
+                    @foreach (var p in Model.AvailableCategoryComponents)
+                    {
+                        <option value="@p.Id">@p.ModelName ($@p.BasePrice.ToString("F2"))</option>
+                    }
+                </select>
+                <a asp-action="Index" asp-route-CategorySlug="@Model.ActiveCategorySlug" class="btn btn-outline-primary rounded-pill px-4 btn-sm">Browse @Model.Comparison.CategoryName Catalog</a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <!-- Comparison Top Cards (Side-by-Side) -->
+        <div class="row g-3 mb-4">
+            @foreach (var comp in Model.Comparison.Components)
+            {
+                var currentPrice = comp.BestRetailerPrice ?? comp.BasePrice;
+                var isLowestPrice = currentPrice == lowestPrice && Model.Comparison.Components.Count > 1;
+                var isTopBenchmark = comp.BenchmarkScore == maxBenchmark && Model.Comparison.Components.Count > 1;
+                var isTopValue = comp.PerformancePerDollar == highestPerfPerDollar && Model.Comparison.Components.Count > 1 && comp.PerformancePerDollar > 0;
+
+                <div class="col-12 col-md-6 col-xl-@(12 / Math.Max(1, Math.Min(4, Model.Comparison.Components.Count)))">
+                    <div class="card bg-dark border-dark-subtle rounded-4 h-100 shadow-sm position-relative overflow-hidden d-flex flex-column">
+                        <!-- Top Badges / Remove button -->
+                        <div class="position-absolute top-0 end-0 m-3 d-flex align-items-center gap-1 z-3">
+                            <button type="button" class="btn btn-outline-danger btn-sm rounded-circle p-1" style="width: 28px; height: 28px; line-height: 1;" title="Remove from compare" onclick="removeComponentFromCompare(@comp.Id)">
+                                <i class="bi bi-x"></i>
+                            </button>
+                        </div>
+
+                        <!-- Image Section -->
+                        <div class="bg-black bg-opacity-40 p-3 text-center position-relative" style="height: 190px;">
+                            <img src="@comp.ImageUrl" alt="@comp.ModelName" class="h-100 w-100 object-fit-contain rounded-3" onerror="this.onerror=null; this.src='@comp.BackupSvgUrl';" />
+                            <span class="badge bg-secondary-subtle text-secondary-emphasis position-absolute top-0 start-0 m-3 rounded-pill mono-font">@comp.ManufacturerName</span>
+                            
+                            @if (isLowestPrice)
+                            {
+                                <span class="badge bg-success position-absolute bottom-0 start-0 m-3 rounded-pill shadow-sm"><i class="bi bi-tag-fill me-1"></i>Lowest Price</span>
+                            }
+                            @if (isTopBenchmark)
+                            {
+                                <span class="badge bg-warning text-dark position-absolute bottom-0 end-0 m-3 rounded-pill shadow-sm fw-bold"><i class="bi bi-trophy-fill me-1"></i>Top Performer</span>
+                            }
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="card-body p-4 d-flex flex-column">
+                            <h5 class="fw-bold text-white mb-1">
+                                <a asp-controller="Catalog" asp-action="Details" asp-route-id="@comp.Id" target="_blank" class="text-white text-decoration-none hover-primary">
+                                    @comp.ModelName
+                                </a>
+                            </h5>
+                            <div class="d-flex align-items-center gap-2 mb-3 small text-secondary">
+                                <span class="mono-font">@(comp.PartNumber ?? "PART #: N/A")</span>
+                                @if (comp.ReviewCount > 0)
+                                {
+                                    <span>&bull;</span>
+                                    <span class="text-warning"><i class="bi bi-star-fill"></i> @comp.AverageRating.ToString("F1")</span>
+                                }
+                            </div>
+
+                            <!-- Pricing -->
+                            <div class="p-3 bg-dark-subtle rounded-3 mb-3 d-flex justify-content-between align-items-center">
+                                <div>
+                                    <div class="small text-secondary" style="font-size: 0.75rem;">Best Available Price</div>
+                                    <div class="fs-4 fw-bold text-success mono-font">$@currentPrice.ToString("F2")</div>
+                                </div>
+                                <div class="text-end">
+                                    <span class="badge bg-warning-subtle text-warning border border-warning-subtle px-2 py-1 rounded-pill mono-font">
+                                        <i class="bi bi-lightning-charge-fill me-1"></i>@comp.EstimatedWattage W
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Benchmark Metric Box -->
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between align-items-center small mb-1">
+                                    <span class="text-secondary">@comp.BenchmarkLabel</span>
+                                    <span class="fw-bold text-white mono-font">@comp.BenchmarkScore.ToString("N0")</span>
+                                </div>
+                                <div class="progress bg-black bg-opacity-50" style="height: 10px; border-radius: 6px;">
+                                    <div class="progress-bar @(isTopBenchmark ? "bg-warning" : "bg-primary")" 
+                                         role="progressbar" 
+                                         style="width: @Math.Max(5, (int)((double)comp.BenchmarkScore / maxBenchmark * 100))%;" 
+                                         aria-valuenow="@comp.BenchmarkScore" 
+                                         aria-valuemin="0" 
+                                         aria-valuemax="@maxBenchmark">
+                                    </div>
+                                </div>
+                                @if (comp.PerformancePerDollar > 0)
+                                {
+                                    <div class="d-flex justify-content-between align-items-center mt-1 text-secondary" style="font-size: 0.75rem;">
+                                        <span>Value (Score / $):</span>
+                                        <span class="mono-font @(isTopValue ? "text-success fw-bold" : "text-white")">@comp.PerformancePerDollar pts/$</span>
+                                    </div>
+                                }
+                            </div>
+
+                            <!-- Actions -->
+                            <div class="mt-auto pt-2 d-flex flex-column gap-2">
+                                <a asp-controller="Builder" asp-action="Index" class="btn btn-primary btn-sm rounded-pill w-100 shadow-sm btn-primary-gradient">
+                                    <i class="bi bi-plus-circle me-1"></i>Add to Rig Builder
+                                </a>
+                                <a asp-controller="Catalog" asp-action="Details" asp-route-id="@comp.Id" class="btn btn-outline-secondary btn-sm rounded-pill w-100">
+                                    Full Specs & Reviews <i class="bi bi-chevron-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <!-- Slot to add another component if under 4 -->
+            @if (Model.Comparison.Components.Count < 4)
+            {
+                <div class="col-12 col-md-6 col-xl-@(12 / Math.Max(1, Math.Min(4, Model.Comparison.Components.Count + 1)))">
+                    <div class="card bg-dark border-dark-subtle border-dashed rounded-4 h-100 p-4 d-flex flex-column justify-content-center align-items-center text-center shadow-sm" style="border-style: dashed !important; border-width: 2px !important; min-height: 380px;">
+                        <div class="p-3 bg-primary bg-opacity-10 text-primary rounded-circle mb-3">
+                            <i class="bi bi-plus-lg fs-2"></i>
+                        </div>
+                        <h5 class="fw-bold text-white mb-2">Add Another @Model.Comparison.CategoryName</h5>
+                        <p class="text-secondary small mb-3">Compare up to 4 components simultaneously</p>
+                        
+                        <div class="w-100" style="max-width: 280px;">
+                            <select class="form-select form-select-sm bg-dark-subtle border-secondary-subtle" onchange="addSelectedComponentToCompare(this.value)">
+                                <option value="">+ Select part to add</option>
+                                @foreach (var avail in Model.AvailableCategoryComponents.Where(a => !Model.Comparison.Components.Any(c => c.Id == a.Id)))
+                                {
+                                    <option value="@avail.Id">@avail.ModelName ($@avail.BasePrice.ToString("F2"))</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Comprehensive Specification Breakdown Matrix -->
+        <div class="card bg-dark border-dark-subtle rounded-4 shadow-sm mb-4 overflow-hidden">
+            <div class="card-header bg-black bg-opacity-30 border-dark-subtle py-3 px-4 d-flex justify-content-between align-items-center">
+                <h5 class="fw-bold text-white mb-0"><i class="bi bi-cpu-fill text-primary me-2"></i>Detailed Technical Specifications Comparison</h5>
+                <span class="badge bg-secondary-subtle text-secondary-emphasis rounded-pill mono-font">Verified Hardware Specs</span>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-dark table-striped table-hover align-middle mb-0 border-dark-subtle">
+                    <thead class="text-secondary small">
+                        <tr>
+                            <th style="width: 22%;" class="ps-4">Specification Feature</th>
+                            @foreach (var comp in Model.Comparison.Components)
+                            {
+                                <th style="width: @(78 / Model.Comparison.Components.Count)%;">
+                                    <span class="text-white fw-bold d-block text-truncate">@comp.ModelName</span>
+                                    <span class="small text-secondary">@comp.ManufacturerName</span>
+                                </th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Price Row -->
+                        <tr>
+                            <td class="ps-4 fw-semibold text-secondary">Best Market Price</td>
+                            @foreach (var comp in Model.Comparison.Components)
+                            {
+                                var currentPrice = comp.BestRetailerPrice ?? comp.BasePrice;
+                                var isLowest = currentPrice == lowestPrice && Model.Comparison.Components.Count > 1;
+                                <td>
+                                    <span class="fs-5 fw-bold mono-font @(isLowest ? "text-success" : "text-white")">$@currentPrice.ToString("F2")</span>
+                                    @if (isLowest)
+                                    {
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill ms-2 small">Best Price</span>
+                                    }
+                                </td>
+                            }
+                        </tr>
+
+                        <!-- Wattage / TDP Row -->
+                        <tr>
+                            <td class="ps-4 fw-semibold text-secondary">Estimated TDP / Power Draw</td>
+                            @foreach (var comp in Model.Comparison.Components)
+                            {
+                                <td>
+                                    <span class="mono-font text-warning fw-semibold">@comp.EstimatedWattage Watts</span>
+                                </td>
+                            }
+                        </tr>
+
+                        <!-- Socket / Slot Row -->
+                        @if (Model.Comparison.Components.Any(c => !string.IsNullOrEmpty(c.Socket)))
+                        {
+                            <tr>
+                                <td class="ps-4 fw-semibold text-secondary">Socket / Slot Interface</td>
+                                @foreach (var comp in Model.Comparison.Components)
+                                {
+                                    <td>
+                                        <span class="badge bg-dark-subtle border border-secondary-subtle px-2 py-1 text-white mono-font">@(comp.Socket ?? "N/A")</span>
+                                    </td>
+                                }
+                            </tr>
+                        }
+
+                        <!-- Form Factor Row -->
+                        @if (Model.Comparison.Components.Any(c => !string.IsNullOrEmpty(c.FormFactor)))
+                        {
+                            <tr>
+                                <td class="ps-4 fw-semibold text-secondary">Form Factor / Dimensions</td>
+                                @foreach (var comp in Model.Comparison.Components)
+                                {
+                                    <td>
+                                        <span class="text-light">@(comp.FormFactor ?? "N/A")</span>
+                                    </td>
+                                }
+                            </tr>
+                        }
+
+                        <!-- Dynamic Spec Keys -->
+                        @foreach (var specKey in Model.Comparison.SpecKeys)
+                        {
+                            <tr>
+                                <td class="ps-4 fw-semibold text-secondary">@specKey</td>
+                                @foreach (var comp in Model.Comparison.Components)
+                                {
+                                    var hasSpec = comp.Specs.TryGetValue(specKey, out var val);
+                                    <td>
+                                        @if (hasSpec && !string.IsNullOrWhiteSpace(val))
+                                        {
+                                            <span class="text-white fw-medium mono-font">@val</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted fst-italic">-</span>
+                                        }
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Live Multi-Retailer Store Comparison Table -->
+        <div class="card bg-dark border-dark-subtle rounded-4 shadow-sm mb-5 overflow-hidden">
+            <div class="card-header bg-black bg-opacity-30 border-dark-subtle py-3 px-4 d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="fw-bold text-white mb-0"><i class="bi bi-shop text-info me-2"></i>Multi-Store Retailer Price Comparison</h5>
+                    <span class="text-secondary small">Direct store links & verified real-time prices (Amazon, Newegg, Best Buy, Micro Center, B&H Photo)</span>
+                </div>
+                @if (User.IsInRole("Admin") || User.IsInRole("Staff"))
+                {
+                    <form asp-action="SyncScrapedPrices" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="returnUrl" value="@Context.Request.Path@Context.Request.QueryString" />
+                        <button type="submit" class="btn btn-outline-info btn-sm rounded-pill">
+                            <i class="bi bi-arrow-repeat me-1"></i>Sync Scraped Prices
+                        </button>
+                    </form>
+                }
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle mb-0 border-dark-subtle">
+                    <thead class="text-secondary small">
+                        <tr>
+                            <th style="width: 22%;" class="ps-4">Retailer Store</th>
+                            @foreach (var comp in Model.Comparison.Components)
+                            {
+                                <th style="width: @(78 / Model.Comparison.Components.Count)%;">@comp.ModelName</th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            var allRetailers = Model.Comparison.Components
+                                .SelectMany(c => c.RetailerListings.Select(r => r.RetailerName))
+                                .Distinct()
+                                .OrderBy(r => r)
+                                .ToList();
+                        }
+
+                        @foreach (var retailer in allRetailers)
+                        {
+                            <tr>
+                                <td class="ps-4 fw-bold text-white">
+                                    <i class="bi bi-cart-check-fill text-primary me-2"></i>@retailer
+                                </td>
+                                @foreach (var comp in Model.Comparison.Components)
+                                {
+                                    var listing = comp.RetailerListings.FirstOrDefault(r => r.RetailerName.Equals(retailer, StringComparison.OrdinalIgnoreCase));
+                                    <td>
+                                        @if (listing != null)
+                                        {
+                                            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                                                <div>
+                                                    <span class="fw-bold text-success mono-font fs-6">$@listing.CurrentPrice.ToString("F2")</span>
+                                                    @if (listing.IsInStock)
+                                                    {
+                                                        <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill ms-1" style="font-size: 0.65rem;">In Stock</span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill ms-1" style="font-size: 0.65rem;">Out of Stock</span>
+                                                    }
+                                                </div>
+                                                <a href="@listing.ProductUrl" target="_blank" class="btn btn-outline-light btn-sm rounded-pill px-2 py-0" style="font-size: 0.75rem;">
+                                                    Store Link <i class="bi bi-box-arrow-up-right ms-1"></i>
+                                                </a>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-secondary small fst-italic">Unavailable</span>
+                                        }
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        function addSelectedComponentToCompare(id) {
+            if (!id) return;
+            const urlParams = new URLSearchParams(window.location.search);
+            const currentIds = (urlParams.get('ids') || '')
+                .split(',')
+                .filter(x => x && x.trim().length > 0);
+
+            if (!currentIds.includes(id.toString())) {
+                currentIds.push(id.toString());
+            }
+
+            urlParams.set('category', '@Model.ActiveCategorySlug');
+            urlParams.set('ids', currentIds.join(','));
+            window.location.search = urlParams.toString();
+        }
+
+        function removeComponentFromCompare(id) {
+            const urlParams = new URLSearchParams(window.location.search);
+            let currentIds = (urlParams.get('ids') || '')
+                .split(',')
+                .filter(x => x && x.trim().length > 0 && x !== id.toString());
+
+            urlParams.set('category', '@Model.ActiveCategorySlug');
+            urlParams.set('ids', currentIds.join(','));
+            window.location.search = urlParams.toString();
+        }
+    </script>
+}

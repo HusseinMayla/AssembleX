@@ -1,0 +1,426 @@
+[
+  {
+    "categorySlug": "ram",
+    "manufacturer": "Corsair",
+    "modelName": "Corsair Vengeance RGB DDR5 32GB (2x16GB) 6000MHz CL30",
+    "partNumber": "CMH32GX5M2B6000C30",
+    "socket": "DDR5",
+    "formFactor": "DIMM 288-pin",
+    "estimatedWattage": 15,
+    "basePrice": 119.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/61r5a3K3f6L._AC_SL1500_.jpg",
+    "specs": {
+      "Capacity": "32GB (2 x 16GB)",
+      "Speed": "DDR5-6000 MT/s",
+      "Timings": "30-36-36-76",
+      "CasLatency": "CL30",
+      "FirstWordLatency": "10.0 ns",
+      "Voltage": "1.35V",
+      "Profile": "AMD EXPO & Intel XMP 3.0",
+      "HeatSpreader": "Anodized Aluminum Ten-Zone RGB"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0B15DC2HN",
+        "defaultPrice": 119.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16820236828",
+        "defaultPrice": 114.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/61r5a3K3f6L._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0B15DC2HN",
+        "price": 119.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:23.381Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16820236828",
+        "price": 114.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:24.876Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:24.876Z"
+  },
+  {
+    "categorySlug": "ram",
+    "manufacturer": "G.Skill",
+    "modelName": "G.Skill Trident Z5 Neo RGB DDR5 32GB (2x16GB) 6000MHz CL30",
+    "partNumber": "F5-6000J3038F16GX2-TZ5NR",
+    "socket": "DDR5",
+    "formFactor": "DIMM 288-pin",
+    "estimatedWattage": 15,
+    "basePrice": 114.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/61N+f2K2eWL._AC_SL1500_.jpg",
+    "specs": {
+      "Capacity": "32GB (2 x 16GB)",
+      "Speed": "DDR5-6000 MT/s",
+      "Timings": "30-38-38-96",
+      "CasLatency": "CL30",
+      "FirstWordLatency": "10.0 ns",
+      "Voltage": "1.35V",
+      "Profile": "AMD EXPO Optimized",
+      "HeatSpreader": "Matte Black Streamlined RGB"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0BF8FVL1H",
+        "defaultPrice": 114.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16820374427",
+        "defaultPrice": 112.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/61N+f2K2eWL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0BF8FVL1H",
+        "price": 114.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:23.350Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16820374427",
+        "price": 112.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:26.503Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:26.503Z"
+  },
+  {
+    "categorySlug": "ram",
+    "manufacturer": "Corsair",
+    "modelName": "Corsair Dominator Titanium RGB DDR5 64GB (2x32GB) 6000MHz CL30",
+    "partNumber": "CMP64GX5M2B6000C30",
+    "socket": "DDR5",
+    "formFactor": "DIMM 288-pin",
+    "estimatedWattage": 20,
+    "basePrice": 249.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/61uFq7k5GCL._AC_SL1500_.jpg",
+    "specs": {
+      "Capacity": "64GB (2 x 32GB)",
+      "Speed": "DDR5-6000 MT/s",
+      "Timings": "30-36-36-76",
+      "CasLatency": "CL30",
+      "FirstWordLatency": "10.0 ns",
+      "Voltage": "1.40V",
+      "Profile": "Intel XMP 3.0 & AMD EXPO",
+      "HeatSpreader": "Forged Aluminum Interchangeable Top"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0CHPZKV57",
+        "defaultPrice": 249.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16820982054",
+        "defaultPrice": 244.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/61uFq7k5GCL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0CHPZKV57",
+        "price": 249.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:23.352Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16820982054",
+        "price": 244.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:25.054Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:25.054Z"
+  },
+  {
+    "categorySlug": "ram",
+    "manufacturer": "TeamGroup",
+    "modelName": "TeamGroup T-Force Delta RGB DDR5 32GB (2x16GB) 6400MHz CL32",
+    "partNumber": "FF3D532G6400HC32BDC01",
+    "socket": "DDR5",
+    "formFactor": "DIMM 288-pin",
+    "estimatedWattage": 16,
+    "basePrice": 109.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/61sOqFhG9HL._AC_SL1500_.jpg",
+    "specs": {
+      "Capacity": "32GB (2 x 16GB)",
+      "Speed": "DDR5-6400 MT/s",
+      "Timings": "32-39-39-84",
+      "CasLatency": "CL32",
+      "FirstWordLatency": "10.0 ns",
+      "Voltage": "1.40V",
+      "Profile": "Intel XMP 3.0",
+      "HeatSpreader": "Stealth Geometry 120° Ultra-Wide RGB"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0B3HHB3ZP",
+        "defaultPrice": 109.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16820331846",
+        "defaultPrice": 105.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/61sOqFhG9HL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0B3HHB3ZP",
+        "price": 109.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:23.367Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16820331846",
+        "price": 105.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:26.506Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:26.506Z"
+  },
+  {
+    "categorySlug": "ram",
+    "manufacturer": "Kingston",
+    "modelName": "Kingston FURY Beast DDR5 32GB (2x16GB) 5600MHz CL36",
+    "partNumber": "KF556C36BBEK2-32",
+    "socket": "DDR5",
+    "formFactor": "DIMM 288-pin",
+    "estimatedWattage": 14,
+    "basePrice": 99.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/61J6o2wLTTL._AC_SL1500_.jpg",
+    "specs": {
+      "Capacity": "32GB (2 x 16GB)",
+      "Speed": "DDR5-5600 MT/s",
+      "Timings": "36-38-38-80",
+      "CasLatency": "CL36",
+      "FirstWordLatency": "12.8 ns",
+      "Voltage": "1.25V",
+      "Profile": "Intel XMP 3.0 & AMD EXPO",
+      "HeatSpreader": "Low-Profile Black Asymmetric"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B09T94NL5T",
+        "defaultPrice": 99.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16820242686",
+        "defaultPrice": 96.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/61J6o2wLTTL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B09T94NL5T",
+        "price": 99.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:23.367Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16820242686",
+        "price": 96.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:26.508Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:26.508Z"
+  },
+  {
+    "categorySlug": "ram",
+    "manufacturer": "Crucial",
+    "modelName": "Crucial Pro DDR5 32GB (2x16GB) 5600MHz CL46",
+    "partNumber": "CP2K16G56C46U5",
+    "socket": "DDR5",
+    "formFactor": "DIMM 288-pin",
+    "estimatedWattage": 12,
+    "basePrice": 84.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/61fWqE8jYLL._AC_SL1500_.jpg",
+    "specs": {
+      "Capacity": "32GB (2 x 16GB)",
+      "Speed": "DDR5-5600 MT/s",
+      "Timings": "46-45-45-90",
+      "CasLatency": "CL46",
+      "FirstWordLatency": "16.4 ns",
+      "Voltage": "1.1V",
+      "Profile": "JEDEC / Intel XMP 3.0 / AMD EXPO",
+      "HeatSpreader": "Low-Profile Matte Black Aluminum"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0C29R9LNL",
+        "defaultPrice": 84.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16820156323",
+        "defaultPrice": 81.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/61fWqE8jYLL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0C29R9LNL",
+        "price": 84.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:23.381Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16820156323",
+        "price": 81.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:26.510Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:26.510Z"
+  },
+  {
+    "categorySlug": "ram",
+    "manufacturer": "Corsair",
+    "modelName": "Corsair Vengeance LPX DDR4 32GB (2x16GB) 3600MHz CL18",
+    "partNumber": "CMK32GX4M2D3600C18",
+    "socket": "DDR4",
+    "formFactor": "DIMM 288-pin",
+    "estimatedWattage": 10,
+    "basePrice": 64.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/61b7Ue8R5gL._AC_SL1500_.jpg",
+    "specs": {
+      "Capacity": "32GB (2 x 16GB)",
+      "Speed": "DDR4-3600 MT/s",
+      "Timings": "18-22-22-42",
+      "CasLatency": "CL18",
+      "FirstWordLatency": "10.0 ns",
+      "Voltage": "1.35V",
+      "Profile": "Intel XMP 2.0",
+      "HeatSpreader": "Pure Aluminum Low-Profile"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B07ZPLM1R1",
+        "defaultPrice": 64.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16820236596",
+        "defaultPrice": 62.99
+      }
+    ],
+    "scrapedImageUrl": "https://c1.neweggimages.com/ProductImage/20-236-596-S02.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B07ZPLM1R1",
+        "price": 64.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:23.403Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16820236596",
+        "price": 139.99,
+        "inStock": true,
+        "imageUrl": "https://c1.neweggimages.com/ProductImage/20-236-596-S02.jpg",
+        "scrapedAtUtc": "2026-08-15T17:00:24.817Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:24.817Z"
+  },
+  {
+    "categorySlug": "ram",
+    "manufacturer": "G.Skill",
+    "modelName": "G.Skill Ripjaws V DDR4 16GB (2x8GB) 3200MHz CL16",
+    "partNumber": "F4-3200C16D-16GVKB",
+    "socket": "DDR4",
+    "formFactor": "DIMM 288-pin",
+    "estimatedWattage": 8,
+    "basePrice": 38.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/61hH1T2O5ML._AC_SL1500_.jpg",
+    "specs": {
+      "Capacity": "16GB (2 x 8GB)",
+      "Speed": "DDR4-3200 MT/s",
+      "Timings": "16-18-18-38",
+      "CasLatency": "CL16",
+      "FirstWordLatency": "10.0 ns",
+      "Voltage": "1.35V",
+      "Profile": "Intel XMP 2.0",
+      "HeatSpreader": "Classic Black Fin"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B015FXXBW0",
+        "defaultPrice": 38.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16820231941",
+        "defaultPrice": 36.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/61hH1T2O5ML._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B015FXXBW0",
+        "price": 38.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:26.512Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16820231941",
+        "price": 36.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:26.514Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:26.514Z"
+  }
+]

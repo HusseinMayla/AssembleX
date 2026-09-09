@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 320" width="100%" height="100%">
+  <defs>
+    <linearGradient id="gpuShroudDual" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#24272f" />
+      <stop offset="50%" stop-color="#14171d" />
+      <stop offset="100%" stop-color="#0a0c10" />
+    </linearGradient>
+    <linearGradient id="metalDual" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#475569" />
+      <stop offset="50%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+    <linearGradient id="fanHubDual" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0369a1" />
+    </linearGradient>
+    <linearGradient id="goldPinsDual" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+    <filter id="glowDual" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#0a0c10" rx="16" />
+  <circle cx="250" cy="160" r="120" fill="#38bdf8" opacity="0.06" filter="url(#glowDual)" />
+
+  <!-- Main Dual-Slot Body -->
+  <rect x="70" y="55" width="360" height="200" rx="14" fill="url(#gpuShroudDual)" stroke="#334155" stroke-width="2" />
+  
+  <!-- Subtle Chamfer Accents -->
+  <path d="M 85 65 L 120 65 L 95 245 L 75 245 Z" fill="url(#metalDual)" opacity="0.2" />
+  <path d="M 415 65 L 380 65 L 405 245 L 425 245 Z" fill="url(#metalDual)" opacity="0.2" />
+
+  <!-- GEFORCE RTX Logo -->
+  <rect x="175" y="70" width="150" height="18" rx="4" fill="#090d16" stroke="#38bdf8" stroke-width="1.2" />
+  <text x="250" y="83" font-family="'Inter', sans-serif" font-size="9" font-weight="800" fill="#38bdf8" text-anchor="middle" letter-spacing="2">GEFORCE RTX™</text>
+
+  <!-- Fan 1 (Left Large) -->
+  <g transform="translate(170, 165)">
+    <circle cx="0" cy="0" r="54" fill="#0b0e14" stroke="#38bdf8" stroke-width="1.5" filter="url(#glowDual)" opacity="0.25" />
+    <circle cx="0" cy="0" r="54" fill="#0b0e14" stroke="#38bdf8" stroke-width="1.5" />
+    <circle cx="0" cy="0" r="50" fill="#111827" />
+    <path d="M 0 0 C 12 -30 40 -35 48 -18 C 24 -6 12 -6 0 0 Z" fill="#1e293b" />
+    <path d="M 0 0 C 30 12 35 40 18 48 C 6 24 6 12 0 0 Z" fill="#1e293b" />
+    <path d="M 0 0 C -12 30 -40 35 -48 18 C -24 6 -12 6 0 0 Z" fill="#1e293b" />
+    <path d="M 0 0 C -30 -12 -35 -40 -18 -48 C -6 -24 -6 -12 0 0 Z" fill="#1e293b" />
+    <path d="M 0 0 C 24 -18 42 6 30 24 C 18 12 12 6 0 0 Z" fill="#1e293b" />
+    <path d="M 0 0 C -24 18 -42 -6 -30 -24 C -18 -12 -12 -6 0 0 Z" fill="#1e293b" />
+    <circle cx="0" cy="0" r="18" fill="url(#fanHubDual)" stroke="#38bdf8" stroke-width="1.5" />
+    <circle cx="0" cy="0" r="7" fill="#0f172a" />
+  </g>
+
+  <!-- Fan 2 (Right Large) -->
+  <g transform="translate(330, 165)">
+    <circle cx="0" cy="0" r="54" fill="#0b0e14" stroke="#38bdf8" stroke-width="1.5" filter="url(#glowDual)" opacity="0.25" />
+    <circle cx="0" cy="0" r="54" fill="#0b0e14" stroke="#38bdf8" stroke-width="1.5" />
+    <circle cx="0" cy="0" r="50" fill="#111827" />
+    <path d="M 0 0 C 12 -30 40 -35 48 -18 C 24 -6 12 -6 0 0 Z" fill="#1e293b" />
+    <path d="M 0 0 C 30 12 35 40 18 48 C 6 24 6 12 0 0 Z" fill="#1e293b" />
+    <path d="M 0 0 C -12 30 -40 35 -48 18 C -24 6 -12 6 0 0 Z" fill="#1e293b" />
+    <path d="M 0 0 C -30 -12 -35 -40 -18 -48 C -6 -24 -6 -12 0 0 Z" fill="#1e293b" />
+    <path d="M 0 0 C 24 -18 42 6 30 24 C 18 12 12 6 0 0 Z" fill="#1e293b" />
+    <path d="M 0 0 C -24 18 -42 -6 -30 -24 C -18 -12 -12 -6 0 0 Z" fill="#1e293b" />
+    <circle cx="0" cy="0" r="18" fill="url(#fanHubDual)" stroke="#38bdf8" stroke-width="1.5" />
+    <circle cx="0" cy="0" r="7" fill="#0f172a" />
+  </g>
+
+  <!-- PCIe Connector Gold Fingers -->
+  <rect x="110" y="255" width="200" height="12" rx="2" fill="#047857" stroke="#065f46" stroke-width="1" />
+  <rect x="115" y="258" width="70" height="9" fill="url(#goldPinsDual)" />
+  <rect x="195" y="258" width="110" height="9" fill="url(#goldPinsDual)" />
+
+  <!-- Rear Bracket -->
+  <path d="M 70 65 L 55 70 L 55 240 L 70 245 Z" fill="#64748b" stroke="#475569" stroke-width="1.5" />
+  <rect x="58" y="95" width="8" height="18" rx="2" fill="#0f172a" />
+  <rect x="58" y="130" width="8" height="18" rx="2" fill="#0f172a" />
+  <rect x="58" y="165" width="8" height="18" rx="2" fill="#0f172a" />
+</svg>

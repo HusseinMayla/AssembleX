@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 320" width="100%" height="100%">
+  <defs>
+    <linearGradient id="ssdBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="nandChip" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#030712" />
+    </linearGradient>
+    <linearGradient id="copperStrip" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d97706" />
+      <stop offset="50%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+    <filter id="m2Glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#0a0c10" rx="16" />
+  <circle cx="250" cy="160" r="110" fill="#f59e0b" opacity="0.06" filter="url(#m2Glow)" />
+
+  <!-- M.2 2280 PCB Board -->
+  <rect x="70" y="105" width="360" height="110" rx="6" fill="url(#ssdBody)" stroke="#334155" stroke-width="2" />
+
+  <!-- M.2 Mounting Half-Circle Notch (Left End) -->
+  <circle cx="70" cy="160" r="10" fill="#0a0c10" stroke="#334155" stroke-width="2" />
+
+  <!-- Controller Chip with Copper Heatspreader Strip -->
+  <rect x="130" y="125" width="55" height="70" rx="4" fill="url(#nandChip)" stroke="#475569" stroke-width="1.5" />
+  <rect x="135" y="130" width="45" height="12" rx="2" fill="url(#copperStrip)" />
+  <text x="157" y="165" font-family="'JetBrains Mono', monospace" font-size="7" font-weight="700" fill="#94a3b8" text-anchor="middle">PCIe 4.0</text>
+  <text x="157" y="175" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="600" fill="#64748b" text-anchor="middle">NVMe 2.0</text>
+
+  <!-- DRAM Cache Chip -->
+  <rect x="200" y="135" width="28" height="50" rx="3" fill="url(#nandChip)" stroke="#334155" stroke-width="1" />
+  <text x="214" y="163" font-family="'JetBrains Mono', monospace" font-size="6" font-weight="700" fill="#64748b" text-anchor="middle">DRAM</text>
+
+  <!-- NAND Flash Package 1 -->
+  <rect x="245" y="120" width="65" height="80" rx="4" fill="url(#nandChip)" stroke="#475569" stroke-width="1.5" />
+  <text x="277" y="155" font-family="'Inter', sans-serif" font-size="9" font-weight="800" fill="#e2e8f0" text-anchor="middle" letter-spacing="1">3D TLC</text>
+  <text x="277" y="170" font-family="'JetBrains Mono', monospace" font-size="7" font-weight="600" fill="#f59e0b" text-anchor="middle">7450 MB/s</text>
+
+  <!-- NAND Flash Package 2 -->
+  <rect x="325" y="120" width="65" height="80" rx="4" fill="url(#nandChip)" stroke="#475569" stroke-width="1.5" />
+  <text x="357" y="155" font-family="'Inter', sans-serif" font-size="9" font-weight="800" fill="#e2e8f0" text-anchor="middle" letter-spacing="1">NAND</text>
+  <text x="357" y="170" font-family="'JetBrains Mono', monospace" font-size="7" font-weight="600" fill="#38bdf8" text-anchor="middle">V-NAND</text>
+
+  <!-- M-Key Gold Pin Connector (Right End) -->
+  <rect x="420" y="105" width="16" height="110" fill="#064e3b" stroke="#047857" stroke-width="1" />
+  <rect x="424" y="110" width="10" height="35" fill="#fbbf24" />
+  <!-- Key Notch Gap -->
+  <rect x="419" y="147" width="16" height="12" fill="#0a0c10" />
+  <rect x="424" y="161" width="10" height="49" fill="#fbbf24" />
+</svg>

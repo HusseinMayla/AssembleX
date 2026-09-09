@@ -1,0 +1,799 @@
+[
+  {
+    "categorySlug": "gpu",
+    "manufacturer": "NVIDIA",
+    "modelName": "NVIDIA GeForce RTX 4090 24GB Founders Edition",
+    "partNumber": "900-1G136-2530-000",
+    "socket": "PCIe 4.0 x16",
+    "formFactor": "3.5-Slot Triple Fan (304mm)",
+    "estimatedWattage": 450,
+    "basePrice": 1699.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/71Y8a7Q1XyL._AC_SL1500_.jpg",
+    "specs": {
+      "VRAM": "24GB GDDR6X",
+      "CUDACores": 16384,
+      "MemoryBus": "384-bit",
+      "BaseClock": "2235 MHz",
+      "BoostClock": "2520 MHz",
+      "Bandwidth": "1008 GB/s",
+      "TimeSpyScore": 36500,
+      "DLSS": "DLSS 3.5 Frame Gen",
+      "RayTracing": "3rd Gen RT Cores",
+      "PowerConnectors": "1x 16-pin 12VHPWR"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0BG956TL3",
+        "defaultPrice": 1699.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16814132087",
+        "defaultPrice": 1689.99
+      },
+      {
+        "name": "Best Buy",
+        "url": "https://www.bestbuy.com/site/searchpage.jsp?st=NVIDIA+GeForce+RTX+4090+24GB",
+        "defaultPrice": 1699.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/71Y8a7Q1XyL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0BG956TL3",
+        "price": 1699.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:20.700Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16814132087",
+        "price": 1689.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:21.947Z"
+      },
+      {
+        "storeName": "Best Buy",
+        "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=NVIDIA+GeForce+RTX+4090+24GB",
+        "price": 1699.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:20.653Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:21.947Z"
+  },
+  {
+    "categorySlug": "gpu",
+    "manufacturer": "ASUS",
+    "modelName": "ASUS ROG Strix GeForce RTX 4090 OC Edition 24GB",
+    "partNumber": "ROG-STRIX-RTX4090-O24G-GAMING",
+    "socket": "PCIe 4.0 x16",
+    "formFactor": "3.5-Slot Triple Fan (357mm)",
+    "estimatedWattage": 450,
+    "basePrice": 1999.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/81xUu3vV5SL._AC_SL1500_.jpg",
+    "specs": {
+      "VRAM": "24GB GDDR6X",
+      "CUDACores": 16384,
+      "MemoryBus": "384-bit",
+      "BaseClock": "2235 MHz",
+      "BoostClock": "2640 MHz (OC)",
+      "Bandwidth": "1008 GB/s",
+      "TimeSpyScore": 37800,
+      "DLSS": "DLSS 3.5 Frame Gen",
+      "RayTracing": "3rd Gen RT Cores",
+      "PowerConnectors": "1x 16-pin 12VHPWR"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0BHD7615B",
+        "defaultPrice": 1999.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16814126593",
+        "defaultPrice": 1979.99
+      }
+    ],
+    "scrapedImageUrl": "https://c1.neweggimages.com/ProductImage/14-126-593-V01.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0BHD7615B",
+        "price": 1999.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:20.657Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16814126593",
+        "price": 339.99,
+        "inStock": true,
+        "imageUrl": "https://c1.neweggimages.com/ProductImage/14-126-593-V01.jpg",
+        "scrapedAtUtc": "2026-08-15T17:00:21.743Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:21.743Z"
+  },
+  {
+    "categorySlug": "gpu",
+    "manufacturer": "NVIDIA",
+    "modelName": "NVIDIA GeForce RTX 4080 SUPER 16GB",
+    "partNumber": "RTX4080S-16G-FE",
+    "socket": "PCIe 4.0 x16",
+    "formFactor": "3-Slot Triple Fan (304mm)",
+    "estimatedWattage": 320,
+    "basePrice": 999.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/71Uq+uB6BVL._AC_SL1500_.jpg",
+    "specs": {
+      "VRAM": "16GB GDDR6X",
+      "CUDACores": 10240,
+      "MemoryBus": "256-bit",
+      "BaseClock": "2295 MHz",
+      "BoostClock": "2550 MHz",
+      "Bandwidth": "736 GB/s",
+      "TimeSpyScore": 28500,
+      "DLSS": "DLSS 3.5 Frame Gen",
+      "RayTracing": "3rd Gen RT Cores",
+      "PowerConnectors": "1x 16-pin 12VHPWR"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0CSG6Z9X2",
+        "defaultPrice": 999.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16814132095",
+        "defaultPrice": 989.99
+      },
+      {
+        "name": "Best Buy",
+        "url": "https://www.bestbuy.com/site/searchpage.jsp?st=NVIDIA+GeForce+RTX+4080+SUPER+16GB",
+        "defaultPrice": 999.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/71Uq+uB6BVL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0CSG6Z9X2",
+        "price": 999.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:20.726Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16814132095",
+        "price": 989.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:21.369Z"
+      },
+      {
+        "storeName": "Best Buy",
+        "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=NVIDIA+GeForce+RTX+4080+SUPER+16GB",
+        "price": 999.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:20.692Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:21.369Z"
+  },
+  {
+    "categorySlug": "gpu",
+    "manufacturer": "MSI",
+    "modelName": "MSI Gaming X Slim GeForce RTX 4080 SUPER 16GB",
+    "partNumber": "G4080S-16GXS",
+    "socket": "PCIe 4.0 x16",
+    "formFactor": "2.5-Slot TRI FROZR 3 (322mm)",
+    "estimatedWattage": 320,
+    "basePrice": 1049.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/71zV1S9PzNL._AC_SL1500_.jpg",
+    "specs": {
+      "VRAM": "16GB GDDR6X",
+      "CUDACores": 10240,
+      "MemoryBus": "256-bit",
+      "BaseClock": "2295 MHz",
+      "BoostClock": "2610 MHz",
+      "Bandwidth": "736 GB/s",
+      "TimeSpyScore": 29100,
+      "DLSS": "DLSS 3.5 Frame Gen",
+      "RayTracing": "3rd Gen RT Cores",
+      "PowerConnectors": "1x 16-pin 12VHPWR"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0CSG85Z1R",
+        "defaultPrice": 1049.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16814137887",
+        "defaultPrice": 1039.99
+      }
+    ],
+    "scrapedImageUrl": "https://c1.neweggimages.com/ProductImage/14-137-887-02.png",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0CSG85Z1R",
+        "price": 1049.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:20.691Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16814137887",
+        "price": 1039.99,
+        "inStock": false,
+        "imageUrl": "https://c1.neweggimages.com/ProductImage/14-137-887-02.png",
+        "scrapedAtUtc": "2026-08-15T17:00:22.046Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:22.046Z"
+  },
+  {
+    "categorySlug": "gpu",
+    "manufacturer": "Gigabyte",
+    "modelName": "Gigabyte GeForce RTX 4070 Ti SUPER Gaming OC 16GB",
+    "partNumber": "GV-N407TSGAMING OC-16GD",
+    "socket": "PCIe 4.0 x16",
+    "formFactor": "2.5-Slot WINDFORCE (300mm)",
+    "estimatedWattage": 285,
+    "basePrice": 799.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/71-oVj6F4BL._AC_SL1500_.jpg",
+    "specs": {
+      "VRAM": "16GB GDDR6X",
+      "CUDACores": 8448,
+      "MemoryBus": "256-bit",
+      "BaseClock": "2340 MHz",
+      "BoostClock": "2655 MHz",
+      "Bandwidth": "672 GB/s",
+      "TimeSpyScore": 24600,
+      "DLSS": "DLSS 3.5 Frame Gen",
+      "RayTracing": "3rd Gen RT Cores",
+      "PowerConnectors": "1x 16-pin 12VHPWR"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0CSJYBG6J",
+        "defaultPrice": 799.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16814932675",
+        "defaultPrice": 789.99
+      }
+    ],
+    "scrapedImageUrl": "https://c1.neweggimages.com/ProductImage/14-932-675-11.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0CSJYBG6J",
+        "price": 799.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:20.633Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16814932675",
+        "price": 239.99,
+        "inStock": true,
+        "imageUrl": "https://c1.neweggimages.com/ProductImage/14-932-675-11.jpg",
+        "scrapedAtUtc": "2026-08-15T17:00:22.540Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:22.540Z"
+  },
+  {
+    "categorySlug": "gpu",
+    "manufacturer": "ASUS",
+    "modelName": "ASUS Dual GeForce RTX 4070 SUPER OC 12GB",
+    "partNumber": "DUAL-RTX4070S-O12G",
+    "socket": "PCIe 4.0 x16",
+    "formFactor": "Dual-Slot Dual Fan (267mm)",
+    "estimatedWattage": 220,
+    "basePrice": 599.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/81xU9E6P3wL._AC_SL1500_.jpg",
+    "specs": {
+      "VRAM": "12GB GDDR6X",
+      "CUDACores": 7168,
+      "MemoryBus": "192-bit",
+      "BaseClock": "1980 MHz",
+      "BoostClock": "2550 MHz",
+      "Bandwidth": "504 GB/s",
+      "TimeSpyScore": 21100,
+      "DLSS": "DLSS 3.5 Frame Gen",
+      "RayTracing": "3rd Gen RT Cores",
+      "PowerConnectors": "1x 16-pin 12VHPWR"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0CQRX9ZKY",
+        "defaultPrice": 599.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16814126686",
+        "defaultPrice": 589.99
+      }
+    ],
+    "scrapedImageUrl": "https://c1.neweggimages.com/ProductImage/14-126-686-13.png",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0CQRX9ZKY",
+        "price": 599.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:21.379Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16814126686",
+        "price": 239.99,
+        "inStock": true,
+        "imageUrl": "https://c1.neweggimages.com/ProductImage/14-126-686-13.png",
+        "scrapedAtUtc": "2026-08-15T17:00:22.203Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:22.203Z"
+  },
+  {
+    "categorySlug": "gpu",
+    "manufacturer": "MSI",
+    "modelName": "MSI Ventus 2X GeForce RTX 4060 Ti 16GB",
+    "partNumber": "RTX4060TI-V2X-16G",
+    "socket": "PCIe 4.0 x8",
+    "formFactor": "Dual-Slot Dual Fan (199mm)",
+    "estimatedWattage": 165,
+    "basePrice": 449.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/71h6l7hN5TL._AC_SL1500_.jpg",
+    "specs": {
+      "VRAM": "16GB GDDR6",
+      "CUDACores": 4352,
+      "MemoryBus": "128-bit",
+      "BaseClock": "2310 MHz",
+      "BoostClock": "2565 MHz",
+      "Bandwidth": "288 GB/s",
+      "TimeSpyScore": 13800,
+      "DLSS": "DLSS 3.5 Frame Gen",
+      "RayTracing": "3rd Gen RT Cores",
+      "PowerConnectors": "1x 8-pin"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0CC9L5577",
+        "defaultPrice": 449.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16814137817",
+        "defaultPrice": 439.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/71h6l7hN5TL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0CC9L5577",
+        "price": 449.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:20.735Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16814137817",
+        "price": 439.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:22.984Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:22.984Z"
+  },
+  {
+    "categorySlug": "gpu",
+    "manufacturer": "Zotac",
+    "modelName": "Zotac Gaming GeForce RTX 4060 8GB Twin Edge",
+    "partNumber": "ZT-D40600E-10M",
+    "socket": "PCIe 4.0 x8",
+    "formFactor": "Compact Dual-Slot (222mm)",
+    "estimatedWattage": 115,
+    "basePrice": 299.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/71uV9G2s3iL._AC_SL1500_.jpg",
+    "specs": {
+      "VRAM": "8GB GDDR6",
+      "CUDACores": 3072,
+      "MemoryBus": "128-bit",
+      "BaseClock": "1830 MHz",
+      "BoostClock": "2460 MHz",
+      "Bandwidth": "272 GB/s",
+      "TimeSpyScore": 10600,
+      "DLSS": "DLSS 3.5 Frame Gen",
+      "RayTracing": "3rd Gen RT Cores",
+      "PowerConnectors": "1x 8-pin"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0C7J2VTY3",
+        "defaultPrice": 299.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16814500557",
+        "defaultPrice": 294.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/71uV9G2s3iL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0C7J2VTY3",
+        "price": 299.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:20.753Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16814500557",
+        "price": 294.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:22.985Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:22.985Z"
+  },
+  {
+    "categorySlug": "gpu",
+    "manufacturer": "Sapphire",
+    "modelName": "Sapphire NITRO+ AMD Radeon RX 7900 XTX 24GB",
+    "partNumber": "11322-01-20G",
+    "socket": "PCIe 4.0 x16",
+    "formFactor": "3.5-Slot Tri-X Triple Fan (320mm)",
+    "estimatedWattage": 355,
+    "basePrice": 979.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/81oD2Vf8KDL._AC_SL1500_.jpg",
+    "specs": {
+      "VRAM": "24GB GDDR6",
+      "StreamProcessors": 6144,
+      "MemoryBus": "384-bit",
+      "BaseClock": "1855 MHz",
+      "BoostClock": "2680 MHz",
+      "Bandwidth": "960 GB/s",
+      "TimeSpyScore": 31200,
+      "FSR": "AMD FSR 3.1",
+      "RayTracing": "2nd Gen Ray Accelerators",
+      "PowerConnectors": "3x 8-pin"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0BNLSW23M",
+        "defaultPrice": 979.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16814202428",
+        "defaultPrice": 969.99
+      }
+    ],
+    "scrapedImageUrl": "https://c1.neweggimages.com/ProductImage/14-202-428-V02.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0BNLSW23M",
+        "price": 979.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:20.742Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16814202428",
+        "price": 399.99,
+        "inStock": true,
+        "imageUrl": "https://c1.neweggimages.com/ProductImage/14-202-428-V02.jpg",
+        "scrapedAtUtc": "2026-08-15T17:00:22.289Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:22.289Z"
+  },
+  {
+    "categorySlug": "gpu",
+    "manufacturer": "PowerColor",
+    "modelName": "PowerColor Hellhound AMD Radeon RX 7900 XT 20GB",
+    "partNumber": "RX7900XT-20G-L/OC",
+    "socket": "PCIe 4.0 x16",
+    "formFactor": "3-Slot Triple Fan (320mm)",
+    "estimatedWattage": 315,
+    "basePrice": 699.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/81U6Yf8j8GL._AC_SL1500_.jpg",
+    "specs": {
+      "VRAM": "20GB GDDR6",
+      "StreamProcessors": 5376,
+      "MemoryBus": "320-bit",
+      "BaseClock": "1500 MHz",
+      "BoostClock": "2395 MHz",
+      "Bandwidth": "800 GB/s",
+      "TimeSpyScore": 26100,
+      "FSR": "AMD FSR 3.1",
+      "RayTracing": "2nd Gen Ray Accelerators",
+      "PowerConnectors": "2x 8-pin"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0BNV91V2Z",
+        "defaultPrice": 699.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16814131808",
+        "defaultPrice": 689.99
+      }
+    ],
+    "scrapedImageUrl": "https://c1.neweggimages.com/ProductImage/14-131-808-01.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0BNV91V2Z",
+        "price": 699.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:21.660Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16814131808",
+        "price": 169.99,
+        "inStock": true,
+        "imageUrl": "https://c1.neweggimages.com/ProductImage/14-131-808-01.jpg",
+        "scrapedAtUtc": "2026-08-15T17:00:22.243Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:22.243Z"
+  },
+  {
+    "categorySlug": "gpu",
+    "manufacturer": "ASRock",
+    "modelName": "ASRock Steel Legend AMD Radeon RX 7900 GRE 16GB",
+    "partNumber": "RX7900GRE-SL-16GO",
+    "socket": "PCIe 4.0 x16",
+    "formFactor": "2.8-Slot Triple Fan (304mm)",
+    "estimatedWattage": 260,
+    "basePrice": 549.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/81n2P4H1vOL._AC_SL1500_.jpg",
+    "specs": {
+      "VRAM": "16GB GDDR6",
+      "StreamProcessors": 5120,
+      "MemoryBus": "256-bit",
+      "BaseClock": "1880 MHz",
+      "BoostClock": "2333 MHz",
+      "Bandwidth": "576 GB/s",
+      "TimeSpyScore": 22400,
+      "FSR": "AMD FSR 3.1",
+      "RayTracing": "2nd Gen Ray Accelerators",
+      "PowerConnectors": "2x 8-pin"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0CVZ6ZFYH",
+        "defaultPrice": 549.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16814930119",
+        "defaultPrice": 539.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/81n2P4H1vOL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0CVZ6ZFYH",
+        "price": 549.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:21.692Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16814930119",
+        "price": 539.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:22.043Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:22.043Z"
+  },
+  {
+    "categorySlug": "gpu",
+    "manufacturer": "XFX",
+    "modelName": "XFX Speedster QICK 319 AMD Radeon RX 7800 XT 16GB",
+    "partNumber": "RX-78TQICKF9",
+    "socket": "PCIe 4.0 x16",
+    "formFactor": "2.5-Slot Triple Fan (335mm)",
+    "estimatedWattage": 263,
+    "basePrice": 489.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/71a7C4P0TCL._AC_SL1500_.jpg",
+    "specs": {
+      "VRAM": "16GB GDDR6",
+      "StreamProcessors": 3840,
+      "MemoryBus": "256-bit",
+      "BaseClock": "1805 MHz",
+      "BoostClock": "2430 MHz",
+      "Bandwidth": "624 GB/s",
+      "TimeSpyScore": 19800,
+      "FSR": "AMD FSR 3.1",
+      "RayTracing": "2nd Gen Ray Accelerators",
+      "PowerConnectors": "2x 8-pin"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0CGM92TWK",
+        "defaultPrice": 489.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16814150882",
+        "defaultPrice": 479.99
+      }
+    ],
+    "scrapedImageUrl": "https://c1.neweggimages.com/ProductImage/14-150-882-06.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0CGM92TWK",
+        "price": 489.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:20.960Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16814150882",
+        "price": 479.99,
+        "inStock": false,
+        "imageUrl": "https://c1.neweggimages.com/ProductImage/14-150-882-06.jpg",
+        "scrapedAtUtc": "2026-08-15T17:00:22.724Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:22.724Z"
+  },
+  {
+    "categorySlug": "gpu",
+    "manufacturer": "Sapphire",
+    "modelName": "Sapphire Pulse AMD Radeon RX 7700 XT 12GB",
+    "partNumber": "11335-04-20G",
+    "socket": "PCIe 4.0 x16",
+    "formFactor": "2.5-Slot Dual Fan (280mm)",
+    "estimatedWattage": 245,
+    "basePrice": 399.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/71r6c+5uUBL._AC_SL1500_.jpg",
+    "specs": {
+      "VRAM": "12GB GDDR6",
+      "StreamProcessors": 3456,
+      "MemoryBus": "192-bit",
+      "BaseClock": "1700 MHz",
+      "BoostClock": "2544 MHz",
+      "Bandwidth": "432 GB/s",
+      "TimeSpyScore": 16900,
+      "FSR": "AMD FSR 3.1",
+      "RayTracing": "2nd Gen Ray Accelerators",
+      "PowerConnectors": "2x 8-pin"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0CGRMN96K",
+        "defaultPrice": 399.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16814202432",
+        "defaultPrice": 389.99
+      }
+    ],
+    "scrapedImageUrl": "https://c1.neweggimages.com/ProductImage/14-202-432-18.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0CGRMN96K",
+        "price": 399.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:21.873Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16814202432",
+        "price": 399.99,
+        "inStock": true,
+        "imageUrl": "https://c1.neweggimages.com/ProductImage/14-202-432-18.jpg",
+        "scrapedAtUtc": "2026-08-15T17:00:22.442Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:22.442Z"
+  },
+  {
+    "categorySlug": "gpu",
+    "manufacturer": "Sparkle",
+    "modelName": "Sparkle Intel Arc A770 Titan OC Edition 16GB",
+    "partNumber": "SA770T-16GOC",
+    "socket": "PCIe 4.0 x16",
+    "formFactor": "2.5-Slot Triple Fan (305mm)",
+    "estimatedWattage": 225,
+    "basePrice": 289.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/61K5Q0l26kL._AC_SL1500_.jpg",
+    "specs": {
+      "VRAM": "16GB GDDR6",
+      "XeCores": 32,
+      "Shaders": 4096,
+      "MemoryBus": "256-bit",
+      "BaseClock": "2100 MHz",
+      "BoostClock": "2300 MHz",
+      "Bandwidth": "560 GB/s",
+      "TimeSpyScore": 13200,
+      "XeSS": "Intel XeSS AI Upscaling",
+      "RayTracing": "32 Ray Tracing Units",
+      "PowerConnectors": "2x 8-pin"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0CL7V42R2",
+        "defaultPrice": 289.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16814993006",
+        "defaultPrice": 279.99
+      }
+    ],
+    "scrapedImageUrl": "https://c1.neweggimages.com/ProductImage/14-993-006-01.png",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0CL7V42R2",
+        "price": 289.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:21.032Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16814993006",
+        "price": 279.99,
+        "inStock": false,
+        "imageUrl": "https://c1.neweggimages.com/ProductImage/14-993-006-01.png",
+        "scrapedAtUtc": "2026-08-15T17:00:22.216Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:22.216Z"
+  }
+]

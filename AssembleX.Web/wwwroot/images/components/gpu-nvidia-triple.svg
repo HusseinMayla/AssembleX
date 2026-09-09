@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 320" width="100%" height="100%">
+  <defs>
+    <linearGradient id="gpuShroud" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a2d34" />
+      <stop offset="50%" stop-color="#181a1f" />
+      <stop offset="100%" stop-color="#0f1115" />
+    </linearGradient>
+    <linearGradient id="metalAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#64748b" />
+      <stop offset="50%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+    <linearGradient id="fanHub" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+    <linearGradient id="goldPins" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background Glow Canvas -->
+  <rect width="100%" height="100%" fill="#0a0c10" rx="16" />
+  <circle cx="250" cy="160" r="130" fill="#0284c7" opacity="0.08" filter="url(#glow)" />
+
+  <!-- Main Card Body / Backplate -->
+  <rect x="50" y="55" width="400" height="200" rx="14" fill="url(#gpuShroud)" stroke="#334155" stroke-width="2" />
+  
+  <!-- Metallic Diagonal Accent Ribs -->
+  <path d="M 70 65 L 110 65 L 85 245 L 65 245 Z" fill="url(#metalAccent)" opacity="0.25" />
+  <path d="M 410 65 L 430 65 L 405 245 L 385 245 Z" fill="url(#metalAccent)" opacity="0.25" />
+  <rect x="75" y="70" width="350" height="8" rx="4" fill="#1e293b" />
+
+  <!-- GEFORCE RTX Lightbar -->
+  <rect x="180" y="70" width="140" height="18" rx="4" fill="#090d16" stroke="#38bdf8" stroke-width="1.5" />
+  <text x="250" y="83" font-family="'Inter', sans-serif" font-size="9" font-weight="800" fill="#38bdf8" text-anchor="middle" letter-spacing="2">GEFORCE RTX™</text>
+
+  <!-- Fan 1 (Left) -->
+  <g transform="translate(125, 160)">
+    <circle cx="0" cy="0" r="46" fill="#0b0e14" stroke="#334155" stroke-width="2" />
+    <circle cx="0" cy="0" r="43" fill="#111827" />
+    <!-- Fan Blades -->
+    <path d="M 0 0 C 10 -25 35 -30 40 -15 C 20 -5 10 -5 0 0 Z" fill="#1e293b" />
+    <path d="M 0 0 C 25 10 30 35 15 40 C 5 20 5 10 0 0 Z" fill="#1e293b" />
+    <path d="M 0 0 C -10 25 -35 30 -40 15 C -20 5 -10 5 0 0 Z" fill="#1e293b" />
+    <path d="M 0 0 C -25 -10 -30 -35 -15 -40 C -5 -20 -5 -10 0 0 Z" fill="#1e293b" />
+    <path d="M 0 0 C 20 -15 35 5 25 20 C 15 10 10 5 0 0 Z" fill="#1e293b" />
+    <path d="M 0 0 C -20 15 -35 -5 -25 -20 C -15 -10 -10 -5 0 0 Z" fill="#1e293b" />
+    <circle cx="0" cy="0" r="16" fill="url(#fanHub)" stroke="#0284c7" stroke-width="1.5" />
+    <circle cx="0" cy="0" r="6" fill="#0f172a" />
+  </g>
+
+  <!-- Fan 2 (Center) -->
+  <g transform="translate(250, 160)">
+    <circle cx="0" cy="0" r="46" fill="#0b0e14" stroke="#38bdf8" stroke-width="1.5" filter="url(#glow)" opacity="0.3" />
+    <circle cx="0" cy="0" r="46" fill="#0b0e14" stroke="#38bdf8" stroke-width="1.5" />
+    <circle cx="0" cy="0" r="43" fill="#111827" />
+    <!-- Fan Blades -->
+    <path d="M 0 0 C 10 -25 35 -30 40 -15 C 20 -5 10 -5 0 0 Z" fill="#1e293b" />
+    <path d="M 0 0 C 25 10 30 35 15 40 C 5 20 5 10 0 0 Z" fill="#1e293b" />
+    <path d="M 0 0 C -10 25 -35 30 -40 15 C -20 5 -10 5 0 0 Z" fill="#1e293b" />
+    <path d="M 0 0 C -25 -10 -30 -35 -15 -40 C -5 -20 -5 -10 0 0 Z" fill="#1e293b" />
+    <path d="M 0 0 C 20 -15 35 5 25 20 C 15 10 10 5 0 0 Z" fill="#1e293b" />
+    <path d="M 0 0 C -20 15 -35 -5 -25 -20 C -15 -10 -10 -5 0 0 Z" fill="#1e293b" />
+    <circle cx="0" cy="0" r="16" fill="url(#fanHub)" stroke="#38bdf8" stroke-width="1.5" />
+    <circle cx="0" cy="0" r="6" fill="#0f172a" />
+  </g>
+
+  <!-- Fan 3 (Right) -->
+  <g transform="translate(375, 160)">
+    <circle cx="0" cy="0" r="46" fill="#0b0e14" stroke="#334155" stroke-width="2" />
+    <circle cx="0" cy="0" r="43" fill="#111827" />
+    <!-- Fan Blades -->
+    <path d="M 0 0 C 10 -25 35 -30 40 -15 C 20 -5 10 -5 0 0 Z" fill="#1e293b" />
+    <path d="M 0 0 C 25 10 30 35 15 40 C 5 20 5 10 0 0 Z" fill="#1e293b" />
+    <path d="M 0 0 C -10 25 -35 30 -40 15 C -20 5 -10 5 0 0 Z" fill="#1e293b" />
+    <path d="M 0 0 C -25 -10 -30 -35 -15 -40 C -5 -20 -5 -10 0 0 Z" fill="#1e293b" />
+    <path d="M 0 0 C 20 -15 35 5 25 20 C 15 10 10 5 0 0 Z" fill="#1e293b" />
+    <path d="M 0 0 C -20 15 -35 -5 -25 -20 C -15 -10 -10 -5 0 0 Z" fill="#1e293b" />
+    <circle cx="0" cy="0" r="16" fill="url(#fanHub)" stroke="#0284c7" stroke-width="1.5" />
+    <circle cx="0" cy="0" r="6" fill="#0f172a" />
+  </g>
+
+  <!-- PCIe Connector Gold Fingers -->
+  <rect x="90" y="255" width="220" height="12" rx="2" fill="#047857" stroke="#065f46" stroke-width="1" />
+  <rect x="95" y="258" width="80" height="9" fill="url(#goldPins)" />
+  <rect x="185" y="258" width="120" height="9" fill="url(#goldPins)" />
+
+  <!-- Rear Bracket (I/O Shield) -->
+  <path d="M 50 65 L 35 70 L 35 240 L 50 245 Z" fill="#64748b" stroke="#475569" stroke-width="1.5" />
+  <rect x="38" y="90" width="8" height="16" rx="2" fill="#0f172a" />
+  <rect x="38" y="120" width="8" height="16" rx="2" fill="#0f172a" />
+  <rect x="38" y="150" width="8" height="16" rx="2" fill="#0f172a" />
+  <rect x="38" y="180" width="8" height="22" rx="2" fill="#0f172a" />
+
+  <!-- Power 12VHPWR Header -->
+  <rect x="380" y="47" width="34" height="10" rx="2" fill="#0f172a" stroke="#475569" stroke-width="1" />
+</svg>

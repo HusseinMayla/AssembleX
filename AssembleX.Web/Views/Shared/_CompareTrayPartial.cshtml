@@ -1,0 +1,28 @@
+<!-- Floating Persistent Comparison Tray -->
+<div id="compareTray" class="position-fixed bottom-0 start-50 translate-middle-x mb-4 shadow-lg rounded-4 p-3 bg-dark border border-primary-subtle text-white d-none" style="z-index: 1080; min-width: 320px; max-width: 95vw; background: rgba(15, 23, 42, 0.95) !important; backdrop-filter: blur(16px); box-shadow: 0 12px 36px rgba(0,0,0,0.6), 0 0 0 1px rgba(59, 130, 246, 0.3) !important;">
+    <div class="d-flex align-items-center justify-content-between gap-3 flex-wrap">
+        <div class="d-flex align-items-center gap-2">
+            <div class="p-2 bg-primary bg-opacity-20 text-primary rounded-3">
+                <i class="bi bi-arrow-left-right fs-5"></i>
+            </div>
+            <div>
+                <span class="fw-bold d-block text-white">Compare Hardware</span>
+                <span class="small text-secondary" id="compareTrayCount">0 of 4 parts selected</span>
+            </div>
+        </div>
+
+        <!-- Selected Part Thumbnails / Chips -->
+        <div class="d-flex align-items-center gap-2 flex-wrap" id="compareTrayChips">
+            <!-- Rendered dynamically by site.js -->
+        </div>
+
+        <div class="d-flex align-items-center gap-2 ms-auto">
+            <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3" id="clearCompareTrayBtn">
+                <i class="bi bi-x-lg me-1"></i>Clear
+            </button>
+            <button type="button" class="btn btn-primary btn-sm rounded-pill px-4 btn-primary-gradient fw-semibold shadow-sm" id="launchCompareBtn">
+                <i class="bi bi-columns-gap me-1"></i>Compare Specs Now
+            </button>
+        </div>
+    </div>
+</div>

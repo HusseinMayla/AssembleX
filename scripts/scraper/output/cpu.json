@@ -1,0 +1,625 @@
+[
+  {
+    "categorySlug": "cpu",
+    "manufacturer": "AMD",
+    "modelName": "AMD Ryzen 7 7800X3D",
+    "partNumber": "100-100000910WOF",
+    "socket": "AM5",
+    "formFactor": "Desktop",
+    "estimatedWattage": 120,
+    "basePrice": 399,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/61M3bC8hWmL._AC_SL1500_.jpg",
+    "specs": {
+      "Cores": 8,
+      "Threads": 16,
+      "BaseClock": "4.2 GHz",
+      "BoostClock": "5.0 GHz",
+      "L3Cache": "96MB 3D V-Cache",
+      "PassMarkScore": 34350,
+      "Architecture": "Zen 4",
+      "ProcessNode": "5nm",
+      "IntegratedGraphics": "Radeon Graphics",
+      "TDP": "120W"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0BTZB7F88",
+        "defaultPrice": 399
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16819113793",
+        "defaultPrice": 389.99
+      },
+      {
+        "name": "Best Buy",
+        "url": "https://www.bestbuy.com/site/searchpage.jsp?st=AMD+Ryzen+7+7800X3D",
+        "defaultPrice": 399
+      },
+      {
+        "name": "Micro Center",
+        "url": "https://www.microcenter.com/search/search_results.aspx?Ntt=AMD+Ryzen+7+7800X3D",
+        "defaultPrice": 379.99
+      },
+      {
+        "name": "B&H Photo",
+        "url": "https://www.bhphotovideo.com/c/search?Ntt=AMD+Ryzen+7+7800X3D",
+        "defaultPrice": 399
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/61M3bC8hWmL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0BTZB7F88",
+        "price": 399,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:17.019Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16819113793",
+        "price": 389.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:19.436Z"
+      },
+      {
+        "storeName": "Best Buy",
+        "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=AMD+Ryzen+7+7800X3D",
+        "price": 399,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:18.853Z"
+      },
+      {
+        "storeName": "Micro Center",
+        "productUrl": "https://www.microcenter.com/search/search_results.aspx?Ntt=AMD+Ryzen+7+7800X3D",
+        "price": 379.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:19.438Z"
+      },
+      {
+        "storeName": "B&H Photo",
+        "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=AMD+Ryzen+7+7800X3D",
+        "price": 399,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:18.531Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:19.438Z"
+  },
+  {
+    "categorySlug": "cpu",
+    "manufacturer": "AMD",
+    "modelName": "AMD Ryzen 9 7950X3D",
+    "partNumber": "100-100000908WOF",
+    "socket": "AM5",
+    "formFactor": "Desktop",
+    "estimatedWattage": 120,
+    "basePrice": 599,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/61k1qPskTqL._AC_SL1500_.jpg",
+    "specs": {
+      "Cores": 16,
+      "Threads": 32,
+      "BaseClock": "4.2 GHz",
+      "BoostClock": "5.7 GHz",
+      "L3Cache": "128MB 3D V-Cache",
+      "PassMarkScore": 62500,
+      "Architecture": "Zen 4",
+      "ProcessNode": "5nm",
+      "IntegratedGraphics": "Radeon Graphics",
+      "TDP": "120W"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0BTRH9MNS",
+        "defaultPrice": 599
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16819113791",
+        "defaultPrice": 589.99
+      },
+      {
+        "name": "Best Buy",
+        "url": "https://www.bestbuy.com/site/searchpage.jsp?st=AMD+Ryzen+9+7950X3D",
+        "defaultPrice": 599
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/61k1qPskTqL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0BTRH9MNS",
+        "price": 599,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:17.680Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16819113791",
+        "price": 589.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:19.444Z"
+      },
+      {
+        "storeName": "Best Buy",
+        "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=AMD+Ryzen+9+7950X3D",
+        "price": 599,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:17.657Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:19.444Z"
+  },
+  {
+    "categorySlug": "cpu",
+    "manufacturer": "AMD",
+    "modelName": "AMD Ryzen 9 7900X",
+    "partNumber": "100-100000589WOF",
+    "socket": "AM5",
+    "formFactor": "Desktop",
+    "estimatedWattage": 170,
+    "basePrice": 389.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/61mQ2oF94jL._AC_SL1500_.jpg",
+    "specs": {
+      "Cores": 12,
+      "Threads": 24,
+      "BaseClock": "4.7 GHz",
+      "BoostClock": "5.6 GHz",
+      "L3Cache": "64MB",
+      "PassMarkScore": 51800,
+      "Architecture": "Zen 4",
+      "ProcessNode": "5nm",
+      "IntegratedGraphics": "Radeon Graphics",
+      "TDP": "170W"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0BBJ59WJ4",
+        "defaultPrice": 389.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16819113769",
+        "defaultPrice": 379.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/61mQ2oF94jL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0BBJ59WJ4",
+        "price": 389.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:17.683Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16819113769",
+        "price": 379.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:19.446Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:19.446Z"
+  },
+  {
+    "categorySlug": "cpu",
+    "manufacturer": "AMD",
+    "modelName": "AMD Ryzen 7 7700X",
+    "partNumber": "100-100000591WOF",
+    "socket": "AM5",
+    "formFactor": "Desktop",
+    "estimatedWattage": 105,
+    "basePrice": 289.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/616L+D19nUL._AC_SL1500_.jpg",
+    "specs": {
+      "Cores": 8,
+      "Threads": 16,
+      "BaseClock": "4.5 GHz",
+      "BoostClock": "5.4 GHz",
+      "L3Cache": "32MB",
+      "PassMarkScore": 36200,
+      "Architecture": "Zen 4",
+      "ProcessNode": "5nm",
+      "IntegratedGraphics": "Radeon Graphics",
+      "TDP": "105W"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0BBHHT8LY",
+        "defaultPrice": 289.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16819113768",
+        "defaultPrice": 279.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/616L+D19nUL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0BBHHT8LY",
+        "price": 289.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:17.682Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16819113768",
+        "price": 279.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:19.447Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:19.447Z"
+  },
+  {
+    "categorySlug": "cpu",
+    "manufacturer": "AMD",
+    "modelName": "AMD Ryzen 5 7600X",
+    "partNumber": "100-100000593WOF",
+    "socket": "AM5",
+    "formFactor": "Desktop",
+    "estimatedWattage": 105,
+    "basePrice": 199.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/61i8t+eQcEL._AC_SL1500_.jpg",
+    "specs": {
+      "Cores": 6,
+      "Threads": 12,
+      "BaseClock": "4.7 GHz",
+      "BoostClock": "5.3 GHz",
+      "L3Cache": "32MB",
+      "PassMarkScore": 28500,
+      "Architecture": "Zen 4",
+      "ProcessNode": "5nm",
+      "IntegratedGraphics": "Radeon Graphics",
+      "TDP": "105W"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0BBJDS62N",
+        "defaultPrice": 199.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16819113770",
+        "defaultPrice": 194.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/61i8t+eQcEL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0BBJDS62N",
+        "price": 199.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:19.451Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16819113770",
+        "price": 194.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:19.452Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:19.452Z"
+  },
+  {
+    "categorySlug": "cpu",
+    "manufacturer": "AMD",
+    "modelName": "AMD Ryzen 7 5700X3D",
+    "partNumber": "100-100001503WOF",
+    "socket": "AM4",
+    "formFactor": "Desktop",
+    "estimatedWattage": 105,
+    "basePrice": 209.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/61y8B3Gq4NL._AC_SL1500_.jpg",
+    "specs": {
+      "Cores": 8,
+      "Threads": 16,
+      "BaseClock": "3.0 GHz",
+      "BoostClock": "4.1 GHz",
+      "L3Cache": "96MB 3D V-Cache",
+      "PassMarkScore": 26800,
+      "Architecture": "Zen 3",
+      "ProcessNode": "7nm",
+      "IntegratedGraphics": "None",
+      "TDP": "105W"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0CQ4H4H7X",
+        "defaultPrice": 209.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16819113812",
+        "defaultPrice": 199.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/61y8B3Gq4NL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0CQ4H4H7X",
+        "price": 209.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:18.911Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16819113812",
+        "price": 199.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:19.454Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:19.454Z"
+  },
+  {
+    "categorySlug": "cpu",
+    "manufacturer": "Intel",
+    "modelName": "Intel Core i9-14900K",
+    "partNumber": "BX8071514900K",
+    "socket": "LGA1700",
+    "formFactor": "Desktop",
+    "estimatedWattage": 253,
+    "basePrice": 549.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/61Zf1fWfN-L._AC_SL1500_.jpg",
+    "specs": {
+      "Cores": 24,
+      "PCores": 8,
+      "ECores": 16,
+      "Threads": 32,
+      "BaseClock": "3.2 GHz",
+      "BoostClock": "6.0 GHz",
+      "SmartCache": "36MB",
+      "PassMarkScore": 60800,
+      "Architecture": "Raptor Lake Refresh",
+      "ProcessNode": "Intel 7 (10nm)",
+      "IntegratedGraphics": "Intel UHD 770",
+      "MaxTurboPower": "253W"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0CGJDKFZ1",
+        "defaultPrice": 549.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16819118462",
+        "defaultPrice": 539.99
+      },
+      {
+        "name": "Best Buy",
+        "url": "https://www.bestbuy.com/site/searchpage.jsp?st=Intel+Core+i9-14900K",
+        "defaultPrice": 549.99
+      }
+    ],
+    "scrapedImageUrl": "https://c1.neweggimages.com/ProductImage/19-118-462-03.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0CGJDKFZ1",
+        "price": 549.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:17.699Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16819118462",
+        "price": 139.99,
+        "inStock": true,
+        "imageUrl": "https://c1.neweggimages.com/ProductImage/19-118-462-03.jpg",
+        "scrapedAtUtc": "2026-08-15T17:00:19.135Z"
+      },
+      {
+        "storeName": "Best Buy",
+        "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=Intel+Core+i9-14900K",
+        "price": 549.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:17.658Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:19.135Z"
+  },
+  {
+    "categorySlug": "cpu",
+    "manufacturer": "Intel",
+    "modelName": "Intel Core i7-14700K",
+    "partNumber": "BX8071514700K",
+    "socket": "LGA1700",
+    "formFactor": "Desktop",
+    "estimatedWattage": 253,
+    "basePrice": 389.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/61c8aH4vYEL._AC_SL1500_.jpg",
+    "specs": {
+      "Cores": 20,
+      "PCores": 8,
+      "ECores": 12,
+      "Threads": 28,
+      "BaseClock": "3.4 GHz",
+      "BoostClock": "5.6 GHz",
+      "SmartCache": "33MB",
+      "PassMarkScore": 53200,
+      "Architecture": "Raptor Lake Refresh",
+      "ProcessNode": "Intel 7 (10nm)",
+      "IntegratedGraphics": "Intel UHD 770",
+      "MaxTurboPower": "253W"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0CGJ41C9R",
+        "defaultPrice": 389.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16819118463",
+        "defaultPrice": 379.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/61c8aH4vYEL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0CGJ41C9R",
+        "price": 389.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:17.841Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16819118463",
+        "price": 379.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:19.468Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:19.468Z"
+  },
+  {
+    "categorySlug": "cpu",
+    "manufacturer": "Intel",
+    "modelName": "Intel Core i5-14600K",
+    "partNumber": "BX8071514600K",
+    "socket": "LGA1700",
+    "formFactor": "Desktop",
+    "estimatedWattage": 181,
+    "basePrice": 299.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/61A8cE+X+cL._AC_SL1500_.jpg",
+    "specs": {
+      "Cores": 14,
+      "PCores": 6,
+      "ECores": 8,
+      "Threads": 20,
+      "BaseClock": "3.5 GHz",
+      "BoostClock": "5.3 GHz",
+      "SmartCache": "24MB",
+      "PassMarkScore": 39500,
+      "Architecture": "Raptor Lake Refresh",
+      "ProcessNode": "Intel 7 (10nm)",
+      "IntegratedGraphics": "Intel UHD 770",
+      "MaxTurboPower": "181W"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0CGJ41W57",
+        "defaultPrice": 299.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16819118464",
+        "defaultPrice": 289.99
+      }
+    ],
+    "scrapedImageUrl": "https://c1.neweggimages.com/ProductImage/19-118-464-03.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0CGJ41W57",
+        "price": 299.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:17.903Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16819118464",
+        "price": 259.99,
+        "inStock": true,
+        "imageUrl": "https://c1.neweggimages.com/ProductImage/19-118-464-03.jpg",
+        "scrapedAtUtc": "2026-08-15T17:00:19.333Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:19.334Z"
+  },
+  {
+    "categorySlug": "cpu",
+    "manufacturer": "Intel",
+    "modelName": "Intel Core i5-13400F",
+    "partNumber": "BX8071513400F",
+    "socket": "LGA1700",
+    "formFactor": "Desktop",
+    "estimatedWattage": 65,
+    "basePrice": 159.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/51w9hE9gC9L._AC_SL1200_.jpg",
+    "specs": {
+      "Cores": 10,
+      "PCores": 6,
+      "ECores": 4,
+      "Threads": 16,
+      "BaseClock": "2.5 GHz",
+      "BoostClock": "4.6 GHz",
+      "SmartCache": "20MB",
+      "PassMarkScore": 25400,
+      "Architecture": "Raptor Lake",
+      "ProcessNode": "Intel 7 (10nm)",
+      "IntegratedGraphics": "None",
+      "MaxTurboPower": "148W"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0BN61PY5W",
+        "defaultPrice": 159.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16819118430",
+        "defaultPrice": 149.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/51w9hE9gC9L._AC_SL1200_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0BN61PY5W",
+        "price": 159.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:17.905Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16819118430",
+        "price": 149.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:19.470Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:19.470Z"
+  }
+]

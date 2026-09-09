@@ -1,0 +1,310 @@
+@model AssembleX.Core.DTOs.ComponentDetailsDto
+@{
+    ViewData["Title"] = $"{Model.ModelName} Specifications & Store Listings";
+    var similarComps = ViewBag.SimilarComponents as List<AssembleX.Core.DTOs.ComponentSummaryDto> ?? new List<AssembleX.Core.DTOs.ComponentSummaryDto>();
+}
+
+<div class="container my-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index" class="text-secondary text-decoration-none">Home</a></li>
+            <li class="breadcrumb-item"><a asp-controller="Catalog" asp-action="Index" class="text-secondary text-decoration-none">Catalog</a></li>
+            <li class="breadcrumb-item"><a asp-controller="Catalog" asp-action="Index" asp-route-CategorySlug="@Model.CategorySlug" class="text-secondary text-decoration-none">@Model.CategoryName</a></li>
+            <li class="breadcrumb-item active text-white" aria-current="page">@Model.ModelName</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4 mb-5">
+        <!-- Component Image & Key Badges -->
+        <div class="col-lg-5">
+            <div class="card bg-dark border-dark-subtle p-4 rounded-4 shadow-sm text-center">
+                <div class="bg-black bg-opacity-40 p-4 rounded-3 mb-3 d-flex align-items-center justify-content-center" style="height: 320px;">
+                    <img src="@Model.ImageUrl" alt="@Model.ModelName" class="img-fluid max-h-100 object-fit-contain rounded" onerror="this.onerror=null; this.src='@Model.BackupSvgUrl';" style="max-height: 280px;" />
+                </div>
+                <div class="d-flex justify-content-center flex-wrap gap-2">
+                    <span class="badge bg-primary px-3 py-2 rounded-pill"><i class="bi bi-tag-fill me-1"></i>@Model.CategoryName</span>
+                    <span class="badge bg-secondary px-3 py-2 rounded-pill"><i class="bi bi-building me-1"></i>@Model.ManufacturerName</span>
+                    <span class="badge bg-warning-subtle text-warning border border-warning-subtle px-3 py-2 rounded-pill mono-font"><i class="bi bi-lightning-charge-fill me-1"></i>@Model.EstimatedWattage W</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Specifications & Actions -->
+        <div class="col-lg-7">
+            <div class="card bg-dark border-dark-subtle p-4 rounded-4 shadow-sm h-100 d-flex flex-column justify-content-between">
+                <div>
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <span class="small text-secondary mono-font">PART #: @(Model.PartNumber ?? "N/A")</span>
+                        <div class="text-warning small">
+                            <i class="bi bi-star-fill"></i> <strong>@Model.AverageRating.ToString("F1")</strong> (@Model.ReviewCount reviews)
+                        </div>
+                    </div>
+
+                    <h1 class="h3 fw-bold text-white mb-3">@Model.ModelName</h1>
+
+                    <div class="p-3 bg-dark-subtle rounded-3 mb-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+                        <div>
+                            <span class="small text-secondary d-block">Best Available Price</span>
+                            @if ((Model.BestRetailerPrice ?? Model.BasePrice) > 0)
+                            {
+                                <span class="fs-3 fw-bold text-success mono-font">$@((Model.BestRetailerPrice ?? Model.BasePrice).ToString("F2"))</span>
+                                @if (Model.BestRetailerPrice.HasValue && Model.BestRetailerPrice < Model.BasePrice)
+                                {
+                                    <span class="small text-muted text-decoration-line-through ms-2 mono-font">$@Model.BasePrice.ToString("F2")</span>
+                                }
+                            }
+                            else
+                            {
+                                <span class="fs-5 text-secondary fst-italic"><i class="bi bi-clock-history me-1"></i>Live Price on Retailer</span>
+                            }
+                        </div>
+                        <div class="d-flex gap-2">
+                            <a asp-action="Compare" asp-route-category="@Model.CategorySlug" asp-route-ids="@Model.Id" class="btn btn-outline-info rounded-pill px-3 shadow-sm">
+                                <i class="bi bi-arrow-left-right me-1"></i>Compare Part
+                            </a>
+                            <a asp-controller="Builder" asp-action="Index" class="btn btn-primary rounded-pill px-4 shadow-sm btn-primary-gradient">
+                                <i class="bi bi-plus-circle me-1"></i>Add to Rig Builder
+                            </a>
+                        </div>
+                    </div>
+
+                    <h5 class="fw-bold text-white mb-3"><i class="bi bi-cpu me-2 text-primary"></i>Technical Specifications</h5>
+                    <div class="table-responsive">
+                        <table class="table table-dark table-striped table-bordered border-dark-subtle small mb-0">
+                            <tbody>
+                                <tr>
+                                    <th style="width: 35%;">Category</th>
+                                    <td>@Model.CategoryName</td>
+                                </tr>
+                                <tr>
+                                    <th>Manufacturer</th>
+                                    <td>@Model.ManufacturerName</td>
+                                </tr>
+                                <tr>
+                                    <th>Estimated TDP / Power Draw</th>
+                                    <td class="mono-font text-warning">@Model.EstimatedWattage Watts</td>
+                                </tr>
+                                @if (!string.IsNullOrEmpty(Model.Socket))
+                                {
+                                    <tr>
+                                        <th>Socket / Slot Interface</th>
+                                        <td class="mono-font">@Model.Socket</td>
+                                    </tr>
+                                }
+                                @if (!string.IsNullOrEmpty(Model.FormFactor))
+                                {
+                                    <tr>
+                                        <th>Form Factor / Dimensions</th>
+                                        <td>@Model.FormFactor</td>
+                                    </tr>
+                                }
+                                @foreach (var spec in Model.ParsedSpecifications)
+                                {
+                                    <tr>
+                                        <th>@spec.Key</th>
+                                        <td class="mono-font text-white">@spec.Value</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Multi-Retailer Listings Comparison Table -->
+    <div class="card bg-dark border-dark-subtle p-4 rounded-4 shadow-sm mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h4 class="fw-bold text-white mb-1"><i class="bi bi-shop me-2 text-info"></i>Multi-Store Retailer Price Comparison</h4>
+                <p class="text-secondary small mb-0">Direct vendor store availability and real-time pricing</p>
+            </div>
+            <span class="badge bg-secondary-subtle text-secondary-emphasis rounded-pill mono-font">Live Retailer Links</span>
+        </div>
+
+        @if (!Model.RetailerListings.Any())
+        {
+            <p class="text-secondary">No retailer listings currently available for this component.</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle border-dark-subtle mb-0">
+                    <thead>
+                        <tr class="text-secondary small">
+                            <th>Retail Store</th>
+                            <th>Stock Status</th>
+                            <th>Current Price</th>
+                            <th>Last Checked</th>
+                            <th class="text-end">Store Link</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var store in Model.RetailerListings)
+                        {
+                            <tr>
+                                <td class="fw-bold text-white">
+                                    <i class="bi bi-cart-check me-2 text-primary"></i>@store.RetailerName
+                                </td>
+                                <td>
+                                    @if (store.IsInStock)
+                                    {
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-1"><i class="bi bi-check-circle me-1"></i>In Stock</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-2 py-1"><i class="bi bi-x-circle me-1"></i>Out of Stock</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (store.CurrentPrice > 0)
+                                    {
+                                        <span class="fs-5 fw-bold text-success mono-font">$@store.CurrentPrice.ToString("F2")</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="small text-secondary fst-italic">See on Store</span>
+                                    }
+                                </td>
+                                <td class="small text-secondary">
+                                    @store.LastCheckedUtc.ToString("MMM dd, yyyy")
+                                </td>
+                                <td class="text-end">
+                                    <a href="@store.ProductUrl" target="_blank" class="btn btn-outline-light btn-sm rounded-pill px-3">
+                                        View on @store.RetailerName <i class="bi bi-box-arrow-up-right ms-1"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+
+    <!-- Similar Components / Alternatives -->
+    @if (similarComps.Any())
+    {
+        <div class="card bg-dark border-dark-subtle p-4 rounded-4 shadow-sm mb-5">
+            <h4 class="fw-bold text-white mb-3"><i class="bi bi-diagram-2 text-primary me-2"></i>Similar & Alternative @Model.CategoryName Parts</h4>
+            <div class="row g-3">
+                @foreach (var sim in similarComps)
+                {
+                    <div class="col-md-6 col-xl-3">
+                        <div class="card bg-dark-subtle border-dark-subtle rounded-3 p-3 h-100 d-flex flex-column justify-content-between">
+                            <div class="d-flex align-items-center gap-3 mb-2">
+                                <img src="@sim.ImageUrl" class="rounded object-fit-contain bg-black bg-opacity-30 p-1" style="width: 50px; height: 50px;" onerror="this.onerror=null; this.src='@sim.BackupSvgUrl';" />
+                                <div>
+                                    <a asp-action="Details" asp-route-id="@sim.Id" class="fw-bold text-white text-decoration-none hover-primary small d-block text-truncate" style="max-width: 170px;">
+                                        @sim.ModelName
+                                    </a>
+                                    <span class="small text-secondary">@sim.ManufacturerName</span>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center pt-2 border-top border-dark-subtle">
+                                <span class="fw-bold text-success mono-font">$@((sim.BestRetailerPrice ?? sim.BasePrice).ToString("F2"))</span>
+                                <a asp-action="Compare" asp-route-category="@Model.CategorySlug" asp-route-ids="@Model.Id,@sim.Id" class="btn btn-outline-info btn-sm rounded-pill px-2 py-0" style="font-size: 0.75rem;">
+                                    Compare vs This
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+    <!-- Customer Reviews & Rating Submission -->
+    <div class="card bg-dark border-dark-subtle p-4 rounded-4 shadow-sm">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h4 class="fw-bold text-white mb-1"><i class="bi bi-chat-quote-fill me-2 text-warning"></i>Customer Reviews & Ratings</h4>
+                <p class="text-secondary small mb-0">Verified builder feedback and performance ratings</p>
+            </div>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <button type="button" class="btn btn-warning btn-sm rounded-pill fw-semibold shadow-sm px-3" data-bs-toggle="modal" data-bs-target="#reviewModal">
+                    <i class="bi bi-pencil-square me-1"></i>Write a Review
+                </button>
+            }
+            else
+            {
+                <a asp-area="" asp-controller="Account" asp-action="Login" class="btn btn-outline-warning btn-sm rounded-pill px-3">
+                    Sign In to Review
+                </a>
+            }
+        </div>
+
+        @if (!Model.Reviews.Any())
+        {
+            <div class="text-center py-4">
+                <i class="bi bi-stars text-secondary fs-1 mb-2"></i>
+                <p class="text-secondary mb-0">No reviews yet. Be the first to share your experience with this part!</p>
+            </div>
+        }
+        else
+        {
+            <div class="row g-3">
+                @foreach (var rev in Model.Reviews)
+                {
+                    <div class="col-md-6">
+                        <div class="p-3 bg-dark-subtle rounded-3 border border-dark-subtle h-100">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="fw-semibold text-white"><i class="bi bi-person-circle me-1 text-primary"></i>@rev.UserName</span>
+                                <div class="text-warning small">
+                                    @for (int i = 1; i <= 5; i++)
+                                    {
+                                        <i class="bi @(i <= rev.Rating ? "bi-star-fill" : "bi-star")"></i>
+                                    }
+                                </div>
+                            </div>
+                            <p class="text-secondary small mb-2">@rev.Comment</p>
+                            <span class="small text-muted" style="font-size: 0.75rem;">@rev.CreatedAtUtc.ToString("MMMM dd, yyyy")</span>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Review Modal -->
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <div class="modal fade" id="reviewModal" tabindex="-1" aria-labelledby="reviewModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content bg-dark border-dark-subtle text-white">
+                <form asp-action="AddReview" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="ComponentId" value="@Model.Id" />
+                    <div class="modal-header border-dark-subtle">
+                        <h5 class="modal-title" id="reviewModalLabel">Review @Model.ModelName</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">Rating (1 to 5 Stars)</label>
+                            <select name="Rating" class="form-select bg-dark-subtle border-secondary-subtle" required>
+                                <option value="5">⭐⭐⭐⭐⭐ (5 - Exceptional)</option>
+                                <option value="4">⭐⭐⭐⭐ (4 - Great Performance)</option>
+                                <option value="3">⭐⭐⭐ (3 - Average)</option>
+                                <option value="2">⭐⭐ (2 - Below Expectations)</option>
+                                <option value="1">⭐ (1 - Poor)</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Your Review / Comments</label>
+                            <textarea name="Comment" class="form-control bg-dark-subtle border-secondary-subtle" rows="4" placeholder="Share thermals, overclocking headroom, build ease, or gaming benchmarks..." required></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-dark-subtle">
+                        <button type="button" class="btn btn-secondary btn-sm rounded-pill" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary btn-sm rounded-pill">Submit Review</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+}

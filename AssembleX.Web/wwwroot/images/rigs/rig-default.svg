@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGradDefault" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#090d16" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="bluePurpleGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <filter id="defGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="7" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <rect width="100%" height="100%" fill="url(#bgGradDefault)" rx="14"/>
+
+  <!-- Tech Grid Background -->
+  <g stroke="rgba(99, 102, 241, 0.07)" stroke-width="1">
+    <line x1="0" y1="70" x2="400" y2="70"/>
+    <line x1="0" y1="140" x2="400" y2="140"/>
+    <line x1="0" y1="210" x2="400" y2="210"/>
+    <line x1="100" y1="0" x2="100" y2="280"/>
+    <line x1="200" y1="0" x2="200" y2="280"/>
+    <line x1="300" y1="0" x2="300" y2="280"/>
+  </g>
+
+  <circle cx="200" cy="135" r="90" fill="#6366f1" opacity="0.2" filter="url(#defGlow)"/>
+
+  <!-- Feet -->
+  <rect x="120" y="236" width="24" height="6" rx="2" fill="#0f172a" stroke="#6366f1" stroke-width="0.8"/>
+  <rect x="256" y="236" width="24" height="6" rx="2" fill="#0f172a" stroke="#6366f1" stroke-width="0.8"/>
+
+  <!-- Case Frame -->
+  <rect x="110" y="34" width="180" height="204" rx="8" fill="#111827" stroke="#374151" stroke-width="1.6"/>
+
+  <!-- Front Bezel -->
+  <rect x="115" y="44" width="45" height="186" rx="4" fill="#030712" stroke="#1f2937" stroke-width="1"/>
+  <circle cx="137" cy="85" r="16" fill="none" stroke="#38bdf8" stroke-width="1.8" filter="url(#defGlow)"/>
+  <circle cx="137" cy="145" r="16" fill="none" stroke="#818cf8" stroke-width="1.8" filter="url(#defGlow)"/>
+
+  <!-- Glass Side Panel -->
+  <rect x="166" y="44" width="118" height="186" rx="4" fill="#0b0f19" opacity="0.85" stroke="#374151" stroke-width="1"/>
+
+  <!-- Cooler & Components -->
+  <circle cx="198" cy="90" r="15" fill="#1f2937" stroke="#818cf8" stroke-width="1.5" filter="url(#defGlow)"/>
+  <rect x="226" y="72" width="4" height="34" rx="1" fill="#38bdf8" filter="url(#defGlow)"/>
+  <rect x="233" y="72" width="4" height="34" rx="1" fill="#818cf8" filter="url(#defGlow)"/>
+
+  <!-- GPU -->
+  <rect x="172" y="132" width="105" height="26" rx="3" fill="#1f2937" stroke="#818cf8" stroke-width="1.2"/>
+  <circle cx="192" cy="145" r="7" fill="#111827" stroke="#38bdf8" stroke-width="1"/>
+  <circle cx="225" cy="145" r="7" fill="#111827" stroke="#818cf8" stroke-width="1"/>
+  <circle cx="258" cy="145" r="7" fill="#111827" stroke="#c084fc" stroke-width="1"/>
+
+  <!-- PSU Basement -->
+  <rect x="166" y="186" width="118" height="44" fill="#030712" stroke="#1f2937" stroke-width="1"/>
+  <text x="225" y="212" font-family="'Inter', system-ui, sans-serif" font-size="8.5" font-weight="700" fill="#818cf8" text-anchor="middle" letter-spacing="1.5">ASSEMBLEX RIG</text>
+</svg>

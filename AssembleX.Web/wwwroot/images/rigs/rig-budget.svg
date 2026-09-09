@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGradBudget" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1329" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#030712" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="caseMatte" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#243042"/>
+      <stop offset="50%" stop-color="#182232"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="blueGlowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <rect width="100%" height="100%" fill="url(#bgGradBudget)" rx="14"/>
+  
+  <!-- Subtle Grid Backing -->
+  <g stroke="rgba(56, 189, 248, 0.05)" stroke-width="1">
+    <line x1="0" y1="70" x2="400" y2="70"/>
+    <line x1="0" y1="140" x2="400" y2="140"/>
+    <line x1="0" y1="210" x2="400" y2="210"/>
+    <line x1="100" y1="0" x2="100" y2="280"/>
+    <line x1="200" y1="0" x2="200" y2="280"/>
+    <line x1="300" y1="0" x2="300" y2="280"/>
+  </g>
+
+  <!-- Ambient light behind chassis -->
+  <circle cx="200" cy="140" r="90" fill="#0284c7" opacity="0.12" filter="url(#softGlow)"/>
+
+  <!-- PC Case Body (Stealth Budget Mini-Tower) -->
+  <!-- Feet -->
+  <rect x="135" y="235" width="22" height="7" rx="2" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <rect x="243" y="235" width="22" height="7" rx="2" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+
+  <!-- Outer Shell -->
+  <rect x="125" y="38" width="150" height="200" rx="8" fill="url(#caseMatte)" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Front Bezel Strip -->
+  <rect x="125" y="38" width="38" height="200" rx="6" fill="#0b1120" stroke="#1e293b" stroke-width="1"/>
+  <!-- Front I/O Buttons & USB -->
+  <circle cx="144" cy="50" r="2.5" fill="#38bdf8"/>
+  <rect x="141" y="58" width="6" height="2.5" rx="1" fill="#64748b"/>
+  <rect x="141" y="64" width="6" height="2.5" rx="1" fill="#64748b"/>
+
+  <!-- Front Stealth Mesh / Intake Accent Strip -->
+  <rect x="142" y="85" width="4" height="135" rx="2" fill="url(#blueGlowGrad)" filter="url(#softGlow)" opacity="0.85"/>
+
+  <!-- Side Window (Smoked Acrylic / Tempered Glass) -->
+  <rect x="168" y="46" width="100" height="184" rx="4" fill="#030712" opacity="0.85" stroke="#334155" stroke-width="1"/>
+
+  <!-- Internal Motherboard / Hardware Silhouettes -->
+  <rect x="175" y="55" width="85" height="110" rx="3" fill="#0f172a" opacity="0.9"/>
+  <!-- CPU Air Cooler -->
+  <rect x="185" y="68" width="36" height="36" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+  <circle cx="203" cy="86" r="12" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3,2"/>
+  
+  <!-- RAM Stick -->
+  <rect x="230" y="70" width="5" height="32" rx="1" fill="#38bdf8" opacity="0.9"/>
+
+  <!-- GPU (Compact Dual Fan) -->
+  <rect x="175" y="125" width="86" height="24" rx="3" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <circle cx="198" cy="137" r="7" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <circle cx="232" cy="137" r="7" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+
+  <!-- PSU Shroud at bottom -->
+  <rect x="168" y="185" width="100" height="45" fill="#090d16" stroke="#1e293b" stroke-width="1"/>
+  <text x="218" y="212" font-family="'Inter', system-ui, sans-serif" font-size="8" font-weight="700" fill="#475569" text-anchor="middle" letter-spacing="1.5">STEALTH RIG</text>
+</svg>

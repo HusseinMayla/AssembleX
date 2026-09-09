@@ -1,0 +1,257 @@
+[
+  {
+    "categorySlug": "case",
+    "manufacturer": "NZXT",
+    "modelName": "NZXT H6 Flow RGB Mid-Tower Dual-Chamber",
+    "partNumber": "CC-H61FB-R1",
+    "socket": "ATX / Micro-ATX / Mini-ITX",
+    "formFactor": "Dual-Chamber Mid-Tower",
+    "estimatedWattage": 5,
+    "basePrice": 134.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/71dK8X+M7PL._AC_SL1500_.jpg",
+    "specs": {
+      "Material": "SGCC Steel, Tempered Glass",
+      "PreInstalledFans": "3x 120mm RGB Core Intake",
+      "MaxGpuLength": "365mm",
+      "MaxCpuCoolerHeight": "163mm",
+      "RadiatorSupport": "Top: Up to 360mm / Rear: 120mm",
+      "FrontPorts": "1x USB 3.2 Gen 2 Type-C, 2x USB 3.2 Gen 1 Type-A"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0C89TRK77",
+        "defaultPrice": 134.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16811146353",
+        "defaultPrice": 129.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/71dK8X+M7PL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0C89TRK77",
+        "price": 134.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:32.199Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16811146353",
+        "price": 129.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:31.987Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:32.199Z"
+  },
+  {
+    "categorySlug": "case",
+    "manufacturer": "Lian Li",
+    "modelName": "Lian Li O11 Dynamic EVO RGB Mid-Tower",
+    "partNumber": "O11DERGBX",
+    "socket": "E-ATX / ATX / Micro-ATX / Mini-ITX",
+    "formFactor": "Panoramic Dual-Chamber Mid-Tower",
+    "estimatedWattage": 5,
+    "basePrice": 169.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/71X8Y8W8kQL._AC_SL1500_.jpg",
+    "specs": {
+      "Material": "Aluminum, 4mm Tempered Glass",
+      "PreInstalledFans": "None (Showcase Chassis)",
+      "MaxGpuLength": "455mm",
+      "MaxCpuCoolerHeight": "167mm",
+      "RadiatorSupport": "Top/Side/Bottom: Up to 420mm/360mm",
+      "RgbStrips": "Dual L-shaped ARGB light strips"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0CP27H8LN",
+        "defaultPrice": 169.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16811112607",
+        "defaultPrice": 164.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/71X8Y8W8kQL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0CP27H8LN",
+        "price": 169.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:32.200Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16811112607",
+        "price": 164.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:32.038Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:32.200Z"
+  },
+  {
+    "categorySlug": "case",
+    "manufacturer": "Corsair",
+    "modelName": "Corsair 4000D Airflow Tempered Glass Mid-Tower",
+    "partNumber": "CC-9011200-WW",
+    "socket": "ATX / Micro-ATX / Mini-ITX",
+    "formFactor": "Mid-Tower",
+    "estimatedWattage": 5,
+    "basePrice": 89.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/71y0y7G11dL._AC_SL1500_.jpg",
+    "specs": {
+      "Material": "Steel, Plastic, Tempered Glass",
+      "FrontPanel": "High-Airflow Geometric Mesh",
+      "PreInstalledFans": "2x 120mm Corsair AirGuide",
+      "MaxGpuLength": "360mm",
+      "MaxCpuCoolerHeight": "170mm",
+      "RadiatorSupport": "Front: Up to 360mm / Top: Up to 280mm"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B08C7BGV3D",
+        "defaultPrice": 89.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16811139156",
+        "defaultPrice": 84.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/71y0y7G11dL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B08C7BGV3D",
+        "price": 89.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:32.243Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16811139156",
+        "price": 84.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:32.080Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:32.243Z"
+  },
+  {
+    "categorySlug": "case",
+    "manufacturer": "Fractal Design",
+    "modelName": "Fractal Design North Charcoal Black Walnut Mesh",
+    "partNumber": "FD-C-NOR1C-01",
+    "socket": "ATX / Micro-ATX / Mini-ITX",
+    "formFactor": "Mid-Tower",
+    "estimatedWattage": 5,
+    "basePrice": 139.99,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/71T7d+q4WML._AC_SL1500_.jpg",
+    "specs": {
+      "Material": "Steel, Genuine FSC-Certified Solid Walnut Wood",
+      "FrontPanel": "Real Walnut Slats",
+      "PreInstalledFans": "2x 140mm Aspect PWM Fans",
+      "MaxGpuLength": "355mm",
+      "MaxCpuCoolerHeight": "170mm",
+      "RadiatorSupport": "Front: Up to 360mm / Top: 240mm"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B09V8BR5Y8",
+        "defaultPrice": 139.99
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16811352204",
+        "defaultPrice": 134.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/71T7d+q4WML._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B09V8BR5Y8",
+        "price": 139.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:32.251Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16811352204",
+        "price": 134.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:32.189Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:32.251Z"
+  },
+  {
+    "categorySlug": "case",
+    "manufacturer": "Montech",
+    "modelName": "Montech AIR 903 MAX High Airflow Mid-Tower",
+    "partNumber": "AIR 903 MAX (B)",
+    "socket": "E-ATX / ATX / Micro-ATX / Mini-ITX",
+    "formFactor": "High Airflow Mid-Tower",
+    "estimatedWattage": 6,
+    "basePrice": 75,
+    "defaultImageUrl": "https://m.media-amazon.com/images/I/71Z8d8W8rQL._AC_SL1500_.jpg",
+    "specs": {
+      "Material": "Steel, Tempered Glass",
+      "FrontPanel": "51% Ultra-Dense Mesh Porosity",
+      "PreInstalledFans": "3x 140mm HP140 ARGB + 1x 140mm HP140 PWM",
+      "MaxGpuLength": "400mm",
+      "MaxCpuCoolerHeight": "180mm",
+      "RadiatorSupport": "Top & Front: Up to 360mm"
+    },
+    "stores": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/dp/B0CB27K6NL",
+        "defaultPrice": 75
+      },
+      {
+        "name": "Newegg",
+        "url": "https://www.newegg.com/p/N82E16811970003",
+        "defaultPrice": 72.99
+      }
+    ],
+    "scrapedImageUrl": "https://m.media-amazon.com/images/I/71Z8d8W8rQL._AC_SL1500_.jpg",
+    "scrapedStores": [
+      {
+        "storeName": "Amazon",
+        "productUrl": "https://www.amazon.com/dp/B0CB27K6NL",
+        "price": 75,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:32.251Z"
+      },
+      {
+        "storeName": "Newegg",
+        "productUrl": "https://www.newegg.com/p/N82E16811970003",
+        "price": 72.99,
+        "inStock": true,
+        "imageUrl": null,
+        "scrapedAtUtc": "2026-08-15T17:00:32.191Z"
+      }
+    ],
+    "lastScrapedUtc": "2026-08-15T17:00:32.251Z"
+  }
+]

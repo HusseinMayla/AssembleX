@@ -1,0 +1,3616 @@
+{
+  "version": "2.0.0",
+  "lastUpdatedUtc": "2026-08-15T17:10:18.232Z",
+  "categories": [
+    {
+      "name": "CPU / Processor",
+      "slug": "cpu",
+      "iconClass": "bi-cpu",
+      "description": "Central Processing Units from Intel and AMD.",
+      "displayOrder": 1
+    },
+    {
+      "name": "Graphics Card (GPU)",
+      "slug": "gpu",
+      "iconClass": "bi-display",
+      "description": "Dedicated graphics cards from NVIDIA, AMD, and Intel.",
+      "displayOrder": 2
+    },
+    {
+      "name": "Memory (RAM)",
+      "slug": "ram",
+      "iconClass": "bi-memory",
+      "description": "High-speed DDR5 and DDR4 dual-channel memory kits.",
+      "displayOrder": 3
+    },
+    {
+      "name": "Storage (SSD / NVMe)",
+      "slug": "storage",
+      "iconClass": "bi-hdd-network",
+      "description": "Blazing fast PCIe 4.0/5.0 NVMe M.2 and SATA SSDs.",
+      "displayOrder": 4
+    },
+    {
+      "name": "Motherboard",
+      "slug": "motherboard",
+      "iconClass": "bi-diagram-3",
+      "description": "Mainboards for AMD AM5, Intel LGA1700 and more.",
+      "displayOrder": 5
+    },
+    {
+      "name": "Power Supply (PSU)",
+      "slug": "power-supply",
+      "iconClass": "bi-lightning-charge",
+      "description": "80 Plus Gold/Platinum fully modular power supplies.",
+      "displayOrder": 6
+    },
+    {
+      "name": "PC Case / Chassis",
+      "slug": "case",
+      "iconClass": "bi-box",
+      "description": "High airflow Mid-Tower, Mini-ITX, and Full-Tower cases.",
+      "displayOrder": 7
+    },
+    {
+      "name": "CPU Cooler",
+      "slug": "cpu-cooler",
+      "iconClass": "bi-snow",
+      "description": "All-In-One (AIO) liquid coolers and high-performance air towers.",
+      "displayOrder": 8
+    }
+  ],
+  "manufacturers": [
+    {
+      "name": "AMD",
+      "slug": "amd",
+      "websiteUrl": "https://www.amd.com",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/AMD_Logo.svg",
+      "country": "USA"
+    },
+    {
+      "name": "Intel",
+      "slug": "intel",
+      "websiteUrl": "https://www.intel.com",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Intel_logo_%282020%29.svg",
+      "country": "USA"
+    },
+    {
+      "name": "NVIDIA",
+      "slug": "nvidia",
+      "websiteUrl": "https://www.nvidia.com",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/2/21/Nvidia_logo.svg",
+      "country": "USA"
+    },
+    {
+      "name": "ASUS",
+      "slug": "asus",
+      "websiteUrl": "https://www.asus.com",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2e/ASUS_Logo.svg",
+      "country": "Taiwan"
+    },
+    {
+      "name": "MSI",
+      "slug": "msi",
+      "websiteUrl": "https://www.msi.com",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Micro-Star_International_logo.svg",
+      "country": "Taiwan"
+    },
+    {
+      "name": "Gigabyte",
+      "slug": "gigabyte",
+      "websiteUrl": "https://www.gigabyte.com",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Gigabyte_Technology_logo_20080107.svg/320px-Gigabyte_Technology_logo_20080107.svg.png",
+      "country": "Taiwan"
+    },
+    {
+      "name": "ASRock",
+      "slug": "asrock",
+      "websiteUrl": "https://www.asrock.com",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/ASRock_Logo.svg/320px-ASRock_Logo.svg.png",
+      "country": "Taiwan"
+    },
+    {
+      "name": "Sapphire",
+      "slug": "sapphire",
+      "websiteUrl": "https://www.sapphiretech.com",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Sapphire_Technology_logo.png",
+      "country": "Hong Kong"
+    },
+    {
+      "name": "PowerColor",
+      "slug": "powercolor",
+      "websiteUrl": "https://www.powercolor.com",
+      "logoUrl": "https://www.powercolor.com/images/logo.png",
+      "country": "Taiwan"
+    },
+    {
+      "name": "XFX",
+      "slug": "xfx",
+      "websiteUrl": "https://www.xfxforce.com",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/XFX_Logo.svg/320px-XFX_Logo.svg.png",
+      "country": "USA"
+    },
+    {
+      "name": "Zotac",
+      "slug": "zotac",
+      "websiteUrl": "https://www.zotac.com",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Zotac_Logo.svg/320px-Zotac_Logo.svg.png",
+      "country": "Hong Kong"
+    },
+    {
+      "name": "Sparkle",
+      "slug": "sparkle",
+      "websiteUrl": "https://www.sparkle.com.tw",
+      "logoUrl": "https://www.sparkle.com.tw/images/logo.svg",
+      "country": "Taiwan"
+    },
+    {
+      "name": "Corsair",
+      "slug": "corsair",
+      "websiteUrl": "https://www.corsair.com",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/Corsair_Components_Logo.svg",
+      "country": "USA"
+    },
+    {
+      "name": "G.Skill",
+      "slug": "gskill",
+      "websiteUrl": "https://www.gskill.com",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/G.Skill_logo.svg/320px-G.Skill_logo.svg.png",
+      "country": "Taiwan"
+    },
+    {
+      "name": "Kingston",
+      "slug": "kingston",
+      "websiteUrl": "https://www.kingston.com",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/1/18/Kingston_Technology_logo.svg",
+      "country": "USA"
+    },
+    {
+      "name": "Crucial",
+      "slug": "crucial",
+      "websiteUrl": "https://www.crucial.com",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Crucial_Logo.svg/320px-Crucial_Logo.svg.png",
+      "country": "USA"
+    },
+    {
+      "name": "TeamGroup",
+      "slug": "teamgroup",
+      "websiteUrl": "https://www.teamgroupinc.com",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Team_Group_Logo.svg/320px-Team_Group_Logo.svg.png",
+      "country": "Taiwan"
+    },
+    {
+      "name": "Samsung",
+      "slug": "samsung",
+      "websiteUrl": "https://www.samsung.com",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/2/24/Samsung_Logo.svg",
+      "country": "South Korea"
+    },
+    {
+      "name": "Western Digital",
+      "slug": "wd",
+      "websiteUrl": "https://www.westerndigital.com",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Western_Digital_logo.svg/320px-Western_Digital_logo.svg.png",
+      "country": "USA"
+    },
+    {
+      "name": "NZXT",
+      "slug": "nzxt",
+      "websiteUrl": "https://www.nzxt.com",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/NZXT_Logo.svg",
+      "country": "USA"
+    },
+    {
+      "name": "Lian Li",
+      "slug": "lianli",
+      "websiteUrl": "https://lian-li.com",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Lian_Li_logo.svg/320px-Lian_Li_logo.svg.png",
+      "country": "Taiwan"
+    },
+    {
+      "name": "Fractal Design",
+      "slug": "fractal",
+      "websiteUrl": "https://www.fractal-design.com",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Fractal_Design_Logo.svg/320px-Fractal_Design_Logo.svg.png",
+      "country": "Sweden"
+    },
+    {
+      "name": "Montech",
+      "slug": "montech",
+      "websiteUrl": "https://www.montechpc.com",
+      "logoUrl": "https://www.montechpc.com/images/logo.png",
+      "country": "Taiwan"
+    },
+    {
+      "name": "Seasonic",
+      "slug": "seasonic",
+      "websiteUrl": "https://seasonic.com",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/1/15/Sea_Sonic_logo.svg",
+      "country": "Taiwan"
+    },
+    {
+      "name": "be quiet!",
+      "slug": "bequiet",
+      "websiteUrl": "https://www.bequiet.com",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Be_quiet%21_logo.svg/320px-Be_quiet%21_logo.svg.png",
+      "country": "Germany"
+    },
+    {
+      "name": "EVGA",
+      "slug": "evga",
+      "websiteUrl": "https://www.evga.com",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/EVGA_logo.svg/320px-EVGA_logo.svg.png",
+      "country": "USA"
+    },
+    {
+      "name": "Thermalright",
+      "slug": "thermalright",
+      "websiteUrl": "http://www.thermalright.com",
+      "logoUrl": "http://www.thermalright.com/wp-content/themes/thermalright/images/logo.png",
+      "country": "Taiwan"
+    },
+    {
+      "name": "Arctic",
+      "slug": "arctic",
+      "websiteUrl": "https://www.arctic.de",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Arctic_%28company%29_logo.svg/320px-Arctic_%28company%29_logo.svg.png",
+      "country": "Germany"
+    },
+    {
+      "name": "Noctua",
+      "slug": "noctua",
+      "websiteUrl": "https://noctua.at",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/Noctua_logo.svg",
+      "country": "Austria"
+    },
+    {
+      "name": "DeepCool",
+      "slug": "deepcool",
+      "websiteUrl": "https://www.deepcool.com",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/DeepCool_logo.svg/320px-DeepCool_logo.svg.png",
+      "country": "China"
+    }
+  ],
+  "components": [
+    {
+      "categorySlug": "cpu",
+      "manufacturerSlug": "amd",
+      "modelName": "AMD Ryzen 7 7800X3D",
+      "partNumber": "100-100000910WOF",
+      "basePrice": 399,
+      "estimatedWattage": 120,
+      "socket": "AM5",
+      "formFactor": "Desktop",
+      "imageUrl": "https://m.media-amazon.com/images/I/61M3bC8hWmL._AC_SL1500_.jpg",
+      "specifications": {
+        "Cores": 8,
+        "Threads": 16,
+        "BaseClock": "4.2 GHz",
+        "BoostClock": "5.0 GHz",
+        "L3Cache": "96MB 3D V-Cache",
+        "PassMarkScore": 34350,
+        "Architecture": "Zen 4",
+        "ProcessNode": "5nm",
+        "IntegratedGraphics": "Radeon Graphics",
+        "TDP": "120W"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=AMD%20Ryzen%207%207800X3D",
+          "currentPrice": 399,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.230Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=AMD%20Ryzen%207%207800X3D",
+          "currentPrice": 393.02,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=AMD%20Ryzen%207%207800X3D",
+          "currentPrice": 399,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=AMD%20Ryzen%207%207800X3D",
+          "currentPrice": 395.01,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "cpu",
+      "manufacturerSlug": "amd",
+      "modelName": "AMD Ryzen 9 7950X3D",
+      "partNumber": "100-100000908WOF",
+      "basePrice": 599,
+      "estimatedWattage": 120,
+      "socket": "AM5",
+      "formFactor": "Desktop",
+      "imageUrl": "https://m.media-amazon.com/images/I/61k1qPskTqL._AC_SL1500_.jpg",
+      "specifications": {
+        "Cores": 16,
+        "Threads": 32,
+        "BaseClock": "4.2 GHz",
+        "BoostClock": "5.7 GHz",
+        "L3Cache": "128MB 3D V-Cache",
+        "PassMarkScore": 62500,
+        "Architecture": "Zen 4",
+        "ProcessNode": "5nm",
+        "IntegratedGraphics": "Radeon Graphics",
+        "TDP": "120W"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=AMD%20Ryzen%209%207950X3D",
+          "currentPrice": 599,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=AMD%20Ryzen%209%207950X3D",
+          "currentPrice": 590.02,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=AMD%20Ryzen%209%207950X3D",
+          "currentPrice": 599,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=AMD%20Ryzen%209%207950X3D",
+          "currentPrice": 593.01,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "cpu",
+      "manufacturerSlug": "amd",
+      "modelName": "AMD Ryzen 9 7900X",
+      "partNumber": "100-100000589WOF",
+      "basePrice": 389.99,
+      "estimatedWattage": 170,
+      "socket": "AM5",
+      "formFactor": "Desktop",
+      "imageUrl": "https://m.media-amazon.com/images/I/61mQ2oF94jL._AC_SL1500_.jpg",
+      "specifications": {
+        "Cores": 12,
+        "Threads": 24,
+        "BaseClock": "4.7 GHz",
+        "BoostClock": "5.6 GHz",
+        "L3Cache": "64MB",
+        "PassMarkScore": 51800,
+        "Architecture": "Zen 4",
+        "ProcessNode": "5nm",
+        "IntegratedGraphics": "Radeon Graphics",
+        "TDP": "170W"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=AMD%20Ryzen%209%207900X",
+          "currentPrice": 389.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=AMD%20Ryzen%209%207900X",
+          "currentPrice": 384.14,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=AMD%20Ryzen%209%207900X",
+          "currentPrice": 389.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=AMD%20Ryzen%209%207900X",
+          "currentPrice": 386.09,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "cpu",
+      "manufacturerSlug": "amd",
+      "modelName": "AMD Ryzen 7 7700X",
+      "partNumber": "100-100000591WOF",
+      "basePrice": 289.99,
+      "estimatedWattage": 105,
+      "socket": "AM5",
+      "formFactor": "Desktop",
+      "imageUrl": "https://m.media-amazon.com/images/I/616L+D19nUL._AC_SL1500_.jpg",
+      "specifications": {
+        "Cores": 8,
+        "Threads": 16,
+        "BaseClock": "4.5 GHz",
+        "BoostClock": "5.4 GHz",
+        "L3Cache": "32MB",
+        "PassMarkScore": 36200,
+        "Architecture": "Zen 4",
+        "ProcessNode": "5nm",
+        "IntegratedGraphics": "Radeon Graphics",
+        "TDP": "105W"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=AMD%20Ryzen%207%207700X",
+          "currentPrice": 289.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=AMD%20Ryzen%207%207700X",
+          "currentPrice": 285.64,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=AMD%20Ryzen%207%207700X",
+          "currentPrice": 289.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=AMD%20Ryzen%207%207700X",
+          "currentPrice": 287.09,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "cpu",
+      "manufacturerSlug": "amd",
+      "modelName": "AMD Ryzen 5 7600X",
+      "partNumber": "100-100000593WOF",
+      "basePrice": 199.99,
+      "estimatedWattage": 105,
+      "socket": "AM5",
+      "formFactor": "Desktop",
+      "imageUrl": "https://m.media-amazon.com/images/I/61i8t+eQcEL._AC_SL1500_.jpg",
+      "specifications": {
+        "Cores": 6,
+        "Threads": 12,
+        "BaseClock": "4.7 GHz",
+        "BoostClock": "5.3 GHz",
+        "L3Cache": "32MB",
+        "PassMarkScore": 28500,
+        "Architecture": "Zen 4",
+        "ProcessNode": "5nm",
+        "IntegratedGraphics": "Radeon Graphics",
+        "TDP": "105W"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=AMD%20Ryzen%205%207600X",
+          "currentPrice": 199.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=AMD%20Ryzen%205%207600X",
+          "currentPrice": 196.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=AMD%20Ryzen%205%207600X",
+          "currentPrice": 199.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=AMD%20Ryzen%205%207600X",
+          "currentPrice": 197.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "cpu",
+      "manufacturerSlug": "amd",
+      "modelName": "AMD Ryzen 7 5700X3D",
+      "partNumber": "100-100001503WOF",
+      "basePrice": 209.99,
+      "estimatedWattage": 105,
+      "socket": "AM4",
+      "formFactor": "Desktop",
+      "imageUrl": "https://m.media-amazon.com/images/I/61y8B3Gq4NL._AC_SL1500_.jpg",
+      "specifications": {
+        "Cores": 8,
+        "Threads": 16,
+        "BaseClock": "3.0 GHz",
+        "BoostClock": "4.1 GHz",
+        "L3Cache": "96MB 3D V-Cache",
+        "PassMarkScore": 26800,
+        "Architecture": "Zen 3",
+        "ProcessNode": "7nm",
+        "IntegratedGraphics": "None",
+        "TDP": "105W"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=AMD%20Ryzen%207%205700X3D",
+          "currentPrice": 209.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=AMD%20Ryzen%207%205700X3D",
+          "currentPrice": 206.84,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=AMD%20Ryzen%207%205700X3D",
+          "currentPrice": 209.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=AMD%20Ryzen%207%205700X3D",
+          "currentPrice": 207.89,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "cpu",
+      "manufacturerSlug": "intel",
+      "modelName": "Intel Core i9-14900K",
+      "partNumber": "BX8071514900K",
+      "basePrice": 549.99,
+      "estimatedWattage": 253,
+      "socket": "LGA1700",
+      "formFactor": "Desktop",
+      "imageUrl": "https://c1.neweggimages.com/ProductImage/19-118-462-03.jpg",
+      "specifications": {
+        "Cores": 24,
+        "PCores": 8,
+        "ECores": 16,
+        "Threads": 32,
+        "BaseClock": "3.2 GHz",
+        "BoostClock": "6.0 GHz",
+        "SmartCache": "36MB",
+        "PassMarkScore": 60800,
+        "Architecture": "Raptor Lake Refresh",
+        "ProcessNode": "Intel 7 (10nm)",
+        "IntegratedGraphics": "Intel UHD 770",
+        "MaxTurboPower": "253W"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=Intel%20Core%20i9-14900K",
+          "currentPrice": 549.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=Intel%20Core%20i9-14900K",
+          "currentPrice": 541.74,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=Intel%20Core%20i9-14900K",
+          "currentPrice": 549.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=Intel%20Core%20i9-14900K",
+          "currentPrice": 544.49,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "cpu",
+      "manufacturerSlug": "intel",
+      "modelName": "Intel Core i7-14700K",
+      "partNumber": "BX8071514700K",
+      "basePrice": 389.99,
+      "estimatedWattage": 253,
+      "socket": "LGA1700",
+      "formFactor": "Desktop",
+      "imageUrl": "https://m.media-amazon.com/images/I/61c8aH4vYEL._AC_SL1500_.jpg",
+      "specifications": {
+        "Cores": 20,
+        "PCores": 8,
+        "ECores": 12,
+        "Threads": 28,
+        "BaseClock": "3.4 GHz",
+        "BoostClock": "5.6 GHz",
+        "SmartCache": "33MB",
+        "PassMarkScore": 53200,
+        "Architecture": "Raptor Lake Refresh",
+        "ProcessNode": "Intel 7 (10nm)",
+        "IntegratedGraphics": "Intel UHD 770",
+        "MaxTurboPower": "253W"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=Intel%20Core%20i7-14700K",
+          "currentPrice": 389.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=Intel%20Core%20i7-14700K",
+          "currentPrice": 384.14,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=Intel%20Core%20i7-14700K",
+          "currentPrice": 389.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=Intel%20Core%20i7-14700K",
+          "currentPrice": 386.09,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "cpu",
+      "manufacturerSlug": "intel",
+      "modelName": "Intel Core i5-14600K",
+      "partNumber": "BX8071514600K",
+      "basePrice": 299.99,
+      "estimatedWattage": 181,
+      "socket": "LGA1700",
+      "formFactor": "Desktop",
+      "imageUrl": "https://c1.neweggimages.com/ProductImage/19-118-464-03.jpg",
+      "specifications": {
+        "Cores": 14,
+        "PCores": 6,
+        "ECores": 8,
+        "Threads": 20,
+        "BaseClock": "3.5 GHz",
+        "BoostClock": "5.3 GHz",
+        "SmartCache": "24MB",
+        "PassMarkScore": 39500,
+        "Architecture": "Raptor Lake Refresh",
+        "ProcessNode": "Intel 7 (10nm)",
+        "IntegratedGraphics": "Intel UHD 770",
+        "MaxTurboPower": "181W"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=Intel%20Core%20i5-14600K",
+          "currentPrice": 299.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=Intel%20Core%20i5-14600K",
+          "currentPrice": 295.49,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=Intel%20Core%20i5-14600K",
+          "currentPrice": 299.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=Intel%20Core%20i5-14600K",
+          "currentPrice": 296.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "cpu",
+      "manufacturerSlug": "intel",
+      "modelName": "Intel Core i5-13400F",
+      "partNumber": "BX8071513400F",
+      "basePrice": 159.99,
+      "estimatedWattage": 65,
+      "socket": "LGA1700",
+      "formFactor": "Desktop",
+      "imageUrl": "https://m.media-amazon.com/images/I/51w9hE9gC9L._AC_SL1200_.jpg",
+      "specifications": {
+        "Cores": 10,
+        "PCores": 6,
+        "ECores": 4,
+        "Threads": 16,
+        "BaseClock": "2.5 GHz",
+        "BoostClock": "4.6 GHz",
+        "SmartCache": "20MB",
+        "PassMarkScore": 25400,
+        "Architecture": "Raptor Lake",
+        "ProcessNode": "Intel 7 (10nm)",
+        "IntegratedGraphics": "None",
+        "MaxTurboPower": "148W"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=Intel%20Core%20i5-13400F",
+          "currentPrice": 159.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=Intel%20Core%20i5-13400F",
+          "currentPrice": 157.59,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=Intel%20Core%20i5-13400F",
+          "currentPrice": 159.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=Intel%20Core%20i5-13400F",
+          "currentPrice": 158.39,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "gpu",
+      "manufacturerSlug": "nvidia",
+      "modelName": "NVIDIA GeForce RTX 4090 24GB Founders Edition",
+      "partNumber": "900-1G136-2530-000",
+      "basePrice": 1699.99,
+      "estimatedWattage": 450,
+      "socket": "PCIe 4.0 x16",
+      "formFactor": "3.5-Slot Triple Fan (304mm)",
+      "imageUrl": "https://m.media-amazon.com/images/I/71Y8a7Q1XyL._AC_SL1500_.jpg",
+      "specifications": {
+        "VRAM": "24GB GDDR6X",
+        "CUDACores": 16384,
+        "MemoryBus": "384-bit",
+        "BaseClock": "2235 MHz",
+        "BoostClock": "2520 MHz",
+        "Bandwidth": "1008 GB/s",
+        "TimeSpyScore": 36500,
+        "DLSS": "DLSS 3.5 Frame Gen",
+        "RayTracing": "3rd Gen RT Cores",
+        "PowerConnectors": "1x 16-pin 12VHPWR"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=NVIDIA%20GeForce%20RTX%204090%2024GB%20Founders%20Edition",
+          "currentPrice": 1699.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=NVIDIA%20GeForce%20RTX%204090%2024GB%20Founders%20Edition",
+          "currentPrice": 1674.49,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=NVIDIA%20GeForce%20RTX%204090%2024GB%20Founders%20Edition",
+          "currentPrice": 1699.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=NVIDIA%20GeForce%20RTX%204090%2024GB%20Founders%20Edition",
+          "currentPrice": 1682.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "gpu",
+      "manufacturerSlug": "asus",
+      "modelName": "ASUS ROG Strix GeForce RTX 4090 OC Edition 24GB",
+      "partNumber": "ROG-STRIX-RTX4090-O24G-GAMING",
+      "basePrice": 1999.99,
+      "estimatedWattage": 450,
+      "socket": "PCIe 4.0 x16",
+      "formFactor": "3.5-Slot Triple Fan (357mm)",
+      "imageUrl": "https://c1.neweggimages.com/ProductImage/14-126-593-V01.jpg",
+      "specifications": {
+        "VRAM": "24GB GDDR6X",
+        "CUDACores": 16384,
+        "MemoryBus": "384-bit",
+        "BaseClock": "2235 MHz",
+        "BoostClock": "2640 MHz (OC)",
+        "Bandwidth": "1008 GB/s",
+        "TimeSpyScore": 37800,
+        "DLSS": "DLSS 3.5 Frame Gen",
+        "RayTracing": "3rd Gen RT Cores",
+        "PowerConnectors": "1x 16-pin 12VHPWR"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=ASUS%20ROG%20Strix%20GeForce%20RTX%204090%20OC%20Edition%2024GB",
+          "currentPrice": 1999.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=ASUS%20ROG%20Strix%20GeForce%20RTX%204090%20OC%20Edition%2024GB",
+          "currentPrice": 1969.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=ASUS%20ROG%20Strix%20GeForce%20RTX%204090%20OC%20Edition%2024GB",
+          "currentPrice": 1999.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=ASUS%20ROG%20Strix%20GeForce%20RTX%204090%20OC%20Edition%2024GB",
+          "currentPrice": 1979.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "gpu",
+      "manufacturerSlug": "nvidia",
+      "modelName": "NVIDIA GeForce RTX 4080 SUPER 16GB",
+      "partNumber": "RTX4080S-16G-FE",
+      "basePrice": 999.99,
+      "estimatedWattage": 320,
+      "socket": "PCIe 4.0 x16",
+      "formFactor": "3-Slot Triple Fan (304mm)",
+      "imageUrl": "https://m.media-amazon.com/images/I/71Uq+uB6BVL._AC_SL1500_.jpg",
+      "specifications": {
+        "VRAM": "16GB GDDR6X",
+        "CUDACores": 10240,
+        "MemoryBus": "256-bit",
+        "BaseClock": "2295 MHz",
+        "BoostClock": "2550 MHz",
+        "Bandwidth": "736 GB/s",
+        "TimeSpyScore": 28500,
+        "DLSS": "DLSS 3.5 Frame Gen",
+        "RayTracing": "3rd Gen RT Cores",
+        "PowerConnectors": "1x 16-pin 12VHPWR"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=NVIDIA%20GeForce%20RTX%204080%20SUPER%2016GB",
+          "currentPrice": 999.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=NVIDIA%20GeForce%20RTX%204080%20SUPER%2016GB",
+          "currentPrice": 984.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=NVIDIA%20GeForce%20RTX%204080%20SUPER%2016GB",
+          "currentPrice": 999.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=NVIDIA%20GeForce%20RTX%204080%20SUPER%2016GB",
+          "currentPrice": 989.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "gpu",
+      "manufacturerSlug": "msi",
+      "modelName": "MSI Gaming X Slim GeForce RTX 4080 SUPER 16GB",
+      "partNumber": "G4080S-16GXS",
+      "basePrice": 1049.99,
+      "estimatedWattage": 320,
+      "socket": "PCIe 4.0 x16",
+      "formFactor": "2.5-Slot TRI FROZR 3 (322mm)",
+      "imageUrl": "https://c1.neweggimages.com/ProductImage/14-137-887-02.png",
+      "specifications": {
+        "VRAM": "16GB GDDR6X",
+        "CUDACores": 10240,
+        "MemoryBus": "256-bit",
+        "BaseClock": "2295 MHz",
+        "BoostClock": "2610 MHz",
+        "Bandwidth": "736 GB/s",
+        "TimeSpyScore": 29100,
+        "DLSS": "DLSS 3.5 Frame Gen",
+        "RayTracing": "3rd Gen RT Cores",
+        "PowerConnectors": "1x 16-pin 12VHPWR"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=MSI%20Gaming%20X%20Slim%20GeForce%20RTX%204080%20SUPER%2016GB",
+          "currentPrice": 1049.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=MSI%20Gaming%20X%20Slim%20GeForce%20RTX%204080%20SUPER%2016GB",
+          "currentPrice": 1034.24,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=MSI%20Gaming%20X%20Slim%20GeForce%20RTX%204080%20SUPER%2016GB",
+          "currentPrice": 1049.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=MSI%20Gaming%20X%20Slim%20GeForce%20RTX%204080%20SUPER%2016GB",
+          "currentPrice": 1039.49,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "gpu",
+      "manufacturerSlug": "gigabyte",
+      "modelName": "Gigabyte GeForce RTX 4070 Ti SUPER Gaming OC 16GB",
+      "partNumber": "GV-N407TSGAMING OC-16GD",
+      "basePrice": 799.99,
+      "estimatedWattage": 285,
+      "socket": "PCIe 4.0 x16",
+      "formFactor": "2.5-Slot WINDFORCE (300mm)",
+      "imageUrl": "https://c1.neweggimages.com/ProductImage/14-932-675-11.jpg",
+      "specifications": {
+        "VRAM": "16GB GDDR6X",
+        "CUDACores": 8448,
+        "MemoryBus": "256-bit",
+        "BaseClock": "2340 MHz",
+        "BoostClock": "2655 MHz",
+        "Bandwidth": "672 GB/s",
+        "TimeSpyScore": 24600,
+        "DLSS": "DLSS 3.5 Frame Gen",
+        "RayTracing": "3rd Gen RT Cores",
+        "PowerConnectors": "1x 16-pin 12VHPWR"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=Gigabyte%20GeForce%20RTX%204070%20Ti%20SUPER%20Gaming%20OC%2016GB",
+          "currentPrice": 799.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=Gigabyte%20GeForce%20RTX%204070%20Ti%20SUPER%20Gaming%20OC%2016GB",
+          "currentPrice": 787.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=Gigabyte%20GeForce%20RTX%204070%20Ti%20SUPER%20Gaming%20OC%2016GB",
+          "currentPrice": 799.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=Gigabyte%20GeForce%20RTX%204070%20Ti%20SUPER%20Gaming%20OC%2016GB",
+          "currentPrice": 791.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "gpu",
+      "manufacturerSlug": "asus",
+      "modelName": "ASUS Dual GeForce RTX 4070 SUPER OC 12GB",
+      "partNumber": "DUAL-RTX4070S-O12G",
+      "basePrice": 599.99,
+      "estimatedWattage": 220,
+      "socket": "PCIe 4.0 x16",
+      "formFactor": "Dual-Slot Dual Fan (267mm)",
+      "imageUrl": "https://c1.neweggimages.com/ProductImage/14-126-686-13.png",
+      "specifications": {
+        "VRAM": "12GB GDDR6X",
+        "CUDACores": 7168,
+        "MemoryBus": "192-bit",
+        "BaseClock": "1980 MHz",
+        "BoostClock": "2550 MHz",
+        "Bandwidth": "504 GB/s",
+        "TimeSpyScore": 21100,
+        "DLSS": "DLSS 3.5 Frame Gen",
+        "RayTracing": "3rd Gen RT Cores",
+        "PowerConnectors": "1x 16-pin 12VHPWR"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=ASUS%20Dual%20GeForce%20RTX%204070%20SUPER%20OC%2012GB",
+          "currentPrice": 599.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=ASUS%20Dual%20GeForce%20RTX%204070%20SUPER%20OC%2012GB",
+          "currentPrice": 590.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=ASUS%20Dual%20GeForce%20RTX%204070%20SUPER%20OC%2012GB",
+          "currentPrice": 599.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=ASUS%20Dual%20GeForce%20RTX%204070%20SUPER%20OC%2012GB",
+          "currentPrice": 593.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "gpu",
+      "manufacturerSlug": "msi",
+      "modelName": "MSI Ventus 2X GeForce RTX 4060 Ti 16GB",
+      "partNumber": "RTX4060TI-V2X-16G",
+      "basePrice": 449.99,
+      "estimatedWattage": 165,
+      "socket": "PCIe 4.0 x8",
+      "formFactor": "Dual-Slot Dual Fan (199mm)",
+      "imageUrl": "https://m.media-amazon.com/images/I/71h6l7hN5TL._AC_SL1500_.jpg",
+      "specifications": {
+        "VRAM": "16GB GDDR6",
+        "CUDACores": 4352,
+        "MemoryBus": "128-bit",
+        "BaseClock": "2310 MHz",
+        "BoostClock": "2565 MHz",
+        "Bandwidth": "288 GB/s",
+        "TimeSpyScore": 13800,
+        "DLSS": "DLSS 3.5 Frame Gen",
+        "RayTracing": "3rd Gen RT Cores",
+        "PowerConnectors": "1x 8-pin"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=MSI%20Ventus%202X%20GeForce%20RTX%204060%20Ti%2016GB",
+          "currentPrice": 449.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=MSI%20Ventus%202X%20GeForce%20RTX%204060%20Ti%2016GB",
+          "currentPrice": 443.24,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=MSI%20Ventus%202X%20GeForce%20RTX%204060%20Ti%2016GB",
+          "currentPrice": 449.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=MSI%20Ventus%202X%20GeForce%20RTX%204060%20Ti%2016GB",
+          "currentPrice": 445.49,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "gpu",
+      "manufacturerSlug": "zotac",
+      "modelName": "Zotac Gaming GeForce RTX 4060 8GB Twin Edge",
+      "partNumber": "ZT-D40600E-10M",
+      "basePrice": 299.99,
+      "estimatedWattage": 115,
+      "socket": "PCIe 4.0 x8",
+      "formFactor": "Compact Dual-Slot (222mm)",
+      "imageUrl": "https://m.media-amazon.com/images/I/71uV9G2s3iL._AC_SL1500_.jpg",
+      "specifications": {
+        "VRAM": "8GB GDDR6",
+        "CUDACores": 3072,
+        "MemoryBus": "128-bit",
+        "BaseClock": "1830 MHz",
+        "BoostClock": "2460 MHz",
+        "Bandwidth": "272 GB/s",
+        "TimeSpyScore": 10600,
+        "DLSS": "DLSS 3.5 Frame Gen",
+        "RayTracing": "3rd Gen RT Cores",
+        "PowerConnectors": "1x 8-pin"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=Zotac%20Gaming%20GeForce%20RTX%204060%208GB%20Twin%20Edge",
+          "currentPrice": 299.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=Zotac%20Gaming%20GeForce%20RTX%204060%208GB%20Twin%20Edge",
+          "currentPrice": 295.49,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=Zotac%20Gaming%20GeForce%20RTX%204060%208GB%20Twin%20Edge",
+          "currentPrice": 299.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=Zotac%20Gaming%20GeForce%20RTX%204060%208GB%20Twin%20Edge",
+          "currentPrice": 296.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "gpu",
+      "manufacturerSlug": "sapphire",
+      "modelName": "Sapphire NITRO+ AMD Radeon RX 7900 XTX 24GB",
+      "partNumber": "11322-01-20G",
+      "basePrice": 979.99,
+      "estimatedWattage": 355,
+      "socket": "PCIe 4.0 x16",
+      "formFactor": "3.5-Slot Tri-X Triple Fan (320mm)",
+      "imageUrl": "https://c1.neweggimages.com/ProductImage/14-202-428-V02.jpg",
+      "specifications": {
+        "VRAM": "24GB GDDR6",
+        "StreamProcessors": 6144,
+        "MemoryBus": "384-bit",
+        "BaseClock": "1855 MHz",
+        "BoostClock": "2680 MHz",
+        "Bandwidth": "960 GB/s",
+        "TimeSpyScore": 31200,
+        "FSR": "AMD FSR 3.1",
+        "RayTracing": "2nd Gen Ray Accelerators",
+        "PowerConnectors": "3x 8-pin"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=Sapphire%20NITRO%2B%20AMD%20Radeon%20RX%207900%20XTX%2024GB",
+          "currentPrice": 979.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=Sapphire%20NITRO%2B%20AMD%20Radeon%20RX%207900%20XTX%2024GB",
+          "currentPrice": 965.29,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=Sapphire%20NITRO%2B%20AMD%20Radeon%20RX%207900%20XTX%2024GB",
+          "currentPrice": 979.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=Sapphire%20NITRO%2B%20AMD%20Radeon%20RX%207900%20XTX%2024GB",
+          "currentPrice": 970.19,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "gpu",
+      "manufacturerSlug": "powercolor",
+      "modelName": "PowerColor Hellhound AMD Radeon RX 7900 XT 20GB",
+      "partNumber": "RX7900XT-20G-L/OC",
+      "basePrice": 699.99,
+      "estimatedWattage": 315,
+      "socket": "PCIe 4.0 x16",
+      "formFactor": "3-Slot Triple Fan (320mm)",
+      "imageUrl": "https://c1.neweggimages.com/ProductImage/14-131-808-01.jpg",
+      "specifications": {
+        "VRAM": "20GB GDDR6",
+        "StreamProcessors": 5376,
+        "MemoryBus": "320-bit",
+        "BaseClock": "1500 MHz",
+        "BoostClock": "2395 MHz",
+        "Bandwidth": "800 GB/s",
+        "TimeSpyScore": 26100,
+        "FSR": "AMD FSR 3.1",
+        "RayTracing": "2nd Gen Ray Accelerators",
+        "PowerConnectors": "2x 8-pin"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=PowerColor%20Hellhound%20AMD%20Radeon%20RX%207900%20XT%2020GB",
+          "currentPrice": 699.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=PowerColor%20Hellhound%20AMD%20Radeon%20RX%207900%20XT%2020GB",
+          "currentPrice": 689.49,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=PowerColor%20Hellhound%20AMD%20Radeon%20RX%207900%20XT%2020GB",
+          "currentPrice": 699.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=PowerColor%20Hellhound%20AMD%20Radeon%20RX%207900%20XT%2020GB",
+          "currentPrice": 692.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "gpu",
+      "manufacturerSlug": "asrock",
+      "modelName": "ASRock Steel Legend AMD Radeon RX 7900 GRE 16GB",
+      "partNumber": "RX7900GRE-SL-16GO",
+      "basePrice": 549.99,
+      "estimatedWattage": 260,
+      "socket": "PCIe 4.0 x16",
+      "formFactor": "2.8-Slot Triple Fan (304mm)",
+      "imageUrl": "https://m.media-amazon.com/images/I/81n2P4H1vOL._AC_SL1500_.jpg",
+      "specifications": {
+        "VRAM": "16GB GDDR6",
+        "StreamProcessors": 5120,
+        "MemoryBus": "256-bit",
+        "BaseClock": "1880 MHz",
+        "BoostClock": "2333 MHz",
+        "Bandwidth": "576 GB/s",
+        "TimeSpyScore": 22400,
+        "FSR": "AMD FSR 3.1",
+        "RayTracing": "2nd Gen Ray Accelerators",
+        "PowerConnectors": "2x 8-pin"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=ASRock%20Steel%20Legend%20AMD%20Radeon%20RX%207900%20GRE%2016GB",
+          "currentPrice": 549.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=ASRock%20Steel%20Legend%20AMD%20Radeon%20RX%207900%20GRE%2016GB",
+          "currentPrice": 541.74,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=ASRock%20Steel%20Legend%20AMD%20Radeon%20RX%207900%20GRE%2016GB",
+          "currentPrice": 549.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=ASRock%20Steel%20Legend%20AMD%20Radeon%20RX%207900%20GRE%2016GB",
+          "currentPrice": 544.49,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "gpu",
+      "manufacturerSlug": "xfx",
+      "modelName": "XFX Speedster QICK 319 AMD Radeon RX 7800 XT 16GB",
+      "partNumber": "RX-78TQICKF9",
+      "basePrice": 489.99,
+      "estimatedWattage": 263,
+      "socket": "PCIe 4.0 x16",
+      "formFactor": "2.5-Slot Triple Fan (335mm)",
+      "imageUrl": "https://c1.neweggimages.com/ProductImage/14-150-882-06.jpg",
+      "specifications": {
+        "VRAM": "16GB GDDR6",
+        "StreamProcessors": 3840,
+        "MemoryBus": "256-bit",
+        "BaseClock": "1805 MHz",
+        "BoostClock": "2430 MHz",
+        "Bandwidth": "624 GB/s",
+        "TimeSpyScore": 19800,
+        "FSR": "AMD FSR 3.1",
+        "RayTracing": "2nd Gen Ray Accelerators",
+        "PowerConnectors": "2x 8-pin"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=XFX%20Speedster%20QICK%20319%20AMD%20Radeon%20RX%207800%20XT%2016GB",
+          "currentPrice": 489.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=XFX%20Speedster%20QICK%20319%20AMD%20Radeon%20RX%207800%20XT%2016GB",
+          "currentPrice": 482.64,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=XFX%20Speedster%20QICK%20319%20AMD%20Radeon%20RX%207800%20XT%2016GB",
+          "currentPrice": 489.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=XFX%20Speedster%20QICK%20319%20AMD%20Radeon%20RX%207800%20XT%2016GB",
+          "currentPrice": 485.09,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "gpu",
+      "manufacturerSlug": "sapphire",
+      "modelName": "Sapphire Pulse AMD Radeon RX 7700 XT 12GB",
+      "partNumber": "11335-04-20G",
+      "basePrice": 399.99,
+      "estimatedWattage": 245,
+      "socket": "PCIe 4.0 x16",
+      "formFactor": "2.5-Slot Dual Fan (280mm)",
+      "imageUrl": "https://c1.neweggimages.com/ProductImage/14-202-432-18.jpg",
+      "specifications": {
+        "VRAM": "12GB GDDR6",
+        "StreamProcessors": 3456,
+        "MemoryBus": "192-bit",
+        "BaseClock": "1700 MHz",
+        "BoostClock": "2544 MHz",
+        "Bandwidth": "432 GB/s",
+        "TimeSpyScore": 16900,
+        "FSR": "AMD FSR 3.1",
+        "RayTracing": "2nd Gen Ray Accelerators",
+        "PowerConnectors": "2x 8-pin"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=Sapphire%20Pulse%20AMD%20Radeon%20RX%207700%20XT%2012GB",
+          "currentPrice": 399.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=Sapphire%20Pulse%20AMD%20Radeon%20RX%207700%20XT%2012GB",
+          "currentPrice": 393.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=Sapphire%20Pulse%20AMD%20Radeon%20RX%207700%20XT%2012GB",
+          "currentPrice": 399.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=Sapphire%20Pulse%20AMD%20Radeon%20RX%207700%20XT%2012GB",
+          "currentPrice": 395.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "gpu",
+      "manufacturerSlug": "sparkle",
+      "modelName": "Sparkle Intel Arc A770 Titan OC Edition 16GB",
+      "partNumber": "SA770T-16GOC",
+      "basePrice": 289.99,
+      "estimatedWattage": 225,
+      "socket": "PCIe 4.0 x16",
+      "formFactor": "2.5-Slot Triple Fan (305mm)",
+      "imageUrl": "https://c1.neweggimages.com/ProductImage/14-993-006-01.png",
+      "specifications": {
+        "VRAM": "16GB GDDR6",
+        "XeCores": 32,
+        "Shaders": 4096,
+        "MemoryBus": "256-bit",
+        "BaseClock": "2100 MHz",
+        "BoostClock": "2300 MHz",
+        "Bandwidth": "560 GB/s",
+        "TimeSpyScore": 13200,
+        "XeSS": "Intel XeSS AI Upscaling",
+        "RayTracing": "32 Ray Tracing Units",
+        "PowerConnectors": "2x 8-pin"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=Sparkle%20Intel%20Arc%20A770%20Titan%20OC%20Edition%2016GB",
+          "currentPrice": 289.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=Sparkle%20Intel%20Arc%20A770%20Titan%20OC%20Edition%2016GB",
+          "currentPrice": 285.64,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=Sparkle%20Intel%20Arc%20A770%20Titan%20OC%20Edition%2016GB",
+          "currentPrice": 289.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=Sparkle%20Intel%20Arc%20A770%20Titan%20OC%20Edition%2016GB",
+          "currentPrice": 287.09,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "ram",
+      "manufacturerSlug": "corsair",
+      "modelName": "Corsair Vengeance RGB DDR5 32GB (2x16GB) 6000MHz CL30",
+      "partNumber": "CMH32GX5M2B6000C30",
+      "basePrice": 119.99,
+      "estimatedWattage": 15,
+      "socket": "DDR5",
+      "formFactor": "DIMM 288-pin",
+      "imageUrl": "https://m.media-amazon.com/images/I/61r5a3K3f6L._AC_SL1500_.jpg",
+      "specifications": {
+        "Capacity": "32GB (2 x 16GB)",
+        "Speed": "DDR5-6000 MT/s",
+        "Timings": "30-36-36-76",
+        "CasLatency": "CL30",
+        "FirstWordLatency": "10.0 ns",
+        "Voltage": "1.35V",
+        "Profile": "AMD EXPO & Intel XMP 3.0",
+        "HeatSpreader": "Anodized Aluminum Ten-Zone RGB"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=Corsair%20Vengeance%20RGB%20DDR5%2032GB%20(2x16GB)%206000MHz%20CL30",
+          "currentPrice": 119.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=Corsair%20Vengeance%20RGB%20DDR5%2032GB%20(2x16GB)%206000MHz%20CL30",
+          "currentPrice": 118.19,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=Corsair%20Vengeance%20RGB%20DDR5%2032GB%20(2x16GB)%206000MHz%20CL30",
+          "currentPrice": 119.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=Corsair%20Vengeance%20RGB%20DDR5%2032GB%20(2x16GB)%206000MHz%20CL30",
+          "currentPrice": 118.79,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "ram",
+      "manufacturerSlug": "g.skill",
+      "modelName": "G.Skill Trident Z5 Neo RGB DDR5 32GB (2x16GB) 6000MHz CL30",
+      "partNumber": "F5-6000J3038F16GX2-TZ5NR",
+      "basePrice": 114.99,
+      "estimatedWattage": 15,
+      "socket": "DDR5",
+      "formFactor": "DIMM 288-pin",
+      "imageUrl": "https://m.media-amazon.com/images/I/61N+f2K2eWL._AC_SL1500_.jpg",
+      "specifications": {
+        "Capacity": "32GB (2 x 16GB)",
+        "Speed": "DDR5-6000 MT/s",
+        "Timings": "30-38-38-96",
+        "CasLatency": "CL30",
+        "FirstWordLatency": "10.0 ns",
+        "Voltage": "1.35V",
+        "Profile": "AMD EXPO Optimized",
+        "HeatSpreader": "Matte Black Streamlined RGB"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=G.Skill%20Trident%20Z5%20Neo%20RGB%20DDR5%2032GB%20(2x16GB)%206000MHz%20CL30",
+          "currentPrice": 114.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=G.Skill%20Trident%20Z5%20Neo%20RGB%20DDR5%2032GB%20(2x16GB)%206000MHz%20CL30",
+          "currentPrice": 113.27,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=G.Skill%20Trident%20Z5%20Neo%20RGB%20DDR5%2032GB%20(2x16GB)%206000MHz%20CL30",
+          "currentPrice": 114.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=G.Skill%20Trident%20Z5%20Neo%20RGB%20DDR5%2032GB%20(2x16GB)%206000MHz%20CL30",
+          "currentPrice": 113.84,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "ram",
+      "manufacturerSlug": "corsair",
+      "modelName": "Corsair Dominator Titanium RGB DDR5 64GB (2x32GB) 6000MHz CL30",
+      "partNumber": "CMP64GX5M2B6000C30",
+      "basePrice": 249.99,
+      "estimatedWattage": 20,
+      "socket": "DDR5",
+      "formFactor": "DIMM 288-pin",
+      "imageUrl": "https://m.media-amazon.com/images/I/61uFq7k5GCL._AC_SL1500_.jpg",
+      "specifications": {
+        "Capacity": "64GB (2 x 32GB)",
+        "Speed": "DDR5-6000 MT/s",
+        "Timings": "30-36-36-76",
+        "CasLatency": "CL30",
+        "FirstWordLatency": "10.0 ns",
+        "Voltage": "1.40V",
+        "Profile": "Intel XMP 3.0 & AMD EXPO",
+        "HeatSpreader": "Forged Aluminum Interchangeable Top"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=Corsair%20Dominator%20Titanium%20RGB%20DDR5%2064GB%20(2x32GB)%206000MHz%20CL30",
+          "currentPrice": 249.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=Corsair%20Dominator%20Titanium%20RGB%20DDR5%2064GB%20(2x32GB)%206000MHz%20CL30",
+          "currentPrice": 246.24,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=Corsair%20Dominator%20Titanium%20RGB%20DDR5%2064GB%20(2x32GB)%206000MHz%20CL30",
+          "currentPrice": 249.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=Corsair%20Dominator%20Titanium%20RGB%20DDR5%2064GB%20(2x32GB)%206000MHz%20CL30",
+          "currentPrice": 247.49,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "ram",
+      "manufacturerSlug": "teamgroup",
+      "modelName": "TeamGroup T-Force Delta RGB DDR5 32GB (2x16GB) 6400MHz CL32",
+      "partNumber": "FF3D532G6400HC32BDC01",
+      "basePrice": 109.99,
+      "estimatedWattage": 16,
+      "socket": "DDR5",
+      "formFactor": "DIMM 288-pin",
+      "imageUrl": "https://m.media-amazon.com/images/I/61sOqFhG9HL._AC_SL1500_.jpg",
+      "specifications": {
+        "Capacity": "32GB (2 x 16GB)",
+        "Speed": "DDR5-6400 MT/s",
+        "Timings": "32-39-39-84",
+        "CasLatency": "CL32",
+        "FirstWordLatency": "10.0 ns",
+        "Voltage": "1.40V",
+        "Profile": "Intel XMP 3.0",
+        "HeatSpreader": "Stealth Geometry 120° Ultra-Wide RGB"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=TeamGroup%20T-Force%20Delta%20RGB%20DDR5%2032GB%20(2x16GB)%206400MHz%20CL32",
+          "currentPrice": 109.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=TeamGroup%20T-Force%20Delta%20RGB%20DDR5%2032GB%20(2x16GB)%206400MHz%20CL32",
+          "currentPrice": 108.34,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=TeamGroup%20T-Force%20Delta%20RGB%20DDR5%2032GB%20(2x16GB)%206400MHz%20CL32",
+          "currentPrice": 109.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=TeamGroup%20T-Force%20Delta%20RGB%20DDR5%2032GB%20(2x16GB)%206400MHz%20CL32",
+          "currentPrice": 108.89,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "ram",
+      "manufacturerSlug": "kingston",
+      "modelName": "Kingston FURY Beast DDR5 32GB (2x16GB) 5600MHz CL36",
+      "partNumber": "KF556C36BBEK2-32",
+      "basePrice": 99.99,
+      "estimatedWattage": 14,
+      "socket": "DDR5",
+      "formFactor": "DIMM 288-pin",
+      "imageUrl": "https://m.media-amazon.com/images/I/61J6o2wLTTL._AC_SL1500_.jpg",
+      "specifications": {
+        "Capacity": "32GB (2 x 16GB)",
+        "Speed": "DDR5-5600 MT/s",
+        "Timings": "36-38-38-80",
+        "CasLatency": "CL36",
+        "FirstWordLatency": "12.8 ns",
+        "Voltage": "1.25V",
+        "Profile": "Intel XMP 3.0 & AMD EXPO",
+        "HeatSpreader": "Low-Profile Black Asymmetric"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=Kingston%20FURY%20Beast%20DDR5%2032GB%20(2x16GB)%205600MHz%20CL36",
+          "currentPrice": 99.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=Kingston%20FURY%20Beast%20DDR5%2032GB%20(2x16GB)%205600MHz%20CL36",
+          "currentPrice": 98.49,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=Kingston%20FURY%20Beast%20DDR5%2032GB%20(2x16GB)%205600MHz%20CL36",
+          "currentPrice": 99.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=Kingston%20FURY%20Beast%20DDR5%2032GB%20(2x16GB)%205600MHz%20CL36",
+          "currentPrice": 98.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "ram",
+      "manufacturerSlug": "crucial",
+      "modelName": "Crucial Pro DDR5 32GB (2x16GB) 5600MHz CL46",
+      "partNumber": "CP2K16G56C46U5",
+      "basePrice": 84.99,
+      "estimatedWattage": 12,
+      "socket": "DDR5",
+      "formFactor": "DIMM 288-pin",
+      "imageUrl": "https://m.media-amazon.com/images/I/61fWqE8jYLL._AC_SL1500_.jpg",
+      "specifications": {
+        "Capacity": "32GB (2 x 16GB)",
+        "Speed": "DDR5-5600 MT/s",
+        "Timings": "46-45-45-90",
+        "CasLatency": "CL46",
+        "FirstWordLatency": "16.4 ns",
+        "Voltage": "1.1V",
+        "Profile": "JEDEC / Intel XMP 3.0 / AMD EXPO",
+        "HeatSpreader": "Low-Profile Matte Black Aluminum"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=Crucial%20Pro%20DDR5%2032GB%20(2x16GB)%205600MHz%20CL46",
+          "currentPrice": 84.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=Crucial%20Pro%20DDR5%2032GB%20(2x16GB)%205600MHz%20CL46",
+          "currentPrice": 83.72,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=Crucial%20Pro%20DDR5%2032GB%20(2x16GB)%205600MHz%20CL46",
+          "currentPrice": 84.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=Crucial%20Pro%20DDR5%2032GB%20(2x16GB)%205600MHz%20CL46",
+          "currentPrice": 84.14,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "ram",
+      "manufacturerSlug": "corsair",
+      "modelName": "Corsair Vengeance LPX DDR4 32GB (2x16GB) 3600MHz CL18",
+      "partNumber": "CMK32GX4M2D3600C18",
+      "basePrice": 64.99,
+      "estimatedWattage": 10,
+      "socket": "DDR4",
+      "formFactor": "DIMM 288-pin",
+      "imageUrl": "https://c1.neweggimages.com/ProductImage/20-236-596-S02.jpg",
+      "specifications": {
+        "Capacity": "32GB (2 x 16GB)",
+        "Speed": "DDR4-3600 MT/s",
+        "Timings": "18-22-22-42",
+        "CasLatency": "CL18",
+        "FirstWordLatency": "10.0 ns",
+        "Voltage": "1.35V",
+        "Profile": "Intel XMP 2.0",
+        "HeatSpreader": "Pure Aluminum Low-Profile"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=Corsair%20Vengeance%20LPX%20DDR4%2032GB%20(2x16GB)%203600MHz%20CL18",
+          "currentPrice": 64.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=Corsair%20Vengeance%20LPX%20DDR4%2032GB%20(2x16GB)%203600MHz%20CL18",
+          "currentPrice": 64.02,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=Corsair%20Vengeance%20LPX%20DDR4%2032GB%20(2x16GB)%203600MHz%20CL18",
+          "currentPrice": 64.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=Corsair%20Vengeance%20LPX%20DDR4%2032GB%20(2x16GB)%203600MHz%20CL18",
+          "currentPrice": 64.34,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "ram",
+      "manufacturerSlug": "g.skill",
+      "modelName": "G.Skill Ripjaws V DDR4 16GB (2x8GB) 3200MHz CL16",
+      "partNumber": "F4-3200C16D-16GVKB",
+      "basePrice": 38.99,
+      "estimatedWattage": 8,
+      "socket": "DDR4",
+      "formFactor": "DIMM 288-pin",
+      "imageUrl": "https://m.media-amazon.com/images/I/61hH1T2O5ML._AC_SL1500_.jpg",
+      "specifications": {
+        "Capacity": "16GB (2 x 8GB)",
+        "Speed": "DDR4-3200 MT/s",
+        "Timings": "16-18-18-38",
+        "CasLatency": "CL16",
+        "FirstWordLatency": "10.0 ns",
+        "Voltage": "1.35V",
+        "Profile": "Intel XMP 2.0",
+        "HeatSpreader": "Classic Black Fin"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=G.Skill%20Ripjaws%20V%20DDR4%2016GB%20(2x8GB)%203200MHz%20CL16",
+          "currentPrice": 38.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=G.Skill%20Ripjaws%20V%20DDR4%2016GB%20(2x8GB)%203200MHz%20CL16",
+          "currentPrice": 38.41,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=G.Skill%20Ripjaws%20V%20DDR4%2016GB%20(2x8GB)%203200MHz%20CL16",
+          "currentPrice": 38.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=G.Skill%20Ripjaws%20V%20DDR4%2016GB%20(2x8GB)%203200MHz%20CL16",
+          "currentPrice": 38.6,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "storage",
+      "manufacturerSlug": "samsung",
+      "modelName": "Samsung 990 PRO 2TB PCIe 4.0 NVMe M.2 SSD",
+      "partNumber": "MZ-V9P2T0B/AM",
+      "basePrice": 169.99,
+      "estimatedWattage": 10,
+      "socket": "M.2 M-Key",
+      "formFactor": "M.2 2280",
+      "imageUrl": "https://m.media-amazon.com/images/I/71ZpTfB2P9L._AC_SL1500_.jpg",
+      "specifications": {
+        "Capacity": "2TB",
+        "Interface": "PCIe Gen 4.0 x4, NVMe 2.0",
+        "SequentialRead": "7,450 MB/s",
+        "SequentialWrite": "6,900 MB/s",
+        "RandomReadIOPS": "1,400,000 IOPS",
+        "RandomWriteIOPS": "1,550,000 IOPS",
+        "Endurance": "1,200 TBW",
+        "Controller": "Samsung Pascal",
+        "DRAMCache": "2GB LPDDR4",
+        "NAND": "Samsung V-NAND TLC"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=Samsung%20990%20PRO%202TB%20PCIe%204.0%20NVMe%20M.2%20SSD",
+          "currentPrice": 169.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=Samsung%20990%20PRO%202TB%20PCIe%204.0%20NVMe%20M.2%20SSD",
+          "currentPrice": 167.44,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=Samsung%20990%20PRO%202TB%20PCIe%204.0%20NVMe%20M.2%20SSD",
+          "currentPrice": 169.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=Samsung%20990%20PRO%202TB%20PCIe%204.0%20NVMe%20M.2%20SSD",
+          "currentPrice": 168.29,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "storage",
+      "manufacturerSlug": "samsung",
+      "modelName": "Samsung 990 PRO 4TB PCIe 4.0 NVMe M.2 SSD",
+      "partNumber": "MZ-V9P4T0B/AM",
+      "basePrice": 319.99,
+      "estimatedWattage": 11,
+      "socket": "M.2 M-Key",
+      "formFactor": "M.2 2280",
+      "imageUrl": "https://m.media-amazon.com/images/I/71ZpTfB2P9L._AC_SL1500_.jpg",
+      "specifications": {
+        "Capacity": "4TB",
+        "Interface": "PCIe Gen 4.0 x4, NVMe 2.0",
+        "SequentialRead": "7,450 MB/s",
+        "SequentialWrite": "6,900 MB/s",
+        "RandomReadIOPS": "1,600,000 IOPS",
+        "RandomWriteIOPS": "1,550,000 IOPS",
+        "Endurance": "2,400 TBW",
+        "Controller": "Samsung Pascal",
+        "DRAMCache": "4GB LPDDR4",
+        "NAND": "Samsung V-NAND TLC"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=Samsung%20990%20PRO%204TB%20PCIe%204.0%20NVMe%20M.2%20SSD",
+          "currentPrice": 319.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=Samsung%20990%20PRO%204TB%20PCIe%204.0%20NVMe%20M.2%20SSD",
+          "currentPrice": 315.19,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=Samsung%20990%20PRO%204TB%20PCIe%204.0%20NVMe%20M.2%20SSD",
+          "currentPrice": 319.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=Samsung%20990%20PRO%204TB%20PCIe%204.0%20NVMe%20M.2%20SSD",
+          "currentPrice": 316.79,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "storage",
+      "manufacturerSlug": "western digital",
+      "modelName": "WD_BLACK SN850X 2TB PCIe 4.0 NVMe M.2 SSD",
+      "partNumber": "WDS200T2X0E",
+      "basePrice": 154.99,
+      "estimatedWattage": 9,
+      "socket": "M.2 M-Key",
+      "formFactor": "M.2 2280",
+      "imageUrl": "https://m.media-amazon.com/images/I/71k3zD+D7yL._AC_SL1500_.jpg",
+      "specifications": {
+        "Capacity": "2TB",
+        "Interface": "PCIe Gen 4.0 x4, NVMe 1.4",
+        "SequentialRead": "7,300 MB/s",
+        "SequentialWrite": "6,600 MB/s",
+        "RandomReadIOPS": "1,200,000 IOPS",
+        "RandomWriteIOPS": "1,100,000 IOPS",
+        "Endurance": "1,200 TBW",
+        "Controller": "SanDisk Proprietary",
+        "DRAMCache": "2GB DDR4",
+        "NAND": "BiCS5 112-Layer 3D TLC"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=WD_BLACK%20SN850X%202TB%20PCIe%204.0%20NVMe%20M.2%20SSD",
+          "currentPrice": 154.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=WD_BLACK%20SN850X%202TB%20PCIe%204.0%20NVMe%20M.2%20SSD",
+          "currentPrice": 152.67,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=WD_BLACK%20SN850X%202TB%20PCIe%204.0%20NVMe%20M.2%20SSD",
+          "currentPrice": 154.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=WD_BLACK%20SN850X%202TB%20PCIe%204.0%20NVMe%20M.2%20SSD",
+          "currentPrice": 153.44,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "storage",
+      "manufacturerSlug": "crucial",
+      "modelName": "Crucial T700 2TB PCIe 5.0 NVMe M.2 SSD",
+      "partNumber": "CT2000T700SSD3",
+      "basePrice": 279.99,
+      "estimatedWattage": 14,
+      "socket": "M.2 M-Key",
+      "formFactor": "M.2 2280",
+      "imageUrl": "https://m.media-amazon.com/images/I/61kM2T+T3LL._AC_SL1500_.jpg",
+      "specifications": {
+        "Capacity": "2TB",
+        "Interface": "PCIe Gen 5.0 x4, NVMe 2.0",
+        "SequentialRead": "12,400 MB/s",
+        "SequentialWrite": "11,800 MB/s",
+        "RandomReadIOPS": "1,500,000 IOPS",
+        "RandomWriteIOPS": "1,500,000 IOPS",
+        "Endurance": "1,200 TBW",
+        "Controller": "Phison E26",
+        "DRAMCache": "4GB LPDDR4",
+        "NAND": "Micron 232-Layer 3D TLC"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=Crucial%20T700%202TB%20PCIe%205.0%20NVMe%20M.2%20SSD",
+          "currentPrice": 279.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=Crucial%20T700%202TB%20PCIe%205.0%20NVMe%20M.2%20SSD",
+          "currentPrice": 275.79,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=Crucial%20T700%202TB%20PCIe%205.0%20NVMe%20M.2%20SSD",
+          "currentPrice": 279.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=Crucial%20T700%202TB%20PCIe%205.0%20NVMe%20M.2%20SSD",
+          "currentPrice": 277.19,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "storage",
+      "manufacturerSlug": "kingston",
+      "modelName": "Kingston KC3000 2TB PCIe 4.0 NVMe M.2 SSD",
+      "partNumber": "SKC3000D/2048G",
+      "basePrice": 149.99,
+      "estimatedWattage": 9,
+      "socket": "M.2 M-Key",
+      "formFactor": "M.2 2280",
+      "imageUrl": "https://m.media-amazon.com/images/I/71Y+z6kE4SL._AC_SL1500_.jpg",
+      "specifications": {
+        "Capacity": "2TB",
+        "Interface": "PCIe Gen 4.0 x4, NVMe 1.4",
+        "SequentialRead": "7,000 MB/s",
+        "SequentialWrite": "7,000 MB/s",
+        "RandomReadIOPS": "1,000,000 IOPS",
+        "RandomWriteIOPS": "1,000,000 IOPS",
+        "Endurance": "1,600 TBW",
+        "Controller": "Phison E18",
+        "DRAMCache": "2GB DDR4",
+        "NAND": "Micron 176-Layer 3D TLC"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=Kingston%20KC3000%202TB%20PCIe%204.0%20NVMe%20M.2%20SSD",
+          "currentPrice": 149.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=Kingston%20KC3000%202TB%20PCIe%204.0%20NVMe%20M.2%20SSD",
+          "currentPrice": 147.74,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=Kingston%20KC3000%202TB%20PCIe%204.0%20NVMe%20M.2%20SSD",
+          "currentPrice": 149.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=Kingston%20KC3000%202TB%20PCIe%204.0%20NVMe%20M.2%20SSD",
+          "currentPrice": 148.49,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "storage",
+      "manufacturerSlug": "crucial",
+      "modelName": "Crucial P3 Plus 1TB PCIe 4.0 3D NAND NVMe M.2",
+      "partNumber": "CT1000P3PSSD8",
+      "basePrice": 68.99,
+      "estimatedWattage": 8,
+      "socket": "M.2 M-Key",
+      "formFactor": "M.2 2280",
+      "imageUrl": "https://m.media-amazon.com/images/I/61q4E1K8r8L._AC_SL1500_.jpg",
+      "specifications": {
+        "Capacity": "1TB",
+        "Interface": "PCIe Gen 4.0 x4, NVMe 1.4",
+        "SequentialRead": "5,000 MB/s",
+        "SequentialWrite": "3,600 MB/s",
+        "RandomReadIOPS": "650,000 IOPS",
+        "RandomWriteIOPS": "800,000 IOPS",
+        "Endurance": "220 TBW",
+        "Controller": "Phison E21T (DRAM-less)",
+        "NAND": "Micron 176-Layer QLC"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=Crucial%20P3%20Plus%201TB%20PCIe%204.0%203D%20NAND%20NVMe%20M.2",
+          "currentPrice": 68.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=Crucial%20P3%20Plus%201TB%20PCIe%204.0%203D%20NAND%20NVMe%20M.2",
+          "currentPrice": 67.96,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=Crucial%20P3%20Plus%201TB%20PCIe%204.0%203D%20NAND%20NVMe%20M.2",
+          "currentPrice": 68.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=Crucial%20P3%20Plus%201TB%20PCIe%204.0%203D%20NAND%20NVMe%20M.2",
+          "currentPrice": 68.3,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "storage",
+      "manufacturerSlug": "teamgroup",
+      "modelName": "TeamGroup MP44L 1TB PCIe 4.0 NVMe M.2 SSD",
+      "partNumber": "TM8FPK001T0C101",
+      "basePrice": 59.99,
+      "estimatedWattage": 7,
+      "socket": "M.2 M-Key",
+      "formFactor": "M.2 2280",
+      "imageUrl": "https://m.media-amazon.com/images/I/71vC9H3r2ML._AC_SL1500_.jpg",
+      "specifications": {
+        "Capacity": "1TB",
+        "Interface": "PCIe Gen 4.0 x4, NVMe 1.4",
+        "SequentialRead": "5,000 MB/s",
+        "SequentialWrite": "4,500 MB/s",
+        "RandomReadIOPS": "520,000 IOPS",
+        "RandomWriteIOPS": "550,000 IOPS",
+        "Endurance": "600 TBW",
+        "Controller": "Maxio MAP1602",
+        "NAND": "YMTC 128-Layer TLC"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=TeamGroup%20MP44L%201TB%20PCIe%204.0%20NVMe%20M.2%20SSD",
+          "currentPrice": 59.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=TeamGroup%20MP44L%201TB%20PCIe%204.0%20NVMe%20M.2%20SSD",
+          "currentPrice": 59.09,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=TeamGroup%20MP44L%201TB%20PCIe%204.0%20NVMe%20M.2%20SSD",
+          "currentPrice": 59.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=TeamGroup%20MP44L%201TB%20PCIe%204.0%20NVMe%20M.2%20SSD",
+          "currentPrice": 59.39,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "storage",
+      "manufacturerSlug": "samsung",
+      "modelName": "Samsung 870 EVO 1TB 2.5\" SATA III SSD",
+      "partNumber": "MZ-77E1T0B/AM",
+      "basePrice": 89.99,
+      "estimatedWattage": 4,
+      "socket": "SATA III",
+      "formFactor": "2.5-Inch (7mm)",
+      "imageUrl": "https://m.media-amazon.com/images/I/81m8W7F+tVL._AC_SL1500_.jpg",
+      "specifications": {
+        "Capacity": "1TB",
+        "Interface": "SATA 6 Gb/s",
+        "SequentialRead": "560 MB/s",
+        "SequentialWrite": "530 MB/s",
+        "RandomReadIOPS": "98,000 IOPS",
+        "RandomWriteIOPS": "88,000 IOPS",
+        "Endurance": "600 TBW",
+        "Controller": "Samsung MKX",
+        "DRAMCache": "1GB LPDDR4",
+        "NAND": "Samsung V-NAND 3bit MLC"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=Samsung%20870%20EVO%201TB%202.5%22%20SATA%20III%20SSD",
+          "currentPrice": 89.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=Samsung%20870%20EVO%201TB%202.5%22%20SATA%20III%20SSD",
+          "currentPrice": 88.64,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=Samsung%20870%20EVO%201TB%202.5%22%20SATA%20III%20SSD",
+          "currentPrice": 89.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=Samsung%20870%20EVO%201TB%202.5%22%20SATA%20III%20SSD",
+          "currentPrice": 89.09,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "motherboard",
+      "manufacturerSlug": "asus",
+      "modelName": "ASUS ROG STRIX B650-A GAMING WIFI",
+      "partNumber": "ROG-STRIX-B650-A",
+      "basePrice": 219.99,
+      "estimatedWattage": 45,
+      "socket": "AM5",
+      "formFactor": "ATX",
+      "imageUrl": "https://m.media-amazon.com/images/I/81xZ9I7m8ZL._AC_SL1500_.jpg",
+      "specifications": {
+        "Chipset": "AMD B650",
+        "MemorySlots": 4,
+        "MaxMemory": "192GB DDR5-7600+(OC)",
+        "PCIeSlots": "1x PCIe 4.0 x16, 1x PCIe 4.0 x16 (x4 mode)",
+        "M2Slots": "1x PCIe 5.0 M.2 + 2x PCIe 4.0 M.2",
+        "WiFi": "WiFi 6E + Intel 2.5Gb LAN",
+        "PowerDesign": "12+2 Power Stages"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=ASUS%20ROG%20STRIX%20B650-A%20GAMING%20WIFI",
+          "currentPrice": 219.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=ASUS%20ROG%20STRIX%20B650-A%20GAMING%20WIFI",
+          "currentPrice": 216.69,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=ASUS%20ROG%20STRIX%20B650-A%20GAMING%20WIFI",
+          "currentPrice": 219.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=ASUS%20ROG%20STRIX%20B650-A%20GAMING%20WIFI",
+          "currentPrice": 217.79,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "motherboard",
+      "manufacturerSlug": "msi",
+      "modelName": "MSI MAG B650 TOMAHAWK WIFI",
+      "partNumber": "MAG-B650-TOMAHAWK",
+      "basePrice": 199.99,
+      "estimatedWattage": 45,
+      "socket": "AM5",
+      "formFactor": "ATX",
+      "imageUrl": "https://m.media-amazon.com/images/I/81r1U1O5vUL._AC_SL1500_.jpg",
+      "specifications": {
+        "Chipset": "AMD B650",
+        "MemorySlots": 4,
+        "MaxMemory": "192GB DDR5-7600+(OC)",
+        "PCIeSlots": "1x PCIe 4.0 x16, 1x PCIe 4.0 x4",
+        "M2Slots": "3x PCIe 4.0 M.2",
+        "WiFi": "AMD Wi-Fi 6E + Realtek 2.5G LAN",
+        "PowerDesign": "14+2+1 Duet Rail VRM"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=MSI%20MAG%20B650%20TOMAHAWK%20WIFI",
+          "currentPrice": 199.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=MSI%20MAG%20B650%20TOMAHAWK%20WIFI",
+          "currentPrice": 196.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=MSI%20MAG%20B650%20TOMAHAWK%20WIFI",
+          "currentPrice": 199.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=MSI%20MAG%20B650%20TOMAHAWK%20WIFI",
+          "currentPrice": 197.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "motherboard",
+      "manufacturerSlug": "gigabyte",
+      "modelName": "Gigabyte B650 AORUS ELITE AX",
+      "partNumber": "B650-AORUS-ELITE-AX",
+      "basePrice": 189.99,
+      "estimatedWattage": 45,
+      "socket": "AM5",
+      "formFactor": "ATX",
+      "imageUrl": "https://m.media-amazon.com/images/I/81Q1y1T5TQL._AC_SL1500_.jpg",
+      "specifications": {
+        "Chipset": "AMD B650",
+        "MemorySlots": 4,
+        "MaxMemory": "192GB DDR5-8000(OC)",
+        "PCIeSlots": "1x PCIe 4.0 x16, 2x PCIe 3.0 x1",
+        "M2Slots": "1x PCIe 5.0 M.2 + 2x PCIe 4.0 M.2",
+        "WiFi": "Intel Wi-Fi 6E + 2.5GbE LAN",
+        "PowerDesign": "14+2+1 Twin Digital VRM"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=Gigabyte%20B650%20AORUS%20ELITE%20AX",
+          "currentPrice": 189.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=Gigabyte%20B650%20AORUS%20ELITE%20AX",
+          "currentPrice": 187.14,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=Gigabyte%20B650%20AORUS%20ELITE%20AX",
+          "currentPrice": 189.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=Gigabyte%20B650%20AORUS%20ELITE%20AX",
+          "currentPrice": 188.09,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "motherboard",
+      "manufacturerSlug": "asrock",
+      "modelName": "ASRock B650M Pro RS WiFi",
+      "partNumber": "B650M-PRO-RS-WIFI",
+      "basePrice": 139.99,
+      "estimatedWattage": 35,
+      "socket": "AM5",
+      "formFactor": "Micro-ATX",
+      "imageUrl": "https://m.media-amazon.com/images/I/81QW2aR2pVL._AC_SL1500_.jpg",
+      "specifications": {
+        "Chipset": "AMD B650",
+        "MemorySlots": 4,
+        "MaxMemory": "192GB DDR5-7200+(OC)",
+        "PCIeSlots": "1x PCIe 4.0 x16, 1x PCIe 3.0 x16",
+        "M2Slots": "1x Blazing M.2 (PCIe Gen5) + 2x Hyper M.2 (PCIe Gen4)",
+        "WiFi": "Wi-Fi 6E + Dragon 2.5G LAN",
+        "PowerDesign": "8+2+1 Power Phase"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=ASRock%20B650M%20Pro%20RS%20WiFi",
+          "currentPrice": 139.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=ASRock%20B650M%20Pro%20RS%20WiFi",
+          "currentPrice": 137.89,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=ASRock%20B650M%20Pro%20RS%20WiFi",
+          "currentPrice": 139.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=ASRock%20B650M%20Pro%20RS%20WiFi",
+          "currentPrice": 138.59,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "motherboard",
+      "manufacturerSlug": "asus",
+      "modelName": "ASUS ROG MAXIMUS Z790 HERO",
+      "partNumber": "ROG-MAXIMUS-Z790-HERO",
+      "basePrice": 599.99,
+      "estimatedWattage": 65,
+      "socket": "LGA1700",
+      "formFactor": "ATX",
+      "imageUrl": "https://m.media-amazon.com/images/I/81y5e0T6WQL._AC_SL1500_.jpg",
+      "specifications": {
+        "Chipset": "Intel Z790",
+        "MemorySlots": 4,
+        "MaxMemory": "192GB DDR5-7800+(OC)",
+        "PCIeSlots": "2x PCIe 5.0 x16, 1x PCIe 4.0 x16",
+        "M2Slots": "5x M.2 Slots (1x PCIe 5.0 via ROG Hyper M.2 card)",
+        "WiFi": "WiFi 6E + Intel 2.5Gb LAN + Dual Thunderbolt 4",
+        "PowerDesign": "20+1 Power Stages (90A)"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=ASUS%20ROG%20MAXIMUS%20Z790%20HERO",
+          "currentPrice": 599.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=ASUS%20ROG%20MAXIMUS%20Z790%20HERO",
+          "currentPrice": 590.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=ASUS%20ROG%20MAXIMUS%20Z790%20HERO",
+          "currentPrice": 599.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=ASUS%20ROG%20MAXIMUS%20Z790%20HERO",
+          "currentPrice": 593.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "motherboard",
+      "manufacturerSlug": "msi",
+      "modelName": "MSI PRO Z790-P WIFI",
+      "partNumber": "PRO-Z790-P",
+      "basePrice": 189.99,
+      "estimatedWattage": 50,
+      "socket": "LGA1700",
+      "formFactor": "ATX",
+      "imageUrl": "https://m.media-amazon.com/images/I/81S6s7f4P+L._AC_SL1500_.jpg",
+      "specifications": {
+        "Chipset": "Intel Z790",
+        "MemorySlots": 4,
+        "MaxMemory": "192GB DDR5-7200+(OC)",
+        "PCIeSlots": "1x PCIe 5.0 x16, 2x PCIe 4.0 x16 (x4, x1)",
+        "M2Slots": "4x PCIe 4.0 M.2",
+        "WiFi": "Intel Wi-Fi 6E + 2.5G LAN",
+        "PowerDesign": "14+1+1 Duet Rail VRM"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=MSI%20PRO%20Z790-P%20WIFI",
+          "currentPrice": 189.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=MSI%20PRO%20Z790-P%20WIFI",
+          "currentPrice": 187.14,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=MSI%20PRO%20Z790-P%20WIFI",
+          "currentPrice": 189.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=MSI%20PRO%20Z790-P%20WIFI",
+          "currentPrice": 188.09,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "motherboard",
+      "manufacturerSlug": "gigabyte",
+      "modelName": "Gigabyte Z790 AORUS ELITE AX",
+      "partNumber": "Z790-AORUS-ELITE-AX",
+      "basePrice": 229.99,
+      "estimatedWattage": 50,
+      "socket": "LGA1700",
+      "formFactor": "ATX",
+      "imageUrl": "https://m.media-amazon.com/images/I/81P8s+w+m+L._AC_SL1500_.jpg",
+      "specifications": {
+        "Chipset": "Intel Z790",
+        "MemorySlots": 4,
+        "MaxMemory": "192GB DDR5-7600(OC)",
+        "PCIeSlots": "1x PCIe 5.0 x16, 2x PCIe 4.0 x4",
+        "M2Slots": "4x PCIe 4.0 M.2 with Thermal Guards",
+        "WiFi": "Intel Wi-Fi 6E + 2.5GbE LAN",
+        "PowerDesign": "16+1+2 Twin Digital VRM (70A)"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=Gigabyte%20Z790%20AORUS%20ELITE%20AX",
+          "currentPrice": 229.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=Gigabyte%20Z790%20AORUS%20ELITE%20AX",
+          "currentPrice": 226.54,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=Gigabyte%20Z790%20AORUS%20ELITE%20AX",
+          "currentPrice": 229.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=Gigabyte%20Z790%20AORUS%20ELITE%20AX",
+          "currentPrice": 227.69,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "motherboard",
+      "manufacturerSlug": "msi",
+      "modelName": "MSI B760 GAMING PLUS WIFI",
+      "partNumber": "B760-GAMING-PLUS-WIFI",
+      "basePrice": 149.99,
+      "estimatedWattage": 40,
+      "socket": "LGA1700",
+      "formFactor": "ATX",
+      "imageUrl": "https://m.media-amazon.com/images/I/81v7d3O3QUL._AC_SL1500_.jpg",
+      "specifications": {
+        "Chipset": "Intel B760",
+        "MemorySlots": 4,
+        "MaxMemory": "192GB DDR5-6800+(OC)",
+        "PCIeSlots": "1x PCIe 4.0 x16, 1x PCIe 4.0 x4",
+        "M2Slots": "2x PCIe 4.0 M.2",
+        "WiFi": "Intel Wi-Fi 6E + 2.5G LAN",
+        "PowerDesign": "12+1+1 Duet Rail VRM"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=MSI%20B760%20GAMING%20PLUS%20WIFI",
+          "currentPrice": 149.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=MSI%20B760%20GAMING%20PLUS%20WIFI",
+          "currentPrice": 147.74,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=MSI%20B760%20GAMING%20PLUS%20WIFI",
+          "currentPrice": 149.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=MSI%20B760%20GAMING%20PLUS%20WIFI",
+          "currentPrice": 148.49,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "power-supply",
+      "manufacturerSlug": "corsair",
+      "modelName": "Corsair RM850x (2021) 850W 80 Plus Gold Fully Modular",
+      "partNumber": "CP-9020200-NA",
+      "basePrice": 129.99,
+      "estimatedWattage": 0,
+      "socket": "ATX",
+      "formFactor": "ATX 160mm",
+      "imageUrl": "https://m.media-amazon.com/images/I/71R2nJ4YQIL._AC_SL1500_.jpg",
+      "specifications": {
+        "Wattage": "850W",
+        "Efficiency": "80 PLUS Gold Certified",
+        "Modular": "Full Modular",
+        "FanSize": "135mm Magnetic Levitation Fan",
+        "JapaneseCapacitors": "100% 105°C Rated",
+        "Warranty": "10 Years"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=Corsair%20RM850x%20(2021)%20850W%2080%20Plus%20Gold%20Fully%20Modular",
+          "currentPrice": 129.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=Corsair%20RM850x%20(2021)%20850W%2080%20Plus%20Gold%20Fully%20Modular",
+          "currentPrice": 128.04,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=Corsair%20RM850x%20(2021)%20850W%2080%20Plus%20Gold%20Fully%20Modular",
+          "currentPrice": 129.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=Corsair%20RM850x%20(2021)%20850W%2080%20Plus%20Gold%20Fully%20Modular",
+          "currentPrice": 128.69,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "power-supply",
+      "manufacturerSlug": "corsair",
+      "modelName": "Corsair RM1000x Shift 1000W 80+ Gold ATX 3.0 Modular",
+      "partNumber": "CP-9020253-NA",
+      "basePrice": 179.99,
+      "estimatedWattage": 0,
+      "socket": "ATX 3.0",
+      "formFactor": "ATX Side-Interface (180mm)",
+      "imageUrl": "https://m.media-amazon.com/images/I/71O6R8T4ZUL._AC_SL1500_.jpg",
+      "specifications": {
+        "Wattage": "1000W",
+        "Efficiency": "80 PLUS Gold & Cybenetics Platinum",
+        "Modular": "Side-Mounted Full Modular",
+        "PCIe5_12VHPWR": "Included Native 600W 12VHPWR Cable",
+        "FanSize": "140mm FDB Fan with Zero RPM",
+        "Warranty": "10 Years"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=Corsair%20RM1000x%20Shift%201000W%2080%2B%20Gold%20ATX%203.0%20Modular",
+          "currentPrice": 179.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=Corsair%20RM1000x%20Shift%201000W%2080%2B%20Gold%20ATX%203.0%20Modular",
+          "currentPrice": 177.29,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=Corsair%20RM1000x%20Shift%201000W%2080%2B%20Gold%20ATX%203.0%20Modular",
+          "currentPrice": 179.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=Corsair%20RM1000x%20Shift%201000W%2080%2B%20Gold%20ATX%203.0%20Modular",
+          "currentPrice": 178.19,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "power-supply",
+      "manufacturerSlug": "seasonic",
+      "modelName": "Seasonic FOCUS GX-750 750W 80+ Gold Modular",
+      "partNumber": "FOCUS-GX-750",
+      "basePrice": 109.99,
+      "estimatedWattage": 0,
+      "socket": "ATX",
+      "formFactor": "Compact ATX (140mm)",
+      "imageUrl": "https://m.media-amazon.com/images/I/71O3W5J6VLL._AC_SL1500_.jpg",
+      "specifications": {
+        "Wattage": "750W",
+        "Efficiency": "80 PLUS Gold Certified",
+        "Modular": "Full Modular",
+        "FanSize": "120mm Fluid Dynamic Bearing",
+        "FanControl": "Hybrid Silent Fan Control",
+        "Warranty": "10 Years"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=Seasonic%20FOCUS%20GX-750%20750W%2080%2B%20Gold%20Modular",
+          "currentPrice": 109.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=Seasonic%20FOCUS%20GX-750%20750W%2080%2B%20Gold%20Modular",
+          "currentPrice": 108.34,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=Seasonic%20FOCUS%20GX-750%20750W%2080%2B%20Gold%20Modular",
+          "currentPrice": 109.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=Seasonic%20FOCUS%20GX-750%20750W%2080%2B%20Gold%20Modular",
+          "currentPrice": 108.89,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "power-supply",
+      "manufacturerSlug": "seasonic",
+      "modelName": "Seasonic VERTEX GX-1000 1000W ATX 3.0 PCIe 5.0 80+ Gold",
+      "partNumber": "VERTEX-GX-1000",
+      "basePrice": 199.99,
+      "estimatedWattage": 0,
+      "socket": "ATX 3.0",
+      "formFactor": "ATX (160mm)",
+      "imageUrl": "https://m.media-amazon.com/images/I/71W8Q8p+YQL._AC_SL1500_.jpg",
+      "specifications": {
+        "Wattage": "1000W",
+        "Efficiency": "80 PLUS Gold Certified",
+        "Modular": "Full Modular",
+        "PCIe5_12VHPWR": "Native 16-pin PCIe 5.0 Cable",
+        "FanSize": "135mm FDB Fan",
+        "Warranty": "12 Years Seasonic Warranty"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=Seasonic%20VERTEX%20GX-1000%201000W%20ATX%203.0%20PCIe%205.0%2080%2B%20Gold",
+          "currentPrice": 199.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=Seasonic%20VERTEX%20GX-1000%201000W%20ATX%203.0%20PCIe%205.0%2080%2B%20Gold",
+          "currentPrice": 196.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=Seasonic%20VERTEX%20GX-1000%201000W%20ATX%203.0%20PCIe%205.0%2080%2B%20Gold",
+          "currentPrice": 199.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=Seasonic%20VERTEX%20GX-1000%201000W%20ATX%203.0%20PCIe%205.0%2080%2B%20Gold",
+          "currentPrice": 197.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "power-supply",
+      "manufacturerSlug": "be quiet!",
+      "modelName": "be quiet! Pure Power 12 M 850W 80+ Gold ATX 3.0",
+      "partNumber": "BN344",
+      "basePrice": 119.99,
+      "estimatedWattage": 0,
+      "socket": "ATX 3.0",
+      "formFactor": "ATX (160mm)",
+      "imageUrl": "https://m.media-amazon.com/images/I/71X8k8X4+UL._AC_SL1500_.jpg",
+      "specifications": {
+        "Wattage": "850W",
+        "Efficiency": "80 PLUS Gold (up to 93.1%)",
+        "Modular": "Full Modular",
+        "PCIe5_12VHPWR": "1x 12VHPWR 600W & 4x PCIe 6+2 pin",
+        "FanSize": "Silence-Optimized 120mm be quiet! Fan",
+        "Warranty": "10 Years"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=be%20quiet!%20Pure%20Power%2012%20M%20850W%2080%2B%20Gold%20ATX%203.0",
+          "currentPrice": 119.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=be%20quiet!%20Pure%20Power%2012%20M%20850W%2080%2B%20Gold%20ATX%203.0",
+          "currentPrice": 118.19,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=be%20quiet!%20Pure%20Power%2012%20M%20850W%2080%2B%20Gold%20ATX%203.0",
+          "currentPrice": 119.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=be%20quiet!%20Pure%20Power%2012%20M%20850W%2080%2B%20Gold%20ATX%203.0",
+          "currentPrice": 118.79,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "power-supply",
+      "manufacturerSlug": "evga",
+      "modelName": "EVGA SuperNOVA 750 GT 750W 80+ Gold Fully Modular",
+      "partNumber": "220-GT-0750-Y1",
+      "basePrice": 99.99,
+      "estimatedWattage": 0,
+      "socket": "ATX",
+      "formFactor": "Compact ATX (150mm)",
+      "imageUrl": "https://m.media-amazon.com/images/I/71O5Q5R7nSL._AC_SL1500_.jpg",
+      "specifications": {
+        "Wattage": "750W",
+        "Efficiency": "80 PLUS Gold Certified",
+        "Modular": "Full Modular",
+        "FanSize": "135mm FDB Fan with Auto ECO Mode",
+        "Warranty": "7 Years"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=EVGA%20SuperNOVA%20750%20GT%20750W%2080%2B%20Gold%20Fully%20Modular",
+          "currentPrice": 99.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=EVGA%20SuperNOVA%20750%20GT%20750W%2080%2B%20Gold%20Fully%20Modular",
+          "currentPrice": 98.49,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=EVGA%20SuperNOVA%20750%20GT%20750W%2080%2B%20Gold%20Fully%20Modular",
+          "currentPrice": 99.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=EVGA%20SuperNOVA%20750%20GT%20750W%2080%2B%20Gold%20Fully%20Modular",
+          "currentPrice": 98.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "case",
+      "manufacturerSlug": "nzxt",
+      "modelName": "NZXT H6 Flow RGB Mid-Tower Dual-Chamber",
+      "partNumber": "CC-H61FB-R1",
+      "basePrice": 134.99,
+      "estimatedWattage": 5,
+      "socket": "ATX / Micro-ATX / Mini-ITX",
+      "formFactor": "Dual-Chamber Mid-Tower",
+      "imageUrl": "https://m.media-amazon.com/images/I/71dK8X+M7PL._AC_SL1500_.jpg",
+      "specifications": {
+        "Material": "SGCC Steel, Tempered Glass",
+        "PreInstalledFans": "3x 120mm RGB Core Intake",
+        "MaxGpuLength": "365mm",
+        "MaxCpuCoolerHeight": "163mm",
+        "RadiatorSupport": "Top: Up to 360mm / Rear: 120mm",
+        "FrontPorts": "1x USB 3.2 Gen 2 Type-C, 2x USB 3.2 Gen 1 Type-A"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=NZXT%20H6%20Flow%20RGB%20Mid-Tower%20Dual-Chamber",
+          "currentPrice": 134.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=NZXT%20H6%20Flow%20RGB%20Mid-Tower%20Dual-Chamber",
+          "currentPrice": 132.97,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=NZXT%20H6%20Flow%20RGB%20Mid-Tower%20Dual-Chamber",
+          "currentPrice": 134.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=NZXT%20H6%20Flow%20RGB%20Mid-Tower%20Dual-Chamber",
+          "currentPrice": 133.64,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "case",
+      "manufacturerSlug": "lian li",
+      "modelName": "Lian Li O11 Dynamic EVO RGB Mid-Tower",
+      "partNumber": "O11DERGBX",
+      "basePrice": 169.99,
+      "estimatedWattage": 5,
+      "socket": "E-ATX / ATX / Micro-ATX / Mini-ITX",
+      "formFactor": "Panoramic Dual-Chamber Mid-Tower",
+      "imageUrl": "https://m.media-amazon.com/images/I/71X8Y8W8kQL._AC_SL1500_.jpg",
+      "specifications": {
+        "Material": "Aluminum, 4mm Tempered Glass",
+        "PreInstalledFans": "None (Showcase Chassis)",
+        "MaxGpuLength": "455mm",
+        "MaxCpuCoolerHeight": "167mm",
+        "RadiatorSupport": "Top/Side/Bottom: Up to 420mm/360mm",
+        "RgbStrips": "Dual L-shaped ARGB light strips"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=Lian%20Li%20O11%20Dynamic%20EVO%20RGB%20Mid-Tower",
+          "currentPrice": 169.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=Lian%20Li%20O11%20Dynamic%20EVO%20RGB%20Mid-Tower",
+          "currentPrice": 167.44,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=Lian%20Li%20O11%20Dynamic%20EVO%20RGB%20Mid-Tower",
+          "currentPrice": 169.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=Lian%20Li%20O11%20Dynamic%20EVO%20RGB%20Mid-Tower",
+          "currentPrice": 168.29,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "case",
+      "manufacturerSlug": "corsair",
+      "modelName": "Corsair 4000D Airflow Tempered Glass Mid-Tower",
+      "partNumber": "CC-9011200-WW",
+      "basePrice": 89.99,
+      "estimatedWattage": 5,
+      "socket": "ATX / Micro-ATX / Mini-ITX",
+      "formFactor": "Mid-Tower",
+      "imageUrl": "https://m.media-amazon.com/images/I/71y0y7G11dL._AC_SL1500_.jpg",
+      "specifications": {
+        "Material": "Steel, Plastic, Tempered Glass",
+        "FrontPanel": "High-Airflow Geometric Mesh",
+        "PreInstalledFans": "2x 120mm Corsair AirGuide",
+        "MaxGpuLength": "360mm",
+        "MaxCpuCoolerHeight": "170mm",
+        "RadiatorSupport": "Front: Up to 360mm / Top: Up to 280mm"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=Corsair%204000D%20Airflow%20Tempered%20Glass%20Mid-Tower",
+          "currentPrice": 89.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=Corsair%204000D%20Airflow%20Tempered%20Glass%20Mid-Tower",
+          "currentPrice": 88.64,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=Corsair%204000D%20Airflow%20Tempered%20Glass%20Mid-Tower",
+          "currentPrice": 89.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=Corsair%204000D%20Airflow%20Tempered%20Glass%20Mid-Tower",
+          "currentPrice": 89.09,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "case",
+      "manufacturerSlug": "fractal design",
+      "modelName": "Fractal Design North Charcoal Black Walnut Mesh",
+      "partNumber": "FD-C-NOR1C-01",
+      "basePrice": 139.99,
+      "estimatedWattage": 5,
+      "socket": "ATX / Micro-ATX / Mini-ITX",
+      "formFactor": "Mid-Tower",
+      "imageUrl": "https://m.media-amazon.com/images/I/71T7d+q4WML._AC_SL1500_.jpg",
+      "specifications": {
+        "Material": "Steel, Genuine FSC-Certified Solid Walnut Wood",
+        "FrontPanel": "Real Walnut Slats",
+        "PreInstalledFans": "2x 140mm Aspect PWM Fans",
+        "MaxGpuLength": "355mm",
+        "MaxCpuCoolerHeight": "170mm",
+        "RadiatorSupport": "Front: Up to 360mm / Top: 240mm"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=Fractal%20Design%20North%20Charcoal%20Black%20Walnut%20Mesh",
+          "currentPrice": 139.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=Fractal%20Design%20North%20Charcoal%20Black%20Walnut%20Mesh",
+          "currentPrice": 137.89,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=Fractal%20Design%20North%20Charcoal%20Black%20Walnut%20Mesh",
+          "currentPrice": 139.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=Fractal%20Design%20North%20Charcoal%20Black%20Walnut%20Mesh",
+          "currentPrice": 138.59,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "case",
+      "manufacturerSlug": "montech",
+      "modelName": "Montech AIR 903 MAX High Airflow Mid-Tower",
+      "partNumber": "AIR 903 MAX (B)",
+      "basePrice": 75,
+      "estimatedWattage": 6,
+      "socket": "E-ATX / ATX / Micro-ATX / Mini-ITX",
+      "formFactor": "High Airflow Mid-Tower",
+      "imageUrl": "https://m.media-amazon.com/images/I/71Z8d8W8rQL._AC_SL1500_.jpg",
+      "specifications": {
+        "Material": "Steel, Tempered Glass",
+        "FrontPanel": "51% Ultra-Dense Mesh Porosity",
+        "PreInstalledFans": "3x 140mm HP140 ARGB + 1x 140mm HP140 PWM",
+        "MaxGpuLength": "400mm",
+        "MaxCpuCoolerHeight": "180mm",
+        "RadiatorSupport": "Top & Front: Up to 360mm"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=Montech%20AIR%20903%20MAX%20High%20Airflow%20Mid-Tower",
+          "currentPrice": 75,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=Montech%20AIR%20903%20MAX%20High%20Airflow%20Mid-Tower",
+          "currentPrice": 73.88,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=Montech%20AIR%20903%20MAX%20High%20Airflow%20Mid-Tower",
+          "currentPrice": 75,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=Montech%20AIR%20903%20MAX%20High%20Airflow%20Mid-Tower",
+          "currentPrice": 74.25,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "cpu-cooler",
+      "manufacturerSlug": "nzxt",
+      "modelName": "NZXT Kraken Elite 360 RGB Liquid Cooler with LCD Display",
+      "partNumber": "RL-KN36E-B1",
+      "basePrice": 279.99,
+      "estimatedWattage": 20,
+      "socket": "LGA1700 / AM5 / AM4 / LGA1200",
+      "formFactor": "360mm AIO Liquid Cooler",
+      "imageUrl": "https://m.media-amazon.com/images/I/61fWqM1F5LL._AC_SL1500_.jpg",
+      "specifications": {
+        "RadiatorSize": "360mm (120 x 394 x 27mm)",
+        "Screen": "2.36\" Wide-Angle TFT-LCD (640x640, 60 Hz)",
+        "Fans": "3x F120 RGB Core (500-1,800 RPM)",
+        "PumpSpeed": "800 - 2,800 RPM",
+        "NoiseLevel": "17.9 - 30.6 dBA",
+        "MaxTdp": "300W+"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=NZXT%20Kraken%20Elite%20360%20RGB%20Liquid%20Cooler%20with%20LCD%20Display",
+          "currentPrice": 279.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=NZXT%20Kraken%20Elite%20360%20RGB%20Liquid%20Cooler%20with%20LCD%20Display",
+          "currentPrice": 275.79,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=NZXT%20Kraken%20Elite%20360%20RGB%20Liquid%20Cooler%20with%20LCD%20Display",
+          "currentPrice": 279.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=NZXT%20Kraken%20Elite%20360%20RGB%20Liquid%20Cooler%20with%20LCD%20Display",
+          "currentPrice": 277.19,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "cpu-cooler",
+      "manufacturerSlug": "corsair",
+      "modelName": "Corsair iCUE LINK H150i RGB 360mm Liquid CPU Cooler",
+      "partNumber": "CW-9061003-WW",
+      "basePrice": 239.99,
+      "estimatedWattage": 22,
+      "socket": "LGA1700 / AM5 / AM4",
+      "formFactor": "360mm AIO Liquid Cooler",
+      "imageUrl": "https://m.media-amazon.com/images/I/71X8k8X4+UL._AC_SL1500_.jpg",
+      "specifications": {
+        "RadiatorSize": "360mm Aluminum",
+        "Fans": "3x QX120 RGB Magnetic Dome Fans",
+        "SingleCableSystem": "iCUE LINK Single-Cable Ecosystem",
+        "PumpSpeed": "PWM Controlled High Flow Pump",
+        "NoiseLevel": "10 - 36 dBA",
+        "MaxTdp": "300W+"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=Corsair%20iCUE%20LINK%20H150i%20RGB%20360mm%20Liquid%20CPU%20Cooler",
+          "currentPrice": 239.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=Corsair%20iCUE%20LINK%20H150i%20RGB%20360mm%20Liquid%20CPU%20Cooler",
+          "currentPrice": 236.39,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=Corsair%20iCUE%20LINK%20H150i%20RGB%20360mm%20Liquid%20CPU%20Cooler",
+          "currentPrice": 239.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=Corsair%20iCUE%20LINK%20H150i%20RGB%20360mm%20Liquid%20CPU%20Cooler",
+          "currentPrice": 237.59,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "cpu-cooler",
+      "manufacturerSlug": "arctic",
+      "modelName": "Arctic Liquid Freezer III 360 A-RGB High Performance AIO",
+      "partNumber": "ACFRE00144A",
+      "basePrice": 109.99,
+      "estimatedWattage": 18,
+      "socket": "LGA1700 / LGA1851 / AM5 / AM4",
+      "formFactor": "360mm Extra-Thick AIO (38mm Radiator)",
+      "imageUrl": "https://m.media-amazon.com/images/I/61fWqE8jYLL._AC_SL1500_.jpg",
+      "specifications": {
+        "RadiatorSize": "360mm (38mm Thick Radiator)",
+        "VrmFan": "Dedicated 60mm VRM Cooling Fan on Pump Block",
+        "Fans": "3x P12 PWM PST A-RGB (200-2,000 RPM)",
+        "ContactFrame": "Includes Intel LGA1700 Contact Frame",
+        "NoiseLevel": "0.3 Sone (Whisper Quiet)",
+        "MaxTdp": "320W+"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=Arctic%20Liquid%20Freezer%20III%20360%20A-RGB%20High%20Performance%20AIO",
+          "currentPrice": 109.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=Arctic%20Liquid%20Freezer%20III%20360%20A-RGB%20High%20Performance%20AIO",
+          "currentPrice": 108.34,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=Arctic%20Liquid%20Freezer%20III%20360%20A-RGB%20High%20Performance%20AIO",
+          "currentPrice": 109.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=Arctic%20Liquid%20Freezer%20III%20360%20A-RGB%20High%20Performance%20AIO",
+          "currentPrice": 108.89,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "cpu-cooler",
+      "manufacturerSlug": "thermalright",
+      "modelName": "Thermalright Peerless Assassin 120 SE Dual-Tower Air Cooler",
+      "partNumber": "PA120-SE-BLACK",
+      "basePrice": 34.9,
+      "estimatedWattage": 6,
+      "socket": "LGA1700 / AM5 / AM4 / LGA1200",
+      "formFactor": "Dual-Tower Air Cooler (155mm Height)",
+      "imageUrl": "https://m.media-amazon.com/images/I/71W8Q8p+YQL._AC_SL1500_.jpg",
+      "specifications": {
+        "Design": "Dual Tower 6x 6mm AGHP Heatpipes",
+        "Fans": "2x TL-C12C-S 120mm PWM (1550 RPM)",
+        "NoiseLevel": "25.6 dB(A)",
+        "BasePlate": "C1100 Pure Copper Nickel Plated",
+        "MaxTdp": "245W"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=Thermalright%20Peerless%20Assassin%20120%20SE%20Dual-Tower%20Air%20Cooler",
+          "currentPrice": 34.9,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=Thermalright%20Peerless%20Assassin%20120%20SE%20Dual-Tower%20Air%20Cooler",
+          "currentPrice": 34.38,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=Thermalright%20Peerless%20Assassin%20120%20SE%20Dual-Tower%20Air%20Cooler",
+          "currentPrice": 34.9,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=Thermalright%20Peerless%20Assassin%20120%20SE%20Dual-Tower%20Air%20Cooler",
+          "currentPrice": 34.55,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "cpu-cooler",
+      "manufacturerSlug": "noctua",
+      "modelName": "Noctua NH-D15 chromax.black Dual-Tower Air Cooler",
+      "partNumber": "NH-D15-CH-BK",
+      "basePrice": 119.95,
+      "estimatedWattage": 8,
+      "socket": "LGA1700 / AM5 / AM4 / LGA1200",
+      "formFactor": "Flagship Dual-Tower Air (165mm Height)",
+      "imageUrl": "https://m.media-amazon.com/images/I/71X8Y8W8kQL._AC_SL1500_.jpg",
+      "specifications": {
+        "Design": "Dual Tower 6-Heatpipe Nickel-Plated Copper",
+        "Fans": "2x NF-A15 HS-PWM 140mm (300-1500 RPM)",
+        "NoiseLevel": "24.6 dB(A) max (19.2 with L.N.A.)",
+        "Color": "Stealth All-Black",
+        "MaxTdp": "260W+",
+        "Warranty": "6 Years Noctua Warranty"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=Noctua%20NH-D15%20chromax.black%20Dual-Tower%20Air%20Cooler",
+          "currentPrice": 119.95,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=Noctua%20NH-D15%20chromax.black%20Dual-Tower%20Air%20Cooler",
+          "currentPrice": 118.15,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=Noctua%20NH-D15%20chromax.black%20Dual-Tower%20Air%20Cooler",
+          "currentPrice": 119.95,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=Noctua%20NH-D15%20chromax.black%20Dual-Tower%20Air%20Cooler",
+          "currentPrice": 118.75,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    },
+    {
+      "categorySlug": "cpu-cooler",
+      "manufacturerSlug": "deepcool",
+      "modelName": "DeepCool AK620 High-Performance Dual-Tower Cooler",
+      "partNumber": "R-AK620-BKNNMT-G",
+      "basePrice": 59.99,
+      "estimatedWattage": 6,
+      "socket": "LGA1700 / AM5 / AM4 / LGA1200",
+      "formFactor": "Dual-Tower Air (160mm Height)",
+      "imageUrl": "https://m.media-amazon.com/images/I/61kM2T+T3LL._AC_SL1500_.jpg",
+      "specifications": {
+        "Design": "Dual Tower Matrix Fin Array 6x Heatpipes",
+        "Fans": "2x 120mm FDB PWM Fans (500-1850 RPM)",
+        "NoiseLevel": "28 dBA",
+        "MaxTdp": "260W"
+      },
+      "retailerListings": [
+        {
+          "retailerName": "Amazon",
+          "productUrl": "https://www.amazon.com/s?k=DeepCool%20AK620%20High-Performance%20Dual-Tower%20Cooler",
+          "currentPrice": 59.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Newegg",
+          "productUrl": "https://www.newegg.com/p/pl?d=DeepCool%20AK620%20High-Performance%20Dual-Tower%20Cooler",
+          "currentPrice": 59.09,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "Best Buy",
+          "productUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=DeepCool%20AK620%20High-Performance%20Dual-Tower%20Cooler",
+          "currentPrice": 59.99,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        },
+        {
+          "retailerName": "B&H Photo",
+          "productUrl": "https://www.bhphotovideo.com/c/search?Ntt=DeepCool%20AK620%20High-Performance%20Dual-Tower%20Cooler",
+          "currentPrice": 59.39,
+          "isInStock": true,
+          "lastCheckedUtc": "2026-08-15T17:10:18.232Z"
+        }
+      ]
+    }
+  ]
+}
